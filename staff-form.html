@@ -123,7 +123,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:30px}
 
 <div class="btns">
   <button class="primary" id="wa" type="button">ارسال جواب‌ها در واتساپ</button>
-  <button class="sec" id="tg" type="button">ارسال در تلگرام</button>
   <button class="sec" id="cp" type="button">فقط کپی جواب‌ها</button>
 </div>
 <p id="msg"></p>
@@ -134,7 +133,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:30px}
 <script>
 (function () {
   var WA = "https://wa.me/mobigraph_ir";
-  var TG = "https://t.me/mobigraph_ir";
   var msg = document.getElementById("msg");
 
   function build() {
@@ -183,7 +181,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:30px}
   }
 
   document.getElementById("wa").onclick = function () { send(WA, true); };
-  document.getElementById("tg").onclick = function () { send(TG, false); };
   document.getElementById("cp").onclick = function () {
     copy(build()).then(function (ok) {
       msg.textContent = ok ? "کپی شد. حالا در پیام‌رسان Paste کنید." : "کپی انجام نشد؛ لطفاً متن را دستی انتخاب کنید.";
