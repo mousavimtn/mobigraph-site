@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1535">
+<title>راهنمای نصب و راه‌اندازی اپلیکیشن | موبی‌گراف</title>
+<meta name="description" content="راهنمای گام‌به‌گام نصب، فعال‌سازی و راه‌اندازی اپلیکیشن اختصاصی مدیریت کسب‌وکار زیبایی.">
+<style>
+:root{--navy:#0b1535;--gold:#f3c969;--gold2:#c8922f;--ink:#1a2147;--mut:#5b6385;--line:#e4e7f0;--bg:#f5f6fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Vazir,Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.gold{background:linear-gradient(180deg,#fff1c2,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:radial-gradient(700px 420px at 75% 0%,#22366f 0%,transparent 70%),linear-gradient(180deg,#0e1a40,var(--navy));color:#fff;text-align:center;padding:26px 0 52px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;color:#d6dcf0}
+.brand img{height:34px}
+h1{font-size:30px;line-height:1.55;margin-top:20px;font-weight:700}
+.lead{color:#d6dcf0;font-size:15.5px;margin:10px auto 0;max-width:460px}
+.nav{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:13.5px;font-weight:700;padding:5px 14px;border-radius:50px;border:1.5px solid var(--line);background:#fff;color:var(--ink);white-space:nowrap}
+.nav a:active{border-color:var(--gold2);background:#fff6e0}
+main{padding:14px 0 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 12px #0b153510;scroll-margin-top:62px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ffe9a8,#e0aa44);color:#2a1c00;display:grid;place-items:center;font-weight:700;font-size:17px}
+h2{font-size:19px;font-weight:700;line-height:1.5}
+h3{font-size:16px;font-weight:700;margin:16px 0 4px}
+p{font-size:15.5px;margin-top:6px}
+ol,ul{margin:8px 0 0;padding-right:0;list-style:none}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:10px;padding:5px 0;font-size:15.5px}
+ol li:before{content:counter(s,persian);flex:none;width:26px;height:26px;border-radius:50%;background:#fff3d6;color:#8a5c10;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:3px}
+ul li{position:relative;padding:3px 22px 3px 0;font-size:15.5px}
+ul li:before{content:"";position:absolute;right:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+b{font-weight:700}
+.q{background:#f1f3fb;border-radius:8px;padding:0 6px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.note{margin-top:12px;background:#fff8e6;border:1px solid #f0dcae;border-radius:14px;padding:10px 14px;font-size:14.5px;color:#6b4a0f}
+.note b{color:#8a5c10}
+.done{margin-top:12px;background:#eef8f0;border:1px solid #cfe8d4;border-radius:14px;padding:10px 14px;font-size:14.5px;color:#245a2e;font-weight:700}
+.help{background:linear-gradient(180deg,#0e1a40,var(--navy));color:#fff;text-align:center}
+.help h2{margin-bottom:6px}
+.help p{color:#d6dcf0;font-size:15px}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btn{display:block;text-decoration:none;font-weight:700;font-size:16px;padding:13px;border-radius:14px;text-align:center}
+.b1{background:linear-gradient(180deg,#ffe9a8,#e0aa44);color:#2a1c00}
+.b2{border:1.5px solid #ffffff55;color:#fff}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
+@media (max-width:360px){h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/mobigraph-logo.svg" alt="" onerror="this.style.display='none'">
+      <span>موبی‌گراف</span>
+    </div>
+    <h1><span class="gold">راهنمای گام‌به‌گام</span><br>نصب و راه‌اندازی اپلیکیشن</h1>
+    <p class="lead">برای استفاده از اپلیکیشن، کافی است مراحل زیر را به‌ترتیب انجام دهید.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="مراحل">
+  <div class="wrap">
+    <a href="#s1">۱ · نصب</a>
+    <a href="#s2">۲ · فعال‌سازی</a>
+    <a href="#s3">۳ · اطلاعات سالن</a>
+    <a href="#s4">۴ · خدمات و قیمت‌ها</a>
+    <a href="#s5">۵ · اعلان و پیامک</a>
+    <a href="#s6">۶ · شروع کار</a>
+    <a href="#s7">۷ · پشتیبان</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section class="card" id="s1">
+    <div class="head"><span class="num">۱</span><h2>نصب اپلیکیشن</h2></div>
+    <ol>
+      <li><span>فایل APK ارسال‌شده را دانلود و روی گوشی خود نصب کنید.</span></li>
+      <li><span>ممکن است هنگام نصب، اندروید دربارهٔ نصب برنامه از منبع ناشناس هشدار دهد. این هشدار به دلیل دانلود برنامه خارج از فروشگاه Google Play است.</span></li>
+      <li><span>در صورت اطمینان از دریافت فایل از منبع معتبر، گزینهٔ ادامهٔ نصب را انتخاب کنید.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="s2">
+    <div class="head"><span class="num">۲</span><h2>فعال‌سازی برنامه <small style="font-weight:400;color:var(--mut);font-size:13.5px">(فقط برای اولین بار)</small></h2></div>
+    <ol>
+      <li><span>برنامه را باز کنید. ابتدا صفحهٔ <b>«توافق‌نامه»</b> نمایش داده می‌شود. پس از مطالعه، تیک گزینهٔ <span class="q">شرایط بالا را خوانده‌ام و می‌پذیرم</span> را بزنید و روی <b>«ادامه»</b> لمس کنید.</span></li>
+      <li><span>در صفحهٔ <b>«فعال‌سازی برنامه»</b>، در بخش اول، کد مخصوص دستگاه شما نمایش داده می‌شود.</span></li>
+      <li><span>با استفاده از دکمهٔ <b>«ارسال»</b> یا <b>«کپی»</b>، کد دستگاه را برای ما ارسال کنید.</span></li>
+      <li><span>پس از دریافت کد دستگاه، کد فعال‌سازی اختصاصی شما ارسال خواهد شد.</span></li>
+      <li><span>کد فعال‌سازی را کپی کنید، به برنامه برگردید و در بخش دوم، با انتخاب گزینهٔ <b>«چسباندن»</b>، کد را وارد کنید.</span></li>
+      <li><span>دکمهٔ <b>«فعال‌سازی»</b> را لمس کنید.</span></li>
+    </ol>
+    <div class="done">با مشاهدهٔ پیام «برنامه فعال شد»، اپلیکیشن شما آمادهٔ استفاده است.</div>
+    <div class="note"><b>نکتهٔ مهم:</b> کد فعال‌سازی مخصوص همان گوشی است. در صورت تعویض گوشی، برای دریافت کد جدید باید کد دستگاه جدید را برای ما ارسال کنید.</div>
+  </section>
+
+  <section class="card" id="s3">
+    <div class="head"><span class="num">۳</span><h2>تکمیل اطلاعات سالن</h2></div>
+    <p>از نوار پایین برنامه وارد بخش <b>«تنظیمات»</b> شوید و گزینهٔ <b>«اطلاعات سالن»</b> را انتخاب کنید. اطلاعات زیر را وارد کنید:</p>
+    <ul>
+      <li>شمارهٔ تلفن سالن</li>
+      <li>نشانی و آدرس سالن</li>
+      <li>آدرس صفحهٔ اینستاگرام (مانند <span dir="ltr">@your_page</span>)</li>
+      <li>شمارهٔ کارت بانکی برای واریز مانده حساب <span style="color:var(--mut)">(اختیاری)</span></li>
+      <li>نام صاحب حساب <span style="color:var(--mut)">(اختیاری)</span></li>
+    </ul>
+    <div class="note"><b>در نسخهٔ آرتیست</b> این بخش «اطلاعات من» نام دارد و مراحل آن یکی است.</div>
+    <div class="note"><b>توجه:</b> اطلاعات سالن در فاکتورها و پیامک‌های ارسالی به مشتریان نمایش داده می‌شود. بهتر است این بخش را از ابتدا با دقت تکمیل کنید.</div>
+  </section>
+
+  <section class="card" id="s4">
+    <div class="head"><span class="num">۴</span><h2>ثبت خدمات و قیمت‌ها</h2></div>
+    <ol>
+      <li><span>از بخش «تنظیمات» وارد <b>«فهرست خدمات و قیمت‌ها»</b> شوید.</span></li>
+      <li><span>خدمات پیش‌فرض برنامه را بررسی کنید.</span></li>
+      <li><span>خدماتی را که ارائه نمی‌دهید حذف کنید و قیمت خدمات موجود را اصلاح کنید.</span></li>
+      <li><span>برای ثبت خدمات جدید، گزینهٔ <b>«افزودن خدمت جدید»</b> را انتخاب کنید.</span></li>
+      <li><span>نام خدمت، قیمت و مدت‌زمان انجام آن را وارد کنید.</span></li>
+    </ol>
+    <div class="note"><b>نکته:</b> وارد کردن قیمت و مدت‌زمان خدمات اختیاری است؛ اما اگر از ابتدا قیمت‌ها را ثبت کنید، هنگام ثبت نوبت جدید، اطلاعات قیمت به‌صورت خودکار نمایش داده می‌شود و سرعت کار شما افزایش پیدا می‌کند.</div>
+  </section>
+
+  <section class="card" id="s5">
+    <div class="head"><span class="num">۵</span><h2>تنظیم اعلان‌ها و پیامک‌ها</h2></div>
+    <p>برای استفادهٔ بهتر از امکانات برنامه، تنظیمات زیر را انجام دهید:</p>
+
+    <h3>۱) یادآوری نوبت‌ها</h3>
+    <p style="margin-top:2px">اگر اعلان‌های یادآوری نوبت به‌موقع نمایش داده نمی‌شوند:</p>
+    <ul>
+      <li>وارد تنظیمات مربوط به یادآوری نوبت‌ها شوید.</li>
+      <li>گزینهٔ <b>«باز کردن تنظیمات اعلان»</b> را انتخاب و اجازهٔ نمایش اعلان‌ها را فعال کنید.</li>
+      <li>سپس وارد <b>«تنظیمات باتری»</b> شوید و اجازهٔ فعالیت برنامه در پس‌زمینه را صادر کنید.</li>
+    </ul>
+
+    <h3>۲) پیامک خودکار</h3>
+    <ul>
+      <li>متن پیامک یادآوری نوبت و پیامک تشکر را بررسی کنید.</li>
+      <li>در صورت تمایل، متن پیام‌ها را ویرایش کنید.</li>
+      <li>برای فعال شدن ارسال پیامک، یک‌بار گزینهٔ <b>«دادن مجوز پیامک»</b> را انتخاب کنید.</li>
+    </ul>
+
+    <h3>۳) رنگ‌بندی برنامه</h3>
+    <p style="margin-top:2px">از قسمت تنظیمات، رنگ‌بندی دلخواه خود را انتخاب کنید تا محیط برنامه مطابق سلیقهٔ شما باشد.</p>
+  </section>
+
+  <section class="card" id="s6">
+    <div class="head"><span class="num">۶</span><h2>شروع کار با اپلیکیشن</h2></div>
+    <div class="done" style="margin-top:0;margin-bottom:8px">تبریک! مراحل اصلی راه‌اندازی به پایان رسیده است. 🌸</div>
+    <p>حالا می‌توانید کار با برنامه را شروع کنید:</p>
+    <ol>
+      <li><span>از نوار پایین وارد بخش <b>«نوبت‌ها»</b> شوید.</span></li>
+      <li><span>گزینهٔ <b>«نوبت جدید»</b> را انتخاب کنید.</span></li>
+      <li><span>اطلاعات مشتری و خدمات موردنظر را وارد کنید.</span></li>
+      <li><span>نوبت را ثبت کنید.</span></li>
+    </ol>
+    <p>از این لحظه می‌توانید مدیریت نوبت‌ها، مشتریان و امور مالی سالن خود را با اپلیکیشن انجام دهید.</p>
+  </section>
+
+  <section class="card" id="s7">
+    <div class="head"><span class="num">۷</span><h2>تهیهٔ نسخهٔ پشتیبان</h2></div>
+    <p>برای محافظت از اطلاعات مشتریان، نوبت‌ها و سوابق مالی، توصیه می‌کنیم پس از چند روز استفاده از برنامه، اولین نسخهٔ پشتیبان را تهیه کنید.</p>
+    <ol>
+      <li><span>وارد بخش <b>«تنظیمات»</b> شوید.</span></li>
+      <li><span>گزینهٔ <b>«پشتیبان‌گیری»</b> را انتخاب کنید.</span></li>
+      <li><span>فایل پشتیبان را در یک محل امن ذخیره کنید یا برای خودتان از طریق تلگرام یا واتساپ ارسال کنید.</span></li>
+    </ol>
+    <div class="note"><b>توصیهٔ مهم:</b> به‌صورت دوره‌ای از اطلاعات برنامه نسخهٔ پشتیبان تهیه کنید تا در صورت بروز مشکل یا تعویض گوشی، اطلاعات ارزشمندتان محفوظ بماند.</div>
+  </section>
+
+  <section class="card help">
+    <h2>پشتیبانی و راهنمایی</h2>
+    <p>اگر در هر یک از مراحل نصب، فعال‌سازی یا راه‌اندازی با سؤال یا مشکلی مواجه شدید، با ما در ارتباط باشید.</p>
+    <div class="btns">
+      <a class="btn b1" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener">پیام در واتساپ</a>
+      <a class="btn b2" href="https://t.me/mobigraph_ir" target="_blank" rel="noopener">پیام در تلگرام</a>
+    </div>
+    <p style="margin-top:14px;font-size:14px">با آرزوی موفقیت و رونق کسب‌وکار شما 🌷</p>
+  </section>
+
+</div>
+</main>
+
+<footer>© موبی‌گراف · mobigraph.ir</footer>
+</body>
+</html>
