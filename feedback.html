@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1535">
+<title>فرم ارزیابی اپلیکیشن مدیریت سالن زیبایی | موبی‌گراف</title>
+<meta name="description" content="فرم ارزیابی اپلیکیشن مدیریت سالن زیبایی.">
+<style>
+:root{--navy:#0b1535;--navy2:#14214f;--gold:#f3c969;--gold2:#c8922f;--ink:#1a2147;--mut:#5b6385;--line:#e4e7f0;--bg:#f5f6fb;--err:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Vazir,Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.gold{background:linear-gradient(180deg,#fff1c2,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.hero{background:radial-gradient(700px 420px at 75% 0%,#22366f 0%,transparent 70%),linear-gradient(180deg,#0e1a40,var(--navy));color:#fff;text-align:center;padding:26px 0 54px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;color:#d6dcf0}
+.brand img{height:34px}
+.tag{display:inline-block;margin-top:22px;padding:4px 16px;border:1.5px solid var(--gold);border-radius:50px;color:var(--gold);font-size:14px;font-weight:700}
+h1{font-size:34px;line-height:1.5;margin-top:12px;font-weight:700}
+.lead{color:#d6dcf0;font-size:16px;margin:12px auto 0;max-width:460px}
+.cta{display:block;margin:26px auto 0;max-width:420px;padding:16px 20px;border-radius:18px;background:linear-gradient(180deg,#ffe9a8,#e0aa44);color:#2a1c00;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 36px #c8922f55;border:0;font-family:inherit;width:100%;cursor:pointer}
+.cta small{display:block;font-weight:500;font-size:13.5px;margin-top:2px;color:#4a3300}
+.android{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 16px;border:1.5px solid #ffffff40;border-radius:50px;font-size:13.5px;color:#fff}
+.android svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+main{margin-top:-28px;padding-bottom:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 12px #0b153510}
+h2{font-size:18px;font-weight:700;margin-bottom:10px}
+.perk{display:flex;gap:14px;align-items:center;padding:10px 0}
+.perk+.perk{border-top:1px solid var(--line)}
+.ic{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold2);display:grid;place-items:center;background:#fff8e6}
+.ic svg{width:26px;height:26px;stroke:var(--gold2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.perk b{display:block;font-size:16px}
+.perk span{font-size:14px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{display:flex;gap:10px;align-items:center;background:#f8f9fd;border-radius:14px;padding:10px 12px;font-size:14.5px}
+.feat svg{flex:none;width:24px;height:24px;stroke:var(--gold2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.steps li:before{content:counter(s,persian);flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#ffe9a8,#e0aa44);color:#2a1c00;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--mut)}
+.note{background:#fff8e6;border-color:#f0dcae;font-size:14.5px}
+.note b{color:#8a5c10}
+
+/* فرم */
+#form{scroll-margin-top:14px}
+.fl{display:block;font-weight:700;font-size:15px;margin:16px 0 2px}
+.fl small{font-weight:400;color:var(--mut);font-size:13px}
+.req:after{content:" *";color:var(--err)}
+input[type=text],input[type=tel],select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opts.two{grid-template-columns:1fr 1fr}
+label.opt{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:14.5px;background:#fff;line-height:1.6}
+label.opt input{margin-top:4px;width:17px;height:17px;accent-color:var(--gold2);flex:none}
+label.opt:has(input:checked){border-color:var(--gold2);background:#fff6e0}
+.err{display:none;color:var(--err);font-size:13px;margin-top:4px}
+.bad .err{display:block}
+.bad input[type=text],.bad input[type=tel],.bad select{border-color:var(--err)}
+.hide{display:none}
+.ios{margin-top:8px;padding:10px 12px;background:#fff8e6;border:1.5px solid #f0dcae;border-radius:12px;font-size:13.5px;color:#6b4a0f}
+#msg{font-size:14px;text-align:center;min-height:22px;margin-top:10px;color:#2e7d32}
+.sec{display:block;width:100%;margin-top:10px;font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px;cursor:pointer;font-size:15px}
+.direct{text-align:center;font-size:13.5px;color:var(--mut);margin-top:12px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
+@media (max-width:360px){h1{font-size:28px}.feat,.opts.two{grid-template-columns:1fr}}
+
+.hero{padding:22px 0 46px}
+h1{font-size:28px}
+.q{margin-top:6px}
+.sec-t{font-size:13px;color:var(--mut);margin:-4px 0 6px}
+.rrow{padding:12px 0}
+.rrow+.rrow{border-top:1px solid var(--line)}
+.rrow b{display:block;font-size:15px;margin-bottom:6px}
+.rrow b small{font-weight:400;color:var(--mut);font-size:12.5px}
+.pills{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:5px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:block;text-align:center;padding:8px 2px;border:1.5px solid var(--line);border-radius:12px;font-size:12.5px;white-space:nowrap;background:#fff;cursor:pointer;line-height:1.5}
+.pills input:checked+span{font-weight:700}
+.pills .g:checked+span{background:#e8f5e9;border-color:#43a047;color:#1b5e20}
+.pills .m:checked+span{background:#fff6e0;border-color:var(--gold2);color:#7a5200}
+.pills .b:checked+span{background:#fdecea;border-color:#e53935;color:#8e1b16}
+.pills .n:checked+span{background:#eceff4;border-color:#8a93ad;color:#3b4263}
+.pills input:focus-visible+span{outline:2px solid #f3c96988}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.stars label{position:relative}
+.stars input{position:absolute;opacity:0;pointer-events:none}
+.stars span{display:grid;place-items:center;height:48px;border:1.5px solid var(--line);border-radius:12px;font-size:18px;font-weight:700;background:#fff;cursor:pointer}
+.stars input:checked+span{background:linear-gradient(180deg,#ffe9a8,#e0aa44);border-color:var(--gold2);color:#2a1c00}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:4px}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
+textarea:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
+.bad .stars span,.bad .opts{border-color:var(--err)}
+.money{position:relative}
+.money input{padding-left:62px}
+.money i{position:absolute;left:12px;top:50%;transform:translateY(-10%);font-style:normal;color:var(--mut);font-size:13.5px}
+.hint{font-size:13px;color:var(--mut);margin-top:2px}
+.opts.four{grid-template-columns:1fr 1fr}.opts.one{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}.q>.fl{margin-top:0}.card .fld{margin-top:2px}.fld+.fld{margin-top:14px}
+@media (max-width:360px){.opts.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="assets/mobigraph-logo.svg" alt="" onerror="this.style.display='none'"><span>موبی‌گراف</span></div>
+    <h1><span class="gold">فرم ارزیابی</span><br>اپلیکیشن مدیریت سالن زیبایی</h1>
+    <p class="lead">پس از مشاهدهٔ بخش‌ها و امکانات اپلیکیشن، خوشحال می‌شویم نظر شما را بدانیم. پاسخ‌گویی کاملاً اختیاری است.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="card" id="form">
+    <form id="f" onsubmit="return false">
+      <div class="fld"><span class="fl">سمت شما</span><div class="opts two"><label class="opt"><input type="radio" name="role" value="مدیر سالن"><span>مدیر سالن</span></label><label class="opt"><input type="radio" name="role" value="آرتیست مستقل"><span>آرتیست مستقل</span></label></div></div>
+      <div class="fld"><span class="fl">۱. طراحی ظاهری و رابط کاربری اپلیکیشن را چطور ارزیابی می‌کنید؟</span><div class="opts four"><label class="opt"><input type="radio" name="q1" value="عالی"><span>عالی</span></label><label class="opt"><input type="radio" name="q1" value="خوب"><span>خوب</span></label><label class="opt"><input type="radio" name="q1" value="متوسط"><span>متوسط</span></label><label class="opt"><input type="radio" name="q1" value="ضعیف"><span>ضعیف</span></label></div></div>
+      <div class="fld"><span class="fl">۲. کار با بخش‌های مختلف اپلیکیشن را چقدر ساده و قابل فهم می‌دانید؟</span><div class="opts four"><label class="opt"><input type="radio" name="q2" value="بسیار ساده"><span>بسیار ساده</span></label><label class="opt"><input type="radio" name="q2" value="نسبتاً ساده"><span>نسبتاً ساده</span></label><label class="opt"><input type="radio" name="q2" value="کمی پیچیده"><span>کمی پیچیده</span></label><label class="opt"><input type="radio" name="q2" value="پیچیده"><span>پیچیده</span></label></div></div>
+      <div class="fld"><span class="fl">۳. امکانات اپلیکیشن تا چه اندازه نیازهای روزمرهٔ یک سالن زیبایی را پوشش می‌دهد؟</span><div class="opts four"><label class="opt"><input type="radio" name="q3" value="کاملاً"><span>کاملاً</span></label><label class="opt"><input type="radio" name="q3" value="تا حد زیادی"><span>تا حد زیادی</span></label><label class="opt"><input type="radio" name="q3" value="تا حدودی"><span>تا حدودی</span></label><label class="opt"><input type="radio" name="q3" value="کافی نیست"><span>کافی نیست</span></label></div></div>
+      <div class="fld"><span class="fl">۴. کدام بخش‌ها بیشتر به کارتان می‌آید؟ <small>(هر مورد که هست)</small></span><div class="opts two"><label class="opt"><input type="checkbox" name="q4" value="صفحهٔ خانه (هوم)"><span>صفحهٔ خانه (هوم)</span></label><label class="opt"><input type="checkbox" name="q4" value="مدیریت نوبت‌ها"><span>مدیریت نوبت‌ها</span></label><label class="opt"><input type="checkbox" name="q4" value="پروندهٔ مشتریان"><span>پروندهٔ مشتریان</span></label><label class="opt"><input type="checkbox" name="q4" value="امور مالی و حسابداری"><span>امور مالی و حسابداری</span></label><label class="opt"><input type="checkbox" name="q4" value="گزارش‌ها"><span>گزارش‌ها</span></label><label class="opt"><input type="checkbox" name="q4" value="یادآوری پیامکی"><span>یادآوری پیامکی</span></label><label class="opt"><input type="checkbox" name="q4" value="پشتیبان‌گیری"><span>پشتیبان‌گیری</span></label><label class="opt"><input type="checkbox" name="q4" value="سایر"><span>سایر</span></label></div><input type="text" id="q4o" placeholder="اگر سایر، بنویسید"></div>
+      <div class="fld"><span class="fl">۵. حاضرید به‌جای روش فعلی‌تان (دفتر، یادداشت، واتساپ و...) با این اپلیکیشن کار کنید؟</span><div class="opts one"><label class="opt"><input type="radio" name="q5" value="بله، از همین حالا"><span>بله، از همین حالا</span></label><label class="opt"><input type="radio" name="q5" value="بعد از اصلاح چند مورد"><span>بعد از اصلاح چند مورد</span></label><label class="opt"><input type="radio" name="q5" value="نه، همان روش قبلی"><span>نه، همان روش قبلی</span></label></div></div>
+      <div class="fld"><span class="fl">۶. این اپلیکیشن را به همکاران فعال در حوزهٔ زیبایی پیشنهاد می‌کنید؟</span><div class="opts three"><label class="opt"><input type="radio" name="q6" value="بله"><span>بله</span></label><label class="opt"><input type="radio" name="q6" value="شاید"><span>شاید</span></label><label class="opt"><input type="radio" name="q6" value="خیر"><span>خیر</span></label></div></div>
+      <div class="fld"><span class="fl">۷. کجا گیر کردید یا چه چیزی اذیتتان کرد؟</span><textarea id="q7"></textarea></div>
+      <div class="fld"><span class="fl">۸. چه امکانی کم است یا کدام کارتان را هنوز باید بیرون از اپلیکیشن انجام دهید؟</span><textarea id="q8"></textarea></div>
+    </form>
+  </section>
+
+  <section class="card" style="background:#fffaf0;border-color:#f0dcae">
+    <h2>۹. پرسش پایانی؛ قیمت</h2>
+    <p class="sec-t" style="margin-bottom:0">اپلیکیشن یک‌بار خرید است، همیشه مال شما می‌ماند و اشتراک ماهانه ندارد. با این شرایط، چه مبلغی را برای هر سالن منصفانه می‌دانید؟ نظر صادقانه‌تان برای ما مهم‌تر از نظر مودبانه است.</p>
+    <label class="fl" for="price">مبلغ منصفانه</label>
+    <div class="money"><input type="text" id="price" inputmode="numeric"><i>تومان</i></div>
+    <label class="fl" for="max">بالاتر از چه مبلغی دیگر نمی‌خرید؟ <small>(اختیاری)</small></label>
+    <div class="money"><input type="text" id="max" inputmode="numeric"><i>تومان</i></div>
+
+    <button class="cta" id="wa" type="button" style="margin-top:24px">ارسال نظر در واتساپ<small>پیام آماده می‌شود و شما فقط ارسال را می‌زنید</small></button>
+    <button class="sec" id="tg" type="button">ارسال در تلگرام</button>
+    <button class="sec" id="cp" type="button">فقط کپی متن</button>
+    <p id="msg"></p>
+    <p class="direct">نام و مشخصات لازم نیست. اطلاعات فقط در پیامی که خودتان می‌فرستید برای ما می‌رسد و در سایت ذخیره نمی‌شود.</p>
+  </section>
+</div>
+</main>
+
+<footer>© موبی‌گراف · mobigraph.ir</footer>
+
+<script>
+(function () {
+  var WA = "https://wa.me/mobigraph_ir";
+  var TG = "https://t.me/mobigraph_ir";
+  var Q = [["role","سمت"],["q1","طراحی ظاهری و رابط کاربری"],["q2","سادگی و قابل فهم بودن"],["q3","پوشش نیازهای روزمرهٔ سالن"],["q5","جایگزین روش فعلی"],["q6","پیشنهاد به همکاران"]];
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $("msg");
+  function faToEn(s) {
+    return String(s).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+                    .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  }
+  function enToFa(s) { return String(s).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+  function val(n) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; }
+  function vals(n) { var r = []; document.querySelectorAll('input[name="' + n + '"]:checked').forEach(function (i) { r.push(i.value); }); return r; }
+
+  ["price", "max"].forEach(function (id) { $(id).addEventListener("input", function () {
+    var d = faToEn(this.value).replace(/\D/g, "");
+    this.value = d ? enToFa(d.replace(/\B(?=(\d{3})+(?!\d))/g, "،")) : "";
+  }); });
+
+  function build() {
+    var L = ["ارزیابی اپلیکیشن مدیریت سالن زیبایی", ""];
+    Q.forEach(function (q) { var v = val(q[0]); if (v) L.push(q[1] + ": " + v); });
+    var q4 = vals("q4"), o = $("q4o").value.trim();
+    if (o && q4.indexOf("سایر") < 0) q4.push("سایر");
+    if (q4.length) L.push("بخش‌های مفید: " + q4.join("، ") + (o ? " (" + o + ")" : ""));
+    var q7 = $("q7").value.trim(), q8 = $("q8").value.trim();
+    if (q7 || q8) L.push("");
+    if (q7) L.push("مشکل یا چیزی که اذیت کرد: " + q7);
+    if (q8) L.push("امکان کم: " + q8);
+    if ($("price").value || $("max").value) L.push("");
+    if ($("price").value) L.push("مبلغ منصفانه: " + $("price").value + " تومان");
+    if ($("max").value) L.push("بالاتر از این نمی‌خرم: " + $("max").value + " تومان");
+    return L.length > 2 ? L.join("\n") : "";
+  }
+  function legacy(text) {
+    try { var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = document.execCommand("copy"); document.body.removeChild(t); return ok; } catch (e) { return false; }
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); });
+    return Promise.resolve(legacy(text));
+  }
+  function empty() { msg.style.color = "#c62828"; msg.textContent = "حداقل به یک سؤال پاسخ بدهید."; }
+  function send(base, withText) {
+    var text = build(); if (!text) return empty();
+    msg.style.color = "#2e7d32";
+    window.open(withText ? base + "?text=" + encodeURIComponent(text) : base, "_blank", "noopener");
+    copy(text).then(function (ok) {
+      msg.textContent = ok ? "پیام کپی هم شد. اگر خودکار در پیام‌رسان نیامد، فقط Paste و ارسال کنید." : "اگر متن خودکار نیامد، دکمهٔ «فقط کپی متن» را بزنید.";
+    });
+  }
+  $("wa").onclick = function () { send(WA, true); };
+  $("tg").onclick = function () { send(TG, false); };
+  $("cp").onclick = function () {
+    var text = build(); if (!text) return empty();
+    msg.style.color = "#2e7d32";
+    copy(text).then(function (ok) { msg.textContent = ok ? "کپی شد. حالا در پیام‌رسان Paste کنید." : "کپی انجام نشد؛ متن را دستی انتخاب کنید."; });
+  };
+})();
+</script>
+</body>
+</html>
