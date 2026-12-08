@@ -103,6 +103,10 @@ textarea:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
 .hint{font-size:13px;color:var(--mut);margin-top:2px}
 .opts.four{grid-template-columns:1fr 1fr}.opts.one{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}.q>.fl{margin-top:0}.card .fld{margin-top:2px}.fld+.fld{margin-top:14px}
 @media (max-width:360px){.opts.three{grid-template-columns:1fr}}
+.cta.wa{background:linear-gradient(180deg,#34d778,#1faa52);color:#fff;box-shadow:0 10px 30px #1faa5240}
+.cta.wa small{color:#e9fff1}
+.sec.et{background:linear-gradient(180deg,#ff9a4d,#f2711c);border-color:#f2711c;color:#fff}
+.sec.et small{color:#fff3e8 !important}
 </style>
 </head>
 <body>
@@ -138,8 +142,8 @@ textarea:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
     <label class="fl" for="max">بالاتر از چه مبلغی دیگر نمی‌خرید؟ <small>(اختیاری)</small></label>
     <div class="money"><input type="text" id="max" inputmode="numeric"><i>تومان</i></div>
 
-    <button class="cta" id="wa" type="button" style="margin-top:24px">ارسال نظر در واتساپ<small>پیام آماده می‌شود و شما فقط ارسال را می‌زنید</small></button>
-    <button class="sec" id="tg" type="button">ارسال در تلگرام</button>
+    <button class="cta wa" id="wa" type="button" style="margin-top:24px">ارسال نظر در واتساپ<small>پیام آماده می‌شود و شما فقط ارسال را می‌زنید</small></button>
+    <button class="sec et" id="tg" type="button">ارسال در ایتا<small style="display:block;font-weight:400;font-size:12.5px;color:var(--mut)">متن کپی می‌شود؛ در چت Paste کنید</small></button>
     <button class="sec" id="cp" type="button">فقط کپی متن</button>
     <p id="msg"></p>
     <p class="direct">نام و مشخصات لازم نیست. اطلاعات فقط در پیامی که خودتان می‌فرستید برای ما می‌رسد و در سایت ذخیره نمی‌شود.</p>
@@ -152,7 +156,7 @@ textarea:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
 <script>
 (function () {
   var WA = "https://wa.me/mobigraph_ir";
-  var TG = "https://t.me/mobigraph_ir";
+  var EITAA = "https://eitaa.com/mobigraph_ir";
   var Q = [["role","سمت"],["q1","طراحی ظاهری و رابط کاربری"],["q2","سادگی و قابل فهم بودن"],["q3","پوشش نیازهای روزمرهٔ سالن"],["q5","جایگزین روش فعلی"],["q6","پیشنهاد به همکاران"]];
   var $ = function (id) { return document.getElementById(id); };
   var msg = $("msg");
@@ -198,11 +202,12 @@ textarea:focus{outline:2px solid #f3c96988;border-color:var(--gold2)}
     msg.style.color = "#2e7d32";
     window.open(withText ? base + "?text=" + encodeURIComponent(text) : base, "_blank", "noopener");
     copy(text).then(function (ok) {
-      msg.textContent = ok ? "پیام کپی هم شد. اگر خودکار در پیام‌رسان نیامد، فقط Paste و ارسال کنید." : "اگر متن خودکار نیامد، دکمهٔ «فقط کپی متن» را بزنید.";
+      if (!withText) msg.textContent = ok ? "متن کپی شد. در ایتا، داخل چت نگه دارید، Paste بزنید و ارسال کنید." : "متن کپی نشد؛ دکمهٔ «فقط کپی متن» را بزنید و در ایتا Paste کنید.";
+      else msg.textContent = ok ? "پیام کپی هم شد. اگر خودکار در پیام‌رسان نیامد، فقط Paste و ارسال کنید." : "اگر متن خودکار نیامد، دکمهٔ «فقط کپی متن» را بزنید.";
     });
   }
   $("wa").onclick = function () { send(WA, true); };
-  $("tg").onclick = function () { send(TG, false); };
+  $("tg").onclick = function () { send(EITAA, false); };
   $("cp").onclick = function () {
     var text = build(); if (!text) return empty();
     msg.style.color = "#2e7d32";
