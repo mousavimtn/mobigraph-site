@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیشنهاد ویژه یلدا | اپلیکیشن اختصاصی زیبایی موبی‌گراف</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-navy: #121824;
+      --gold: #e2c285;
+      --gold-light: #f6e2b3;
+      --crimson: #8f1d2c;
+      --text-main: #f5f7fa;
+      --text-muted: #a3aebf;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --border-gold: rgba(226, 194, 133, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #181f30 0%, #07090d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .motion-wrapper {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, var(--bg-navy) 0%, var(--bg-dark) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(226, 194, 133, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* نوار پیشرفت بالای کادر */
+    .progress-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 14px 18px 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .progress-segment {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.1s linear;
+    }
+
+    /* کانتینر صحنه‌ها */
+    .stage {
+      position: relative;
+      height: 540px;
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* المان‌های مشترک */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(143, 29, 44, 0.35), rgba(226, 194, 133, 0.15));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    p.subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    /* قاب تصویر نمونه کار */
+    .showcase-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 22px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .showcase-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      animation: kenBurns 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    /* کارت‌های قیمت صحنه ۲ */
+    .plan-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      text-align: right;
+      position: relative;
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .plan-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--gold-light);
+    }
+
+    .discount-tag {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .plan-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .old-price {
+      font-size: 0.82rem;
+      color: #7b8698;
+      text-decoration: line-through;
+    }
+
+    .new-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ویژگی‌های صحنه ۳ */
+    .feature-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .feature-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(226, 194, 133, 0.14);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .sample-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(143, 29, 44, 0.2);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: right;
+    }
+
+    .sample-banner img {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    /* دکمه‌های سفارش */
+    .order-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .btn-order {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+    }
+
+    .sub-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .btn-telegram {
+      background: rgba(36, 161, 222, 0.18);
+      border: 1px solid rgba(36, 161, 222, 0.45);
+      color: #7ccbf2;
+    }
+
+    .btn-eitaa {
+      background: rgba(238, 114, 3, 0.18);
+      border: 1px solid rgba(238, 114, 3, 0.45);
+      color: #f7a65c;
+    }
+
+    .replay-link {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* نوار سفارش ثابت پایین */
+    .sticky-footer {
+      background: rgba(7, 9, 13, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sticky-footer a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 10px;
+      text-align: center;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="motion-wrapper">
+    <!-- نوار زمان ۴ صحنه -->
+    <div class="progress-bar">
+      <div class="progress-segment" onclick="goToScene(0)"><div class="progress-fill" id="prog-0"></div></div>
+      <div class="progress-segment" onclick="goToScene(1)"><div class="progress-fill" id="prog-1"></div></div>
+      <div class="progress-segment" onclick="goToScene(2)"><div class="progress-fill" id="prog-2"></div></div>
+      <div class="progress-segment" onclick="goToScene(3)"><div class="progress-fill" id="prog-3"></div></div>
+    </div>
+
+    <div class="stage">
+      <!-- صحنه ۱ -->
+      <div class="scene active" id="scene-0">
+        <div class="badge">🍉 هدیه روز آرایشگر و شب یلدا</div>
+        <h1>۵۰٪ تخفیف ویژه</h1>
+        <p class="subtitle">اپلیکیشن اختصاصی مدیریت سالن زیبایی و آرتیست‌ها<br>با نام، لوگو و هویت بصری خودتان</p>
+        <div class="showcase-frame">
+          <img src="1000455760.webp" alt="نمونه اپلیکیشن اختصاصی سالن زیبایی" />
+        </div>
+      </div>
+
+      <!-- صحنه ۲ -->
+      <div class="scene" id="scene-1">
+        <div class="badge">✨ دو نسخه اختصاصی</div>
+        <h2>انتخاب نسخه مناسب شما</h2>
+
+        <div class="plan-card">
+          <div class="plan-header">
+            <span class="plan-title">نسخه کامل سالن زیبایی</span>
+            <span class="discount-tag">۵۰٪ تخفیف</span>
+          </div>
+          <div class="plan-desc">نوبت‌دهی، پرونده مشتری، مدیریت پرسنل و درصد سهم، فاکتور، گزارش مالی و پیامک یادآوری</div>
+          <div class="price-row">
+            <span class="old-price">۹,۸۰۰,۰۰۰ تومان</span>
+            <span class="new-price">۴,۹۰۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-header">
+            <span class="plan-title">نسخه آرتیست زیبایی</span>
+            <span class="discount-tag">۵۰٪ تخفیف</span>
+          </div>
+          <div class="plan-desc">ثبت و مدیریت نوبت‌ها، سوابق مشتریان، صدور فاکتور، گزارش مالی و پیامک یادآوری</div>
+          <div class="price-row">
+            <span class="old-price">۵,۴۰۰,۰۰۰ تومان</span>
+            <span class="new-price">۲,۷۰۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- صحنه ۳ -->
+      <div class="scene" id="scene-2">
+        <div class="badge">💎 مالکیت دائمی</div>
+        <h2>چرا اپلیکیشن موبی‌گراف؟</h2>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">📴</div>
+            <div><strong>کاملاً آفلاین</strong> — اطلاعات روی گوشی شما می‌ماند و نیازی به اینترنت ندارید.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💳</div>
+            <div><strong>پرداخت یک‌باره</strong> — بدون هیچ‌گونه اشتراک ماهانه یا تمدید سالانه.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎨</div>
+            <div><strong>طراحی اختصاصی</strong> — ساخته‌شده با نام، لوگو و رنگ سالن شما.</div>
+          </div>
+        </div>
+
+        <div class="sample-banner">
+          <img src="1000455760.webp" alt="نمونه سالن شادی کریمی" />
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--gold-light);">نمونه اجرایی اختصاصی</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">اپلیکیشن مدیریت سالن زیبایی شادی کریمی</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صحنه ۴ -->
+      <div class="scene" id="scene-3">
+        <div class="badge">📲 سفارش سریع نسخه اختصاصی</div>
+        <h1>موبی‌گراف</h1>
+        <p class="subtitle" style="margin-bottom: 8px;">همین حالا نسخه اختصاصی خودتان را با ۵۰٪ تخفیف یلدا سفارش دهید</p>
+        <div style="font-size: 0.9rem; color: var(--gold); font-weight: 700; margin-bottom: 14px;" dir="ltr">@mobigraph_ir</div>
+
+        <div class="order-group">
+          <a class="btn-order btn-whatsapp" id="main-wa" target="_blank" rel="noopener">سفارش در واتساپ (mobigraph_ir)</a>
+          <div class="sub-buttons">
+            <a class="btn-order btn-telegram" id="main-tg" target="_blank" rel="noopener">تلگرام</a>
+            <a class="btn-order btn-eitaa" id="main-et" target="_blank" rel="noopener">ایتا</a>
+          </div>
+        </div>
+
+        <button class="replay-link" onclick="goToScene(0)">مشاهده مجدد معرفی</button>
+      </div>
+    </div>
+
+    <!-- نوار سفارش همیشه در دسترس -->
+    <div class="sticky-footer">
+      <a id="foot-wa" style="background:#1ea952;" target="_blank" rel="noopener">سفارش واتساپ</a>
+      <a id="foot-tg" style="background:#2481cc;" target="_blank" rel="noopener">تلگرام</a>
+      <a id="foot-et" style="background:#d96600;" target="_blank" rel="noopener">ایتا</a>
+    </div>
+  </div>
+
+  <script>
+    const ORDER_CONFIG = {
+      id: 'mobigraph_ir',
+      message: 'سلام، برای سفارش اپلیکیشن اختصاصی زیبایی با ۵۰٪ تخفیف یلدا پیام می‌دهم.'
+    };
+
+    const encodedMsg = encodeURIComponent(ORDER_CONFIG.message);
+    const links = {
+      whatsapp: `https://wa.me/${ORDER_CONFIG.id}?text=${encodedMsg}`,
+      telegram: `https://t.me/${ORDER_CONFIG.id}?text=${encodedMsg}`,
+      eitaa: `https://eitaa.com/${ORDER_CONFIG.id}`
+    };
+
+    ['main-wa', 'foot-wa'].forEach(id => document.getElementById(id).href = links.whatsapp);
+    ['main-tg', 'foot-tg'].forEach(id => document.getElementById(id).href = links.telegram);
+    ['main-et', 'foot-et'].forEach(id => document.getElementById(id).href = links.eitaa);
+
+    const SCENE_DURATION = 4200; // مدت هر صحنه (میلی‌ثانیه)
+    const TOTAL_SCENES = 4;
+    let currentScene = 0;
+    let elapsed = 0;
+    let lastTime = performance.now();
+
+    function goToScene(index) {
+      currentScene = index;
+      elapsed = 0;
+      updateUI();
+    }
+
+    function updateUI() {
+      for (let i = 0; i < TOTAL_SCENES; i++) {
+        const sceneEl = document.getElementById(`scene-${i}`);
+        const progEl = document.getElementById(`prog-${i}`);
+
+        if (i === currentScene) {
+          sceneEl.classList.add('active');
+          progEl.style.width = `${Math.min((elapsed / SCENE_DURATION) * 100, 100)}%`;
+        } else {
+          sceneEl.classList.remove('active');
+          progEl.style.width = i < currentScene ? '100%' : '0%';
+        }
+      }
+    }
+
+    function tick(now) {
+      const dt = now - lastTime;
+      lastTime = now;
+
+      if (currentScene < TOTAL_SCENES - 1) {
+        elapsed += dt;
+        if (elapsed >= SCENE_DURATION) {
+          currentScene++;
+          elapsed = 0;
+        }
+      } else {
+        // در صحنه پایانی نوار پر می‌شود و روی دکمه‌های سفارش می‌ماند
+        elapsed = Math.min(elapsed + dt, SCENE_DURATION);
+      }
+
+      updateUI();
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
