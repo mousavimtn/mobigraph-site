@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e1222">
-<meta name="description" content="پیشنهاد ویژه روز آرایشگر و شب یلدا: اپلیکیشن مدیریت سالن زیبایی نوبت‌یار با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر.">
+<meta name="description" content="پیشنهاد ویژه روز آرایشگر و شب یلدا: اپلیکیشن‌های اختصاصی مدیریت سالن و آرتیست‌های زیبایی با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر.">
 <meta property="og:title" content="پیشنهاد ویژه یلدا | اپلیکیشن مدیریت سالن زیبایی">
-<meta property="og:description" content="نوبت‌یار با ۵۰٪ تخفیف، از روز آرایشگر تا شب یلدا.">
+<meta property="og:description" content="اپلیکیشن‌های اختصاصی موبی‌گراف با ۵۰٪ تخفیف، از روز آرایشگر تا شب یلدا.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <title>پیشنهاد ویژه یلدا | اپلیکیشن مدیریت سالن زیبایی موبی‌گراف</title>
@@ -61,7 +61,8 @@ h1 em{font-style:normal;color:var(--gold)}
 .tbox span{font-size:11px;color:var(--muted)}
 
 /* کارت قیمت */
-.price-card{position:relative;max-width:520px;margin:34px auto 0;padding:28px 26px;border:1px solid rgba(233,199,123,.4);border-radius:26px;background:linear-gradient(150deg,#232b47,#161c30);box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center}
+.offers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:920px;margin:34px auto 0;align-items:stretch}
+.price-card{position:relative;max-width:none;width:100%;margin:0;padding:28px 26px;border:1px solid rgba(233,199,123,.4);border-radius:26px;background:linear-gradient(150deg,#232b47,#161c30);box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center}
 .price-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#c72b3b,#f06a72,#e9c77b)}
 .ribbon{position:absolute;top:-15px;right:50%;transform:translateX(50%);background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 18px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(216,40,63,.4)}
 .pc-title{font-size:21px;font-weight:700;margin:10px 0 0}
@@ -128,6 +129,7 @@ footer a{color:var(--gold)}
  .deco.pom{width:80px;right:1%}.deco.melon{width:90px}.deco.scissors,.deco.comb{display:none}
 }
 @media(max-width:560px){
+ .offers-grid{grid-template-columns:1fr;max-width:520px}
  section{padding:48px 0}
  .hero{padding:40px 0 52px}
  .grid3{grid-template-columns:1fr}
@@ -181,8 +183,8 @@ footer a{color:var(--gold)}
 
   <div class="wrap" style="position:relative">
     <span class="chip"><span class="dot"></span> پیشنهاد ویژه روز آرایشگر تا شب یلدا</span>
-    <h1>اپلیکیشن مدیریت سالن زیبایی<br><em>با ۵۰٪ تخفیف</em></h1>
-    <p class="lead">نوبت‌دهی، پرونده مشتری، یادآوری پیامکی، فاکتور و گزارش مالی؛ همه در یک اپ اختصاصی با نام و لوگوی سالن شما، کاملاً آفلاین و بدون اشتراک ماهانه.</p>
+    <h1>اپلیکیشن اختصاصی کسب‌وکار زیبایی<br><em>با ۵۰٪ تخفیف</em></h1>
+    <p class="lead">ثبت نوبت، پرونده مشتری، یادآوری پیامکی، فاکتور و گزارش مالی؛ در دو نسخه اختصاصی برای سالن‌های زیبایی و آرتیست‌های مستقل، کاملاً آفلاین و بدون اشتراک ماهانه.</p>
 
     <div class="timer-label" id="timerLabel">تا پایان پیشنهاد (شب یلدا):</div>
     <div class="timer" id="timer" role="timer" aria-live="off">
@@ -192,18 +194,22 @@ footer a{color:var(--gold)}
       <div class="tbox"><strong id="tD">۰</strong><span>روز</span></div>
     </div>
 
-    <div class="price-card" id="offer">
+    <div class="offers-grid">
+    <div class="price-card" id="offer-salon">
       <span class="ribbon">۵۰٪ تخفیف ویژه یلدا</span>
-      <div class="pc-title">نوبت‌یار؛ اپلیکیشن مدیریت سالن زیبایی</div>
+      <div class="pc-title">اپلیکیشن مدیریت سالن زیبایی</div>
       <p class="pc-sub">نسخه کامل با نام و لوگوی اختصاصی شما</p>
       <div class="old" id="oldPrice">۹,۸۰۰,۰۰۰ تومان</div>
       <div class="now"><span id="nowPrice">۴,۹۰۰,۰۰۰</span> <small>تومان</small></div>
       <span class="save" id="savePrice">صرفه‌جویی ۴,۹۰۰,۰۰۰ تومان</span>
       <ul class="pc-list">
-        <li>نوبت‌دهی و مدیریت مشتریان</li>
+        <li>ثبت نوبت و پرونده مشتری</li>
+        <li>مدیریت پرسنل و درصد سهم</li>
         <li>صدور فاکتور و رسید</li>
         <li>گزارش‌های مالی</li>
-        <li>یادآوری پیامکی</li>
+        <li>پیامک یادآوری نوبت و پیامک مناسبتی</li>
+        <li>تخفیف تولد مشتریان</li>
+        <li>باشگاه مشتریان و تخفیف وفاداری</li>
         <li>کاملاً آفلاین</li>
         <li>پشتیبان‌گیری</li>
         <li>نام، لوگو و رنگ اختصاصی</li>
@@ -220,7 +226,37 @@ footer a{color:var(--gold)}
         </div>
       </div>
       <p class="note">با زدن دکمه، پیام آماده در واتساپ باز می‌شود و شماره کارت برای واریز را برایتان می‌فرستیم.</p>
-      <p class="ended" id="endedMsg">مهلت پیشنهاد ویژه یلدا به پایان رسید. قیمت عادی نوبت‌یار را از طریق پیام‌رسان بپرسید.</p>
+      <p class="ended" id="endedMsg">مهلت پیشنهاد ویژه یلدا به پایان رسید. برای اطلاع از قیمت عادی، از طریق پیام‌رسان با ما در ارتباط باشید.</p>
+    </div>
+
+    <div class="price-card" id="offer-artist">
+      <span class="ribbon">۵۰٪ تخفیف ویژه یلدا</span>
+      <div class="pc-title">اپلیکیشن مدیریت آرتیست‌های زیبایی</div>
+      <p class="pc-sub">نسخه اختصاصی با نام، لوگو و هویت بصری شما</p>
+      <div class="old" id="artistOldPrice">۵,۴۰۰,۰۰۰ تومان</div>
+      <div class="now"><span id="artistNowPrice">۲,۷۰۰,۰۰۰</span> <small>تومان</small></div>
+      <span class="save">صرفه‌جویی ۲,۷۰۰,۰۰۰ تومان</span>
+      <ul class="pc-list">
+        <li>ثبت و مدیریت نوبت‌ها</li>
+        <li>پرونده و سوابق مشتریان</li>
+        <li>صدور فاکتور و رسید</li>
+        <li>گزارش‌های مالی</li>
+        <li>یادآوری پیامکی نوبت</li>
+        <li>کاملاً آفلاین</li>
+        <li>پشتیبان‌گیری از اطلاعات</li>
+        <li>پرداخت یک‌باره، بدون اشتراک</li>
+      </ul>
+      <div class="pc-cta">
+        <a class="btn btn-wa" id="waArtist" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">
+          سفارش اپلیکیشن آرتیست
+        </a>
+        <div class="alt">
+          <a class="btn tg" href="https://t.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در تلگرام</a>
+          <a class="btn ei" href="https://eitaa.com/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در ایتا</a>
+        </div>
+      </div>
+      <p class="note">با زدن دکمه، پیام آماده سفارش در واتساپ باز می‌شود.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -241,10 +277,14 @@ footer a{color:var(--gold)}
   <div class="wrap">
     <div class="sh"><span class="kicker">FEATURES</span><h2>با این اپ چه چیزی می‌گیرید؟</h2><p>هر چیزی که برای مدیریت روزمره سالن لازم دارید، در یک برنامه.</p></div>
     <div class="grid3">
-      <article class="card"><div class="i">📅</div><h3>نوبت‌دهی و مشتریان</h3><p>ثبت نوبت، پرونده هر مشتری و سابقه خدمات، همیشه در دسترس.</p></article>
-      <article class="card"><div class="i">💬</div><h3>یادآوری پیامکی</h3><p>یادآوری خودکار نوبت برای مشتریان با سیم‌کارت گوشی خودتان.</p></article>
+      <article class="card"><div class="i">📅</div><h3>ثبت نوبت و پرونده مشتری</h3><p>ثبت و مدیریت نوبت‌ها، نگهداری اطلاعات مشتریان و مشاهده سوابق خدمات هر فرد.</p></article>
+      <article class="card"><div class="i">💬</div><h3>پیامک یادآوری و مناسبتی</h3><p>ارسال پیامک یادآوری نوبت و پیام‌های مناسبتی برای ارتباط بهتر با مشتریان.</p></article>
       <article class="card"><div class="i">🧾</div><h3>فاکتور و رسید</h3><p>صدور فاکتور با نام و لوگوی سالن شما و ارسال آن از طریق پیام‌رسان.</p></article>
       <article class="card"><div class="i">📊</div><h3>گزارش مالی</h3><p>درآمد، عملکرد خدمات و تحلیل مشتریان در یک نگاه.</p></article>
+      <article class="card"><div class="i">👥</div><h3>مدیریت پرسنل و درصد سهم</h3><p>مدیریت اعضای تیم و محاسبه سهم هر پرسنل از خدمات.</p></article>
+      <article class="card"><div class="i">🎉</div><h3>پیامک‌های مناسبتی و یادآوری نوبت</h3><p>ارتباط با مشتریان با پیامک یادآوری نوبت و پیام‌های مناسبتی.</p></article>
+      <article class="card"><div class="i">💎</div><h3>باشگاه مشتریان و تخفیف وفاداری</h3><p>تقویت ارتباط با مشتریان و ارائه تخفیف برای مشتریان وفادار.</p></article>
+      <article class="card"><div class="i">🎂</div><h3>تخفیف تولد مشتریان</h3><p>در نظر گرفتن تخفیف ویژه برای مشتریان در مناسبت تولد.</p></article>
       <article class="card"><div class="i">📴</div><h3>کاملاً آفلاین</h3><p>اطلاعات روی گوشی شما می‌ماند و برای کار با اپ اینترنت لازم نیست.</p></article>
       <article class="card"><div class="i">🎨</div><h3>برند اختصاصی شما</h3><p>اپ با نام، لوگو، آیکن و رنگ سالن شما ساخته می‌شود.</p></article>
     </div>
@@ -276,8 +316,8 @@ footer a{color:var(--gold)}
 
 <section class="final">
   <div class="wrap">
-    <h2>شب یلدا فرصت ویژه‌ای برای سالن شماست</h2>
-    <p>۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر. همین الان پیام بدهید.</p>
+    <h2>شب یلدا فرصت ویژه‌ای برای کسب‌وکار زیبایی شماست</h2>
+    <p>هر دو نسخه با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر. برای انتخاب نسخه مناسب پیام بدهید.</p>
     <a class="btn btn-wa" id="waFinal" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
   </div>
 </section>
@@ -286,44 +326,53 @@ footer a{color:var(--gold)}
 <footer><div class="wrap">© <a href="./">MobiGraph</a> — طراحی و تولید اپلیکیشن‌های اختصاصی</div></footer>
 
 <div class="sticky" aria-label="سفارش سریع">
-  <div class="p"><s id="stOld">۹,۸۰۰,۰۰۰</s><b id="stNow">۴,۹۰۰,۰۰۰ تومان</b></div>
+  <div class="p">قیمت ویژه هر دو نسخه با ۵۰٪ تخفیف<b id="stNow">از ۲,۷۰۰,۰۰۰ تومان</b></div>
   <a class="btn btn-wa" id="waSticky" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
 </div>
 
 <script>
 (() => {
-  // تنظیمات پیشنهاد: فقط همین مقادیر را عوض کنید
-  const OLD_PRICE = 9800000;
-  const DISCOUNT  = 50;                          // درصد
-  const END       = '2026-12-22T00:00:00+03:30'; // پایان ۳۰ آذر ۱۴۰۵ (۱ دی، ساعت ۰۰:۰۰ تهران)
-  const WA        = 'https://wa.me/mobigraph_ir';
-
+  const DISCOUNT = 50;
+  const END = '2026-12-22T00:00:00+03:30';
+  const WA = 'https://wa.me/mobigraph_ir';
   const fa = n => Number(n).toLocaleString('fa-IR');
   const pad = n => String(n).padStart(2, '0').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-  const NEW_PRICE = Math.round(OLD_PRICE * (100 - DISCOUNT) / 100);
   const $ = id => document.getElementById(id);
 
-  $('oldPrice').textContent = fa(OLD_PRICE) + ' تومان';
-  $('nowPrice').textContent = fa(NEW_PRICE);
-  $('savePrice').textContent = 'صرفه‌جویی ' + fa(OLD_PRICE - NEW_PRICE) + ' تومان';
-  $('stOld').textContent = fa(OLD_PRICE);
-  $('stNow').textContent = fa(NEW_PRICE) + ' تومان';
+  const offers = [
+    { id: 'waMain', name: 'اپلیکیشن مدیریت سالن زیبایی', oldPrice: 9800000, newPrice: 4900000 },
+    { id: 'waArtist', name: 'اپلیکیشن مدیریت آرتیست‌های زیبایی', oldPrice: 5400000, newPrice: 2700000 }
+  ];
 
-  const msg = 'سلام، می‌خواهم اپلیکیشن مدیریت سالن زیبایی (نوبت‌یار) را با تخفیف ویژه ' + fa(DISCOUNT) +
-              '٪ یلدا سفارش بدهم. لطفاً شماره کارت برای واریز مبلغ ' + fa(NEW_PRICE) + ' تومان را بفرستید.';
-  const link = WA + '?text=' + encodeURIComponent(msg);
-  ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).href = link);
+  offers.forEach(offer => {
+    const message = 'سلام، می‌خواهم ' + offer.name + ' را با تخفیف ویژه ' + fa(DISCOUNT) +
+      '٪ یلدا سفارش بدهم. لطفاً راهنمایی و شرایط سفارش را اعلام کنید. مبلغ با تخفیف: ' +
+      fa(offer.newPrice) + ' تومان.';
+    const link = WA + '?text=' + encodeURIComponent(message);
+    const button = $(offer.id);
+    if (button) button.href = link;
+    if (button) button.addEventListener('click', () => {
+      try { ym(114966131, 'reachGoal', offer.id === 'waMain' ? 'yalda_salon_whatsapp' : 'yalda_artist_whatsapp'); } catch (e) {}
+    });
+  });
 
-  ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).addEventListener('click', () => { try { ym(114966131, 'reachGoal', 'yalda_whatsapp'); } catch (e) {} }));
+  ['waFinal', 'waSticky'].forEach(id => {
+    const el = $(id);
+    if (el) el.href = WA + '?text=' + encodeURIComponent('سلام، برای سفارش اپلیکیشن اختصاصی موبی‌گراف ویژه سالن یا آرتیست زیبایی راهنمایی می‌خواهم.');
+  });
 
   const end = new Date(END).getTime();
   function tick() {
     const left = end - Date.now();
     if (left <= 0) {
       document.body.classList.add('ended-mode');
-      ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).href = WA);
-      $('nowPrice').textContent = fa(OLD_PRICE);
-      $('stNow').textContent = fa(OLD_PRICE) + ' تومان';
+      ['waMain', 'waArtist', 'waFinal', 'waSticky'].forEach(id => {
+        const el = $(id);
+        if (el) el.href = WA;
+      });
+      $('nowPrice').textContent = fa(9800000);
+      $('artistNowPrice').textContent = fa(5400000);
+      $('stNow').textContent = 'قیمت عادی';
       return;
     }
     const s = Math.floor(left / 1000);
