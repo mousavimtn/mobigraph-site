@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1222">
+<meta name="description" content="پیشنهاد ویژه روز آرایشگر و شب یلدا: اپلیکیشن مدیریت سالن زیبایی نوبت‌یار با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر.">
+<meta property="og:title" content="پیشنهاد ویژه یلدا | اپلیکیشن مدیریت سالن زیبایی">
+<meta property="og:description" content="نوبت‌یار با ۵۰٪ تخفیف، از روز آرایشگر تا شب یلدا.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<title>پیشنهاد ویژه یلدا | اپلیکیشن مدیریت سالن زیبایی موبی‌گراف</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mobigraph.ir/yalda.html">
+<meta property="og:url" content="https://mobigraph.ir/yalda.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+:root{--bg:#0e1222;--bg2:#171d31;--panel:#1a2138;--line:#2f3856;--gold:#e8c77d;--gold2:#f5dda5;--red:#d8283f;--red2:#f0485d;--pink:#f3a6b3;--text:#fbf6f2;--muted:#c8b6c0;--green:#2ecc71}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 85% 5%,rgba(91,62,92,.2),transparent 35%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,Arial,sans-serif;line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.wrap{width:min(1040px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:14px;border:1px solid var(--line);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;color:var(--text);background:transparent}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn-wa{background:linear-gradient(135deg,#d8283f,#b01a33);border-color:#d8283f;color:#fff;box-shadow:0 12px 30px rgba(216,40,63,.35);font-size:17px;padding:16px 28px}
+.btn-wa:hover{background:linear-gradient(135deg,#ef4458,#c8223c);border-color:#ef4458}
+.ico{width:22px;height:22px;flex:0 0 22px}
+
+/* نوار بالا */
+.topbar{background:linear-gradient(90deg,#8e1a2d,#c42a40,#8e1a2d);text-align:center;font-size:13px;padding:8px 12px;color:#fff}
+.topbar b{color:var(--gold2)}
+header{position:sticky;top:0;z-index:20;background:rgba(14,18,34,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,199,123,.16)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand img{width:130px;height:auto}
+.nav a.back{font-size:13px;color:var(--muted)}
+.nav a.back:hover{color:var(--gold)}
+
+/* هیرو */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;text-align:center;
+ background:radial-gradient(ellipse at 50% 0,rgba(216,40,63,.28),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(233,199,123,.10),transparent 40%),linear-gradient(180deg,#171d31,#0e1222)}
+.deco{position:absolute;pointer-events:none;opacity:.9}
+.deco.pom{width:120px;top:34px;right:3%;transform:rotate(-12deg)}
+.deco.melon{width:150px;bottom:30px;left:2%;transform:rotate(10deg)}
+.deco.scissors{width:110px;top:40px;left:5%;opacity:.35}
+.deco.comb{width:130px;bottom:40px;right:4%;opacity:.3;transform:rotate(-18deg)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #7a3b4c;background:rgba(216,40,63,.12);color:#ffc9d0;border-radius:50px;padding:5px 15px;font-size:12px}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.5;margin:18px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{max-width:620px;margin:0 auto;color:var(--muted);font-size:15px}
+
+/* شمارنده */
+.timer-label{margin-top:30px;font-size:13px;color:var(--pink)}
+.timer{display:flex;justify-content:center;gap:10px;margin-top:8px;direction:ltr}
+.tbox{min-width:72px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:rgba(26,33,56,.85)}
+.tbox strong{display:block;font-size:30px;line-height:1.3;color:var(--gold2);font-variant-numeric:tabular-nums}
+.tbox span{font-size:11px;color:var(--muted)}
+
+/* کارت قیمت */
+.price-card{position:relative;max-width:520px;margin:34px auto 0;padding:28px 26px;border:1px solid rgba(233,199,123,.4);border-radius:26px;background:linear-gradient(150deg,#232b47,#161c30);box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center}
+.price-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#c72b3b,#f06a72,#e9c77b)}
+.ribbon{position:absolute;top:-15px;right:50%;transform:translateX(50%);background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 18px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(216,40,63,.4)}
+.pc-title{font-size:21px;font-weight:700;margin:10px 0 0}
+.pc-sub{font-size:13px;color:var(--muted);margin:0}
+.old{font-size:17px;color:#a98d9b;text-decoration:line-through;text-decoration-thickness:2px;margin-top:16px}
+.now{font-size:clamp(38px,9vw,54px);font-weight:900;color:var(--red2);line-height:1.4;text-shadow:0 0 30px rgba(240,72,93,.2)}
+.now small{font-size:16px;font-weight:700}
+.save{display:inline-block;margin-top:2px;font-size:12px;color:#ffc9d0;background:rgba(216,40,63,.14);border:1px solid rgba(216,40,63,.35);border-radius:30px;padding:2px 12px}
+.pc-list{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;text-align:right}
+.pc-list li{font-size:13px;color:var(--muted);display:flex;gap:7px}
+.pc-list li:before{content:"✓";color:var(--gold);font-weight:700}
+.pc-cta{display:flex;flex-direction:column;gap:10px}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alt .btn{font-size:13px;padding:11px 10px}
+.alt .tg{border-color:#2a91d2}.alt .ei{border-color:#e37600}
+.note{font-size:11px;color:var(--muted);margin:12px 0 0}
+.ended{display:none;margin-top:14px;font-size:13px;color:var(--gold2)}
+body.ended-mode .timer,body.ended-mode .timer-label{display:none}
+body.ended-mode .ended{display:block}
+body.ended-mode .ribbon,body.ended-mode .save,body.ended-mode .old,body.ended-mode .topbar{display:none}
+
+/* بخش‌ها */
+section{padding:64px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 32px}
+.kicker{font-size:12px;color:var(--gold)}
+.sh h2{font-size:clamp(23px,3vw,32px);line-height:1.5;margin:4px 0 8px}
+.sh p{color:var(--muted);font-size:14px;margin:0}
+
+/* تبریک روز آرایشگر */
+.greet{padding:0}
+.greet-box{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:24px 28px;border:1px solid rgba(233,199,123,.35);border-radius:22px;background:linear-gradient(120deg,rgba(233,199,123,.12),rgba(243,166,179,.08))}
+.greet-box svg{width:64px;flex:0 0 64px;color:var(--gold)}
+.greet-box h3{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.greet-box p{margin:0;font-size:13px;color:var(--muted)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.card .i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(233,199,123,.1);color:var(--gold);font-size:22px}
+.card h3{font-size:16px;margin:12px 0 4px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.steps{counter-reset:s}
+.step{position:relative;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.step:before{counter-increment:s;content:counter(s,persian);position:absolute;top:-14px;right:20px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.step h3{font-size:16px;margin:6px 0 4px}.step p{font-size:13px;color:var(--muted);margin:0}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.trust span{font-size:12px;color:var(--gold2);border:1px solid rgba(233,199,123,.3);border-radius:30px;padding:5px 14px;background:rgba(233,199,123,.05)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:20px;line-height:1.4}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+.final{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(216,40,63,.25),transparent 60%),#171d31;border-block:1px solid var(--line)}
+.final h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 8px}
+.final p{color:var(--muted);margin:0 0 22px;font-size:14px}
+footer{padding:24px 0 30px;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--gold)}
+.sticky{display:none}
+
+@media(max-width:800px){
+ .grid3{grid-template-columns:1fr 1fr}
+ .deco.pom{width:80px;right:1%}.deco.melon{width:90px}.deco.scissors,.deco.comb{display:none}
+}
+@media(max-width:560px){
+ section{padding:48px 0}
+ .hero{padding:40px 0 52px}
+ .grid3{grid-template-columns:1fr}
+ .pc-list{grid-template-columns:1fr}
+ .tbox{min-width:62px}.tbox strong{font-size:25px}
+ .greet-box{flex-direction:column;text-align:center}
+ .deco.melon{display:none}
+ body{padding-bottom:78px}
+ .sticky{display:flex;position:fixed;z-index:30;bottom:10px;left:12px;right:12px;padding:8px;gap:10px;align-items:center;background:rgba(14,18,34,.95);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px)}
+ .sticky .p{flex:1;line-height:1.4;font-size:11px;color:var(--muted)}
+ .sticky .p b{display:block;font-size:16px;color:var(--red2)}
+ .sticky .btn{padding:11px 16px;font-size:13px}
+ body.ended-mode .sticky .p s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114966131', 'ym');
+    ym(114966131, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114966131" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+<div class="topbar" id="topbar">🎁 هدیه روز آرایشگر و شب یلدا: <b>۵۰٪ تخفیف</b> روی اپلیکیشن مدیریت سالن زیبایی؛ فقط تا پایان ۳۰ آذر</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="موبی‌گراف، صفحه اصلی"><img src="assets/mobigraph-logo.svg" alt="لوگوی موبی‌گراف"></a>
+    <a class="back" href="./">← بازگشت به سایت</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <!-- انار -->
+  <svg class="deco pom" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22l-8-10 8 4 8-4-8 10z" fill="#c96a5a"/><circle cx="50" cy="56" r="34" fill="#c4182f"/><circle cx="50" cy="56" r="34" fill="url(#pg)"/><circle cx="38" cy="46" r="6" fill="#ff8fa0" opacity=".5"/><defs><radialGradient id="pg" cx=".35" cy=".3"><stop offset="0" stop-color="#ff5a70" stop-opacity=".7"/><stop offset="1" stop-color="#7a0b1e" stop-opacity=".6"/></radialGradient></defs></svg>
+  <!-- هندوانه -->
+  <svg class="deco melon" viewBox="0 0 120 70" aria-hidden="true"><path d="M5 10a55 55 0 0 0 110 0z" fill="#1f8a3c"/><path d="M12 10a48 48 0 0 0 96 0z" fill="#e8f5d0"/><path d="M17 10a43 43 0 0 0 86 0z" fill="#e23a4f"/><g fill="#1a0b17"><ellipse cx="42" cy="26" rx="2" ry="3.4"/><ellipse cx="60" cy="34" rx="2" ry="3.4"/><ellipse cx="78" cy="26" rx="2" ry="3.4"/><ellipse cx="52" cy="20" rx="2" ry="3.4"/><ellipse cx="70" cy="20" rx="2" ry="3.4"/></g></svg>
+  <!-- قیچی -->
+  <svg class="deco scissors" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#e9c77b" stroke-width="3" stroke-linecap="round"><circle cx="26" cy="74" r="12"/><circle cx="74" cy="74" r="12"/><path d="M34 65 72 12M66 65 28 12"/></svg>
+  <!-- شانه -->
+  <svg class="deco comb" viewBox="0 0 120 40" aria-hidden="true" fill="none" stroke="#e9c77b" stroke-width="3" stroke-linecap="round"><rect x="4" y="4" width="112" height="14" rx="4"/><path d="M12 18v18M24 18v18M36 18v18M48 18v18M60 18v18M72 18v18M84 18v18M96 18v18M108 18v18"/></svg>
+
+  <div class="wrap" style="position:relative">
+    <span class="chip"><span class="dot"></span> پیشنهاد ویژه روز آرایشگر تا شب یلدا</span>
+    <h1>اپلیکیشن مدیریت سالن زیبایی<br><em>با ۵۰٪ تخفیف</em></h1>
+    <p class="lead">نوبت‌دهی، پرونده مشتری، یادآوری پیامکی، فاکتور و گزارش مالی؛ همه در یک اپ اختصاصی با نام و لوگوی سالن شما، کاملاً آفلاین و بدون اشتراک ماهانه.</p>
+
+    <div class="timer-label" id="timerLabel">تا پایان پیشنهاد (شب یلدا):</div>
+    <div class="timer" id="timer" role="timer" aria-live="off">
+      <div class="tbox"><strong id="tS">۰۰</strong><span>ثانیه</span></div>
+      <div class="tbox"><strong id="tM">۰۰</strong><span>دقیقه</span></div>
+      <div class="tbox"><strong id="tH">۰۰</strong><span>ساعت</span></div>
+      <div class="tbox"><strong id="tD">۰</strong><span>روز</span></div>
+    </div>
+
+    <div class="price-card" id="offer">
+      <span class="ribbon">۵۰٪ تخفیف ویژه یلدا</span>
+      <div class="pc-title">نوبت‌یار؛ اپلیکیشن مدیریت سالن زیبایی</div>
+      <p class="pc-sub">نسخه کامل با نام و لوگوی اختصاصی شما</p>
+      <div class="old" id="oldPrice">۹,۸۰۰,۰۰۰ تومان</div>
+      <div class="now"><span id="nowPrice">۴,۹۰۰,۰۰۰</span> <small>تومان</small></div>
+      <span class="save" id="savePrice">صرفه‌جویی ۴,۹۰۰,۰۰۰ تومان</span>
+      <ul class="pc-list">
+        <li>نوبت‌دهی و مدیریت مشتریان</li>
+        <li>صدور فاکتور و رسید</li>
+        <li>گزارش‌های مالی</li>
+        <li>یادآوری پیامکی</li>
+        <li>کاملاً آفلاین</li>
+        <li>پشتیبان‌گیری</li>
+        <li>نام، لوگو و رنگ اختصاصی</li>
+        <li>پرداخت یک‌باره، بدون اشتراک</li>
+      </ul>
+      <div class="pc-cta">
+        <a class="btn btn-wa" id="waMain" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M6.1 18.3 7 15.2a7.1 7.1 0 1 1 2.2 2.1l-3.1 1Zm3.3-2.2.4.2a5.2 5.2 0 1 0-1.3-1.3l.2.4-.5 1.5 1.2-.8Zm5.1-2.8c-.2-.1-1-.5-1.2-.5s-.3-.1-.5.1-.5.5-.6.6-.2.1-.4 0a4.4 4.4 0 0 1-1.3-.8 4.9 4.9 0 0 1-.9-1.1c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.3l-.5-1.2c-.1-.3-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.7.7-.7 1.6s.7 1.8.8 1.9a7.5 7.5 0 0 0 2.9 2.6c.4.2.8.3 1 .4.4.1.8.1 1.1.1.3-.1 1-.4 1.1-.8.1-.4.1-.7.1-.8s-.1-.2-.3-.3Z"/></svg>
+          سفارش در واتساپ
+        </a>
+        <div class="alt">
+          <a class="btn tg" href="https://t.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در تلگرام</a>
+          <a class="btn ei" href="https://eitaa.com/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در ایتا</a>
+        </div>
+      </div>
+      <p class="note">با زدن دکمه، پیام آماده در واتساپ باز می‌شود و شماره کارت برای واریز را برایتان می‌فرستیم.</p>
+      <p class="ended" id="endedMsg">مهلت پیشنهاد ویژه یلدا به پایان رسید. قیمت عادی نوبت‌یار را از طریق پیام‌رسان بپرسید.</p>
+    </div>
+  </div>
+</section>
+
+<section class="greet">
+  <div class="wrap">
+    <div class="greet-box">
+      <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="26" cy="74" r="12"/><circle cx="74" cy="74" r="12"/><path d="M34 65 72 12M66 65 28 12"/></svg>
+      <div>
+        <h3>روز آرایشگر مبارک 💈</h3>
+        <p>به همه آرایشگران، سالن‌داران و هنرمندان زیبایی؛ به‌مناسبت روز آرایشگر و شب یلدا، این پیشنهاد را به شما هدیه می‌دهیم تا مدیریت سالن‌تان ساده‌تر و هوشمندتر شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">FEATURES</span><h2>با این اپ چه چیزی می‌گیرید؟</h2><p>هر چیزی که برای مدیریت روزمره سالن لازم دارید، در یک برنامه.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="i">📅</div><h3>نوبت‌دهی و مشتریان</h3><p>ثبت نوبت، پرونده هر مشتری و سابقه خدمات، همیشه در دسترس.</p></article>
+      <article class="card"><div class="i">💬</div><h3>یادآوری پیامکی</h3><p>یادآوری خودکار نوبت برای مشتریان با سیم‌کارت گوشی خودتان.</p></article>
+      <article class="card"><div class="i">🧾</div><h3>فاکتور و رسید</h3><p>صدور فاکتور با نام و لوگوی سالن شما و ارسال آن از طریق پیام‌رسان.</p></article>
+      <article class="card"><div class="i">📊</div><h3>گزارش مالی</h3><p>درآمد، عملکرد خدمات و تحلیل مشتریان در یک نگاه.</p></article>
+      <article class="card"><div class="i">📴</div><h3>کاملاً آفلاین</h3><p>اطلاعات روی گوشی شما می‌ماند و برای کار با اپ اینترنت لازم نیست.</p></article>
+      <article class="card"><div class="i">🎨</div><h3>برند اختصاصی شما</h3><p>اپ با نام، لوگو، آیکن و رنگ سالن شما ساخته می‌شود.</p></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">HOW IT WORKS</span><h2>سفارش در سه قدم</h2></div>
+    <div class="grid3 steps">
+      <article class="step"><h3>پیام بدهید</h3><p>روی دکمه سفارش بزنید؛ پیام آماده در واتساپ باز می‌شود و نام و لوگوی سالن را برایمان می‌فرستید.</p></article>
+      <article class="step"><h3>واریز مبلغ</h3><p>شماره کارت را داخل چت برایتان می‌فرستیم. مبلغ را واریز و رسید را ارسال کنید.</p></article>
+      <article class="step"><h3>دریافت اپ اختصاصی</h3><p>نسخه اختصاصی سالن شما ساخته می‌شود و فایل نصب را تحویل می‌گیرید.</p></article>
+    </div>
+    <div class="trust"><span>✓ پرداخت یک‌باره</span><span>✓ بدون اشتراک ماهانه</span><span>✓ پشتیبانی پس از تحویل</span><span>✓ شخصی‌سازی کامل</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <div class="sh"><span class="kicker">FAQ</span><h2>پرسش‌های متداول</h2></div>
+    <details><summary>تخفیف تا کی معتبر است؟</summary><p>پیشنهاد ویژه از روز آرایشگر تا پایان ۳۰ آذر (شب یلدا) است. بعد از آن قیمت به حالت عادی برمی‌گردد.</p></details>
+    <details><summary>پرداخت چطور انجام می‌شود؟</summary><p>بعد از پیام در واتساپ، شماره کارت را داخل چت برایتان می‌فرستیم. شماره کارت را فقط از همین چت‌های رسمی بگیرید.</p></details>
+    <details><summary>اپ چه زمانی تحویل داده می‌شود؟</summary><p>بعد از دریافت نام، لوگو و تأیید واریز، اپ اختصاصی شما ساخته و تحویل داده می‌شود. زمان دقیق را در گفتگو اعلام می‌کنیم.</p></details>
+    <details><summary>برای کار با اپ اینترنت لازم است؟</summary><p>خیر. اپ کاملاً آفلاین است و اطلاعات روی گوشی شما ذخیره می‌شود. فقط ارسال پیام و فاکتور نیاز به ابزار ارتباطی دارد.</p></details>
+    <details><summary>می‌توانم نام و لوگوی خودم را بگذارم؟</summary><p>بله، هر سفارش با نام، لوگو، آیکن و رنگ اختصاصی سالن شما ساخته می‌شود.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>شب یلدا فرصت ویژه‌ای برای سالن شماست</h2>
+    <p>۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر. همین الان پیام بدهید.</p>
+    <a class="btn btn-wa" id="waFinal" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <a href="./">MobiGraph</a> — طراحی و تولید اپلیکیشن‌های اختصاصی</div></footer>
+
+<div class="sticky" aria-label="سفارش سریع">
+  <div class="p"><s id="stOld">۹,۸۰۰,۰۰۰</s><b id="stNow">۴,۹۰۰,۰۰۰ تومان</b></div>
+  <a class="btn btn-wa" id="waSticky" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
+</div>
+
+<script>
+(() => {
+  // تنظیمات پیشنهاد: فقط همین مقادیر را عوض کنید
+  const OLD_PRICE = 9800000;
+  const DISCOUNT  = 50;                          // درصد
+  const END       = '2026-12-22T00:00:00+03:30'; // پایان ۳۰ آذر ۱۴۰۵ (۱ دی، ساعت ۰۰:۰۰ تهران)
+  const WA        = 'https://wa.me/mobigraph_ir';
+
+  const fa = n => Number(n).toLocaleString('fa-IR');
+  const pad = n => String(n).padStart(2, '0').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const NEW_PRICE = Math.round(OLD_PRICE * (100 - DISCOUNT) / 100);
+  const $ = id => document.getElementById(id);
+
+  $('oldPrice').textContent = fa(OLD_PRICE) + ' تومان';
+  $('nowPrice').textContent = fa(NEW_PRICE);
+  $('savePrice').textContent = 'صرفه‌جویی ' + fa(OLD_PRICE - NEW_PRICE) + ' تومان';
+  $('stOld').textContent = fa(OLD_PRICE);
+  $('stNow').textContent = fa(NEW_PRICE) + ' تومان';
+
+  const msg = 'سلام، می‌خواهم اپلیکیشن مدیریت سالن زیبایی (نوبت‌یار) را با تخفیف ویژه ' + fa(DISCOUNT) +
+              '٪ یلدا سفارش بدهم. لطفاً شماره کارت برای واریز مبلغ ' + fa(NEW_PRICE) + ' تومان را بفرستید.';
+  const link = WA + '?text=' + encodeURIComponent(msg);
+  ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).href = link);
+
+  ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).addEventListener('click', () => { try { ym(114966131, 'reachGoal', 'yalda_whatsapp'); } catch (e) {} }));
+
+  const end = new Date(END).getTime();
+  function tick() {
+    const left = end - Date.now();
+    if (left <= 0) {
+      document.body.classList.add('ended-mode');
+      ['waMain', 'waFinal', 'waSticky'].forEach(id => $(id).href = WA);
+      $('nowPrice').textContent = fa(OLD_PRICE);
+      $('stNow').textContent = fa(OLD_PRICE) + ' تومان';
+      return;
+    }
+    const s = Math.floor(left / 1000);
+    $('tD').textContent = fa(Math.floor(s / 86400));
+    $('tH').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('tM').textContent = pad(Math.floor(s % 3600 / 60));
+    $('tS').textContent = pad(s % 60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
