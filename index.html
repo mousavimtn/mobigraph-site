@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101426">
-  <meta name="description" content="اپلیکیشن اختصاصی موبی‌گراف برای مدیریت کسب‌وکارهای زیبایی؛ از سالن‌دار تا میکاپ‌آرتیست، ناخن‌کار و متخصص رنگ و مو. آفلاین، با برند شما و بدون اشتراک ماهانه.">
+  <meta name="description" content="اپلیکیشن اختصاصی مدیریت سالن و آرتیست زیبایی؛ ثبت نوبت، مشتریان، فاکتور و حسابداری. آفلاین، با نام و لوگوی شما، بدون اشتراک ماهانه و با یک هفته تست رایگان.">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="اپلیکیشن اختصاصی کسب‌وکارهای زیبایی | موبی‌گراف">
+  <meta property="og:title" content="اپلیکیشن مدیریت سالن و آرتیست زیبایی | موبی‌گراف">
   <meta property="og:description" content="مدیریت کامل سالن زیبایی با اپلیکیشن اختصاصی و کاملاً آفلاین؛ بدون اشتراک ماهانه.">
   <meta property="og:url" content="https://mobigraph.ir/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://mobigraph.ir/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <title>اپلیکیشن اختصاصی کسب‌وکارهای زیبایی | موبی‌گراف</title>
+  <title>اپلیکیشن مدیریت سالن و آرتیست زیبایی | موبی‌گراف</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
     :root{--bg:#0e1222;--panel:#1a2138;--text:#f7f5f1;--muted:#b8bfd0;--gold:#e8c77d;--gold2:#f5dda5;--line:rgba(232,199,125,.2);--radius:18px}
@@ -115,6 +115,15 @@
       .links{display:grid;grid-template-columns:1fr}
       .foot{flex-direction:column;text-align:center}
     }
+    .version-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .version-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+    .version-card h3{font-size:20px;line-height:1.6;margin:12px 0 4px;color:var(--gold2)}
+    .version-card p,.version-card li{color:var(--muted)}
+    .version-card ul{padding-right:20px;margin:6px 0 20px}
+    .version-card .btn{margin-top:auto}
+    .trial-section{padding:20px 0 36px}
+    .trial-section .btn{margin-top:12px}
+    @media(max-width:700px){.version-grid{grid-template-columns:1fr}}
   </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -153,9 +162,9 @@
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="موبی‌گراف"><img src="assets/mobigraph-logo.svg" alt="لوگوی موبی‌گراف"></a>
     <nav class="nav-links" aria-label="منوی اصلی">
-      <a href="#features">امکانات</a><a href="#exclusive">نسخه اختصاصی</a><a href="#contact">تعرفه و ارتباط</a>
+      <a href="#features">امکانات</a><a href="#versions">انتخاب نسخه</a><a href="#exclusive">نسخه اختصاصی</a><a href="#contact">سفارش و ارتباط</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="#contact">استعلام قیمت نسخه اختصاصی</a>
+    <a class="btn btn-gold btn-sm" href="#trial">یک هفته تست رایگان</a>
   </div>
 </header>
 
@@ -173,11 +182,11 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">محصول اختصاصی موبی‌گراف</span>
-        <h1>مدیریت حرفه‌ای کسب‌وکار زیبایی، <span class="gold">با اپلیکیشن اختصاصی خودتان</span></h1>
-        <p class="lead">یک دستیار مدیریتی و مالی اختصاصی برای فعالان حوزه زیبایی؛ از ثبت نوبت و پرونده مشتری تا امور مالی، فاکتور و گزارش‌ها. اپلیکیشن با نام و هویت بصری کسب‌وکار شما، مستقل و قابل استفاده به‌صورت آفلاین.</p>
+        <h1>دستیار مدیریتی و حسابداری <span class="gold">اختصاصی سالن و آرتیست زیبایی</span></h1>
+        <p class="lead">نوبت‌ها، پرونده مشتری‌ها، فاکتورها و حساب‌وکتاب درآمدت رو به یک دستیار اختصاصی روی گوشی بسپار. با نام و لوگوی خودت، بدون نیاز به اینترنت و بدون اشتراک ماهانه.</p>
         <div class="chips"><span class="chip">سالن‌دار</span><span class="chip">میکاپ‌آرتیست</span><span class="chip">ناخن‌کار</span><span class="chip">رنگ‌کار</span></div>
-        <div class="actions"><a class="btn btn-gold" href="#contact">سفارش نسخه اختصاصی ←</a><a class="btn btn-outline" href="#features">آشنایی با امکانات</a></div>
-        <p class="note">پرداخت یک‌باره؛ بدون اشتراک ماهانه و بدون وابستگی روزمره به اینترنت.</p>
+        <div class="actions"><a class="btn btn-gold" href="#versions">انتخاب نسخه مناسب ←</a><a class="btn btn-outline" href="#trial">یک هفته تست رایگان</a></div>
+        <p class="note">مخصوص گوشی اندرویدی · خرید یک‌باره و استفاده مادام‌العمر</p>
       </div>
       <div class="hero-img"><img src="assets/salonyar-showcase.webp" alt="نمونه اپلیکیشن‌های اختصاصی با برندهای متفاوت برای کسب‌وکارهای زیبایی" fetchpriority="high"></div>
     </div>
@@ -185,16 +194,16 @@
 
   <div class="trust"><div class="wrap trust-grid">
     <div class="trust-item"><svg class="ico"><use href="#i-wifi"/></svg>کاملاً آفلاین</div>
-    <div class="trust-item"><svg class="ico"><use href="#i-brand"/></svg>نسخه اختصاصی هر سالن</div>
+    <div class="trust-item"><svg class="ico"><use href="#i-brand"/></svg>با نام و لوگوی خودت</div>
     <div class="trust-item"><svg class="ico"><use href="#i-phone"/></svg>اطلاعات روی دستگاه شما</div>
     <div class="trust-item"><svg class="ico"><use href="#i-tick"/></svg>بدون اشتراک ماهانه</div>
   </div></div>
 
   <section id="features">
     <div class="wrap">
-      <div class="head"><span class="kicker">ALL-IN-ONE SALON MANAGEMENT</span><h2 class="title">همه ابزارهای موردنیاز سالن، <span class="gold">در یک برنامه</span></h2><p class="desc">از ثبت اولین نوبت تا بررسی گزارش‌های مالی و شناخت مشتریان برتر.</p></div>
+      <div class="head"><span class="kicker">ALL-IN-ONE SALON MANAGEMENT</span><h2 class="title">چرا به این اپلیکیشن نیاز داری؟</h2><p class="desc">به‌جای دفتر و کاغذ، نوبت‌ها و حساب‌وکتابت رو یکجا مدیریت کن.</p></div>
       <div class="features">
-        <div class="f"><svg class="ico"><use href="#i-cal"/></svg>مدیریت نوبت‌ها</div>
+        <div class="f"><svg class="ico"><use href="#i-cal"/></svg>ثبت نوبت‌ها</div>
         <div class="f"><svg class="ico"><use href="#i-user"/></svg>پرونده مشتریان</div>
         <div class="f"><svg class="ico"><use href="#i-cut"/></svg>خدمات و زمان‌بندی دقیق</div>
         <div class="f"><svg class="ico"><use href="#i-clock"/></svg>یادآوری پیامکی نوبت‌ها</div>
@@ -209,20 +218,50 @@
     </div>
   </section>
 
+  <section id="versions">
+    <div class="wrap">
+      <div class="head"><span class="kicker">انتخاب نسخه</span><h2 class="title">کدوم نسخه برای تو مناسبه؟</h2><p class="desc">دو نسخه متفاوت برای دو نوع فعالیت؛ متناسب با نیازت انتخاب کن.</p></div>
+      <div class="version-grid">
+        <article class="version-card">
+          <span class="chip">مخصوص مدیران سالن</span>
+          <h3>📱 اپلیکیشن مدیریت سالن زیبایی</h3>
+          <p>مخصوص سالن‌های دارای پرسنل درصدی و ترکیبی. اگه چند آرتیست با سهم‌های متفاوت توی سالنت کار می‌کنن، این نسخه برای توئه.</p>
+          <ul><li>ثبت نوبت و پرونده مشتریان سالن</li><li>محاسبه سهم پرسنل و سالن</li><li>گزارش مالی جداگانه پرسنل</li><li>مدیریت درآمد، هزینه و فاکتور</li></ul>
+          <a class="btn btn-gold" href="https://t.me/mobigraph_ir?text=درخواست%20نسخه%20مدیریت%20سالن%20زیبایی" target="_blank" rel="noopener noreferrer">سفارش نسخه سالن</a>
+        </article>
+        <article class="version-card">
+          <span class="chip">مخصوص آرتیست‌های مستقل</span>
+          <h3>💄 اپلیکیشن مدیریت آرتیست زیبایی</h3>
+          <p>مخصوص آرایشگران و آرتیست‌های مستقل زیبایی؛ از میکاپ و ناخن تا رنگ و لایت، مژه و ابرو و خدمات پوست.</p>
+          <ul><li>ثبت نوبت و پرونده مشتریان</li><li>مدیریت خدمات و تعرفه‌ها</li><li>صدور فاکتور و گزارش مالی</li><li>محاسبه سهم سالن در صورت همکاری</li></ul>
+          <a class="btn btn-gold" href="https://t.me/mobigraph_ir?text=درخواست%20نسخه%20مدیریت%20آرتیست%20زیبایی" target="_blank" rel="noopener noreferrer">سفارش نسخه آرتیست</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="trial" class="trial-section">
+    <div class="wrap"><div class="contact-box">
+      <span class="kicker">قبل از خرید امتحان کن</span>
+      <h2>🎁 یک هفته <span class="gold">تست رایگان</span></h2>
+      <p>نسخه آزمایشی رو با نام خودت دریافت کن و قبل از خرید، امکاناتش رو از نزدیک امتحان کن.</p>
+      <a class="btn btn-gold" href="https://t.me/mobigraph_ir?text=درخواست%20تست%20رایگان%20یک%20هفته‌ای" target="_blank" rel="noopener noreferrer">درخواست تست رایگان یک‌هفته‌ای</a>
+    </div></div>
+  </section>
+
   <section id="exclusive" style="background:rgba(255,255,255,.02);border-block:1px solid rgba(255,255,255,.06)">
     <div class="wrap split">
       <div>
         <span class="kicker">YOUR BRAND · YOUR APP</span>
         <h2>یک اپلیکیشن عمومی نه؛ <span class="gold">نسخه اختصاصی برند شما</span></h2>
-        <p>برای هر سفارش، نسخه‌ای جداگانه با هویت همان کسب‌وکار آماده می‌شود. نام سالن، لوگو، آیکون و مشخصات اختصاصی شما در اپلیکیشن و خروجی‌هایی مانند فاکتور و رسید نمایش داده می‌شود.</p>
-        <div class="ticks"><span>نام اختصاصی سالن</span><span>لوگو و آیکون اختصاصی</span><span>مشخصات و راه‌های تماس</span><span>هویت بصری فاکتور و رسید</span><span>نصب مستقل روی گوشی</span><span>اطلاعات جداگانه هر نسخه</span></div>
+        <p>برای هر سفارش، نسخه‌ای جداگانه با هویت همان کسب‌وکار آماده می‌شود. نام سالن یا آرتیست، لوگو، آیکون و مشخصات اختصاصی شما در اپلیکیشن و خروجی‌هایی مانند فاکتور و رسید نمایش داده می‌شود.</p>
+        <div class="ticks"><span>نام اختصاصی شما</span><span>لوگو و آیکون اختصاصی</span><span>مشخصات و راه‌های تماس</span><span>هویت بصری فاکتور و رسید</span><span>نصب مستقل روی گوشی</span><span>اطلاعات جداگانه هر نسخه</span></div>
       </div>
       <div>
         <span class="kicker">HOW TO ORDER</span>
         <h2>دریافت اپلیکیشن اختصاصی شما</h2>
         <div class="steps">
           <article class="step"><div><h3>ثبت درخواست و مشاوره</h3><p>از طریق پیام‌رسان با ما ارتباط می‌گیرید و نیازها و مشخصات سالن را اعلام می‌کنید.</p></div></article>
-          <article class="step"><div><h3>آماده‌سازی نسخه اختصاصی</h3><p>نام، لوگو، آیکون و اطلاعات هویتی سالن در نسخه مستقل شما اعمال می‌شود.</p></div></article>
+          <article class="step"><div><h3>آماده‌سازی نسخه اختصاصی</h3><p>نام، لوگو، آیکون و اطلاعات هویتی شما در نسخه مستقل شما اعمال می‌شود.</p></div></article>
           <article class="step"><div><h3>تحویل و راه‌اندازی</h3><p>فایل نصب نسخه اختصاصی تحویل داده می‌شود تا روی گوشی خود نصب و استفاده کنید.</p></div></article>
         </div>
       </div>
@@ -233,7 +272,7 @@
     <div class="wrap">
       <div class="contact-box">
         <span class="kicker">EXCLUSIVE ORDER · ONE-TIME PURCHASE</span>
-        <h2>برای کسب‌وکار زیبایی خودتان، <span class="gold">اپلیکیشن اختصاصی بسازید</span></h2>
+        <h2>برای سالن یا آرتیست زیبایی، <span class="gold">اپلیکیشن اختصاصی بسازید</span></h2>
         <p>هزینه خرید یک‌باره است و اشتراک ماهانه برای استفاده از برنامه دریافت نمی‌شود. قیمت نهایی پس از بررسی سفارش و جزئیات شخصی‌سازی اعلام می‌شود.</p>
         <span class="price-note">برای دریافت قیمت روز و شرایط سفارش، استعلام بگیرید</span>
         <div class="links">
