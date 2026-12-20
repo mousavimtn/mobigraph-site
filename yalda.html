@@ -61,6 +61,8 @@ h1 em{font-style:normal;color:var(--gold)}
 .tbox span{font-size:11px;color:var(--muted)}
 
 /* کارت قیمت */
+.choose{color:var(--gold2);font-weight:700;font-size:16px;margin:24px auto 0}
+
 .offers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:920px;margin:34px auto 0;align-items:stretch}
 .price-card{position:relative;max-width:none;width:100%;margin:0;padding:28px 26px;border:1px solid rgba(233,199,123,.4);border-radius:26px;background:linear-gradient(150deg,#232b47,#161c30);box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center}
 .price-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#c72b3b,#f06a72,#e9c77b)}
@@ -184,7 +186,7 @@ footer a{color:var(--gold)}
   <div class="wrap" style="position:relative">
     <span class="chip"><span class="dot"></span> پیشنهاد ویژه روز آرایشگر تا شب یلدا</span>
     <h1>اپلیکیشن اختصاصی کسب‌وکار زیبایی<br><em>با ۵۰٪ تخفیف</em></h1>
-    <p class="lead">ثبت نوبت، پرونده مشتری، یادآوری پیامکی، فاکتور و گزارش مالی؛ در دو نسخه اختصاصی برای سالن‌های زیبایی و آرتیست‌های مستقل، کاملاً آفلاین و بدون اشتراک ماهانه.</p>
+    <p class="lead">ویژه تمام جامعه زیبایی؛ از مدیران سالن‌های زیبایی تا آرایشگران، میکاپ‌آرتیست‌ها، ناخن‌کاران، رنگ‌کاران، مژه‌کاران، ابروکاران و متخصصان پوست و لیزر. با توجه به نیاز کسب‌وکارتان، نسخه مناسب را انتخاب و سفارش دهید.</p>
 
     <div class="timer-label" id="timerLabel">تا پایان پیشنهاد (شب یلدا):</div>
     <div class="timer" id="timer" role="timer" aria-live="off" dir="ltr">
@@ -194,17 +196,19 @@ footer a{color:var(--gold)}
       <div class="tbox"><strong id="tS">۰۰</strong><span>ثانیه</span></div>
     </div>
 
+    <p class="choose">👇 با توجه به نیاز خودتان، نسخه مناسب را انتخاب و سفارش دهید.</p>
     <div class="offers-grid">
     <div class="price-card" id="offer-salon">
       <span class="ribbon">۵۰٪ تخفیف ویژه یلدا</span>
       <div class="pc-title">اپلیکیشن مدیریت سالن زیبایی</div>
-      <p class="pc-sub">نسخه کامل با نام و لوگوی اختصاصی شما</p>
+      <p class="pc-sub">ویژه سالن‌های زیبایی با پرسنل درصدی و ترکیبی</p>
       <div class="old" id="oldPrice">۹,۸۰۰,۰۰۰ تومان</div>
       <div class="now"><span id="nowPrice">۴,۹۰۰,۰۰۰</span> <small>تومان</small></div>
       <span class="save" id="savePrice">صرفه‌جویی ۴,۹۰۰,۰۰۰ تومان</span>
       <ul class="pc-list">
         <li>ثبت نوبت و پرونده مشتری</li>
-        <li>مدیریت پرسنل و درصد سهم</li>
+        <li>پرسنل درصدی و ترکیبی</li>
+        <li>محاسبه سهم پرسنل و سالن</li>
         <li>صدور فاکتور و رسید</li>
         <li>گزارش‌های مالی</li>
         <li>پیامک یادآوری نوبت و پیامک مناسبتی</li>
@@ -231,8 +235,8 @@ footer a{color:var(--gold)}
 
     <div class="price-card" id="offer-artist">
       <span class="ribbon">۵۰٪ تخفیف ویژه یلدا</span>
-      <div class="pc-title">اپلیکیشن مدیریت آرتیست‌های زیبایی</div>
-      <p class="pc-sub">نسخه اختصاصی با نام، لوگو و هویت بصری شما</p>
+      <div class="pc-title">اپلیکیشن مدیریت کسب‌وکار زیبایی</div>
+      <p class="pc-sub">ویژه آرایشگران و آرتیست‌های مستقل زیبایی</p>
       <div class="old" id="artistOldPrice">۵,۴۰۰,۰۰۰ تومان</div>
       <div class="now"><span id="artistNowPrice">۲,۷۰۰,۰۰۰</span> <small>تومان</small></div>
       <span class="save">صرفه‌جویی ۲,۷۰۰,۰۰۰ تومان</span>
@@ -241,14 +245,16 @@ footer a{color:var(--gold)}
         <li>پرونده و سوابق مشتریان</li>
         <li>صدور فاکتور و رسید</li>
         <li>گزارش‌های مالی</li>
-        <li>یادآوری پیامکی نوبت</li>
+        <li>ثبت ارجاعات سالن و سهم سالن</li>
+        <li>یادآوری پیامکی نوبت و پیام تولد</li>
+        <li>تخفیف وفاداری مشتریان</li>
         <li>کاملاً آفلاین</li>
         <li>پشتیبان‌گیری از اطلاعات</li>
         <li>پرداخت یک‌باره، بدون اشتراک</li>
       </ul>
       <div class="pc-cta">
         <a class="btn btn-wa" id="waArtist" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">
-          سفارش اپلیکیشن آرتیست
+          سفارش نسخه آرایشگران و آرتیست‌ها
         </a>
         <div class="alt">
           <a class="btn tg" href="https://t.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در تلگرام</a>
@@ -267,7 +273,7 @@ footer a{color:var(--gold)}
       <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="26" cy="74" r="12"/><circle cx="74" cy="74" r="12"/><path d="M34 65 72 12M66 65 28 12"/></svg>
       <div>
         <h3>روز آرایشگر مبارک 💈</h3>
-        <p>به همه آرایشگران، سالن‌داران و هنرمندان زیبایی؛ به‌مناسبت روز آرایشگر و شب یلدا، این پیشنهاد را به شما هدیه می‌دهیم تا مدیریت سالن‌تان ساده‌تر و هوشمندتر شود.</p>
+        <p>به تمام جامعه زیبایی؛ از مدیران سالن‌ها و آرایشگران تا میکاپ‌آرتیست‌ها، ناخن‌کاران، رنگ‌کاران، مژه‌کاران، ابروکاران و متخصصان پوست و لیزر. این هدیه یلدایی برای شماست!</p>
       </div>
     </div>
   </div>
@@ -295,9 +301,9 @@ footer a{color:var(--gold)}
   <div class="wrap">
     <div class="sh"><span class="kicker">HOW IT WORKS</span><h2>سفارش در سه قدم</h2></div>
     <div class="grid3 steps">
-      <article class="step"><h3>پیام بدهید</h3><p>روی دکمه سفارش بزنید؛ پیام آماده در واتساپ باز می‌شود و نام و لوگوی سالن را برایمان می‌فرستید.</p></article>
+      <article class="step"><h3>پیام بدهید</h3><p>روی دکمه سفارش بزنید؛ پیام آماده در واتساپ باز می‌شود و نام و لوگوی سالن یا کسب‌وکارتان را برایمان می‌فرستید.</p></article>
       <article class="step"><h3>واریز مبلغ</h3><p>شماره کارت را داخل چت برایتان می‌فرستیم. مبلغ را واریز و رسید را ارسال کنید.</p></article>
-      <article class="step"><h3>دریافت اپ اختصاصی</h3><p>نسخه اختصاصی سالن شما ساخته می‌شود و فایل نصب را تحویل می‌گیرید.</p></article>
+      <article class="step"><h3>دریافت اپ اختصاصی</h3><p>نسخه اختصاصی کسب‌وکار شما ساخته می‌شود و فایل نصب را تحویل می‌گیرید.</p></article>
     </div>
     <div class="trust"><span>✓ پرداخت یک‌باره</span><span>✓ بدون اشتراک ماهانه</span><span>✓ پشتیبانی پس از تحویل</span><span>✓ شخصی‌سازی کامل</span></div>
   </div>
@@ -310,14 +316,14 @@ footer a{color:var(--gold)}
     <details><summary>پرداخت چطور انجام می‌شود؟</summary><p>بعد از پیام در واتساپ، شماره کارت را داخل چت برایتان می‌فرستیم. شماره کارت را فقط از همین چت‌های رسمی بگیرید.</p></details>
     <details><summary>اپ چه زمانی تحویل داده می‌شود؟</summary><p>بعد از دریافت نام، لوگو و تأیید واریز، اپ اختصاصی شما ساخته و تحویل داده می‌شود. زمان دقیق را در گفتگو اعلام می‌کنیم.</p></details>
     <details><summary>برای کار با اپ اینترنت لازم است؟</summary><p>خیر. اپ کاملاً آفلاین است و اطلاعات روی گوشی شما ذخیره می‌شود. فقط ارسال پیام و فاکتور نیاز به ابزار ارتباطی دارد.</p></details>
-    <details><summary>می‌توانم نام و لوگوی خودم را بگذارم؟</summary><p>بله، هر سفارش با نام، لوگو، آیکن و رنگ اختصاصی سالن شما ساخته می‌شود.</p></details>
+    <details><summary>می‌توانم نام و لوگوی خودم را بگذارم؟</summary><p>بله، هر سفارش با نام، لوگو، آیکن و رنگ اختصاصی کسب‌وکارتان ساخته می‌شود.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
     <h2>شب یلدا فرصت ویژه‌ای برای کسب‌وکار زیبایی شماست</h2>
-    <p>هر دو نسخه با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر. برای انتخاب نسخه مناسب پیام بدهید.</p>
+    <p>هر دو نسخه با ۵۰٪ تخفیف، فقط تا پایان ۳۰ آذر. با توجه به نیاز کسب‌وکارتان، نسخه مناسب را انتخاب و سفارش دهید.</p>
     <a class="btn btn-wa" id="waFinal" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
   </div>
 </section>
@@ -341,7 +347,7 @@ footer a{color:var(--gold)}
 
   const offers = [
     { id: 'waMain', name: 'اپلیکیشن مدیریت سالن زیبایی', oldPrice: 9800000, newPrice: 4900000 },
-    { id: 'waArtist', name: 'اپلیکیشن مدیریت آرتیست‌های زیبایی', oldPrice: 5400000, newPrice: 2700000 }
+    { id: 'waArtist', name: 'اپلیکیشن مدیریت کسب‌وکار زیبایی', oldPrice: 5400000, newPrice: 2700000 }
   ];
 
   offers.forEach(offer => {
