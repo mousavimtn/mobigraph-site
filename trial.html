@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1535">
-<title>یک هفته رایگان؛ اپ اختصاصی مدیریت سالن | موبی‌گراف</title>
+<title>یک هفته تست رایگان اپ اختصاصی زیبایی | موبی‌گراف</title>
 <meta name="description" content="یک هفته استفادهٔ رایگان از اپلیکیشن اختصاصی مدیریت کسب‌وکار زیبایی با نام و هویت بصری شما. ظرفیت محدود.">
 <style>
 :root{--navy:#0b1535;--navy2:#14214f;--gold:#f3c969;--gold2:#c8922f;--ink:#1a2147;--mut:#5b6385;--line:#e4e7f0;--bg:#f5f6fb;--err:#c62828}
@@ -18,7 +18,11 @@ a{color:inherit}
 
 .hero{background:radial-gradient(700px 420px at 75% 0%,#22366f 0%,transparent 70%),linear-gradient(180deg,#0e1a40,var(--navy));color:#fff;text-align:center;padding:26px 0 54px}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;color:#d6dcf0}
-.brand img{height:34px}
+.brand img{width:130px;height:auto;display:block}
+.trial-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;direction:ltr}
+.home-link{direction:rtl;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #ffffff55;border-radius:12px;padding:8px 12px;color:#fff;font-size:13px;font-weight:700}
+.home-link:hover,.home-link:focus-visible{border-color:var(--gold);color:var(--gold)}
+@media(max-width:360px){.brand img{width:100px}.home-link{font-size:12px;padding:7px 8px}}
 .tag{display:inline-block;margin-top:22px;padding:4px 16px;border:1.5px solid var(--gold);border-radius:50px;color:var(--gold);font-size:14px;font-weight:700}
 h1{font-size:34px;line-height:1.5;margin-top:12px;font-weight:700}
 .lead{color:#d6dcf0;font-size:16px;margin:12px auto 0;max-width:460px}
@@ -66,6 +70,7 @@ label.opt:has(input:checked){border-color:var(--gold2);background:#fff6e0}
 .ios{margin-top:8px;padding:10px 12px;background:#fff8e6;border:1.5px solid #f0dcae;border-radius:12px;font-size:13.5px;color:#6b4a0f}
 #msg{font-size:14px;text-align:center;min-height:22px;margin-top:10px;color:#2e7d32}
 .sec{display:block;width:100%;margin-top:10px;font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px;cursor:pointer;font-size:15px}
+.sec small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;line-height:1.7}
 .direct{text-align:center;font-size:13.5px;color:var(--mut);margin-top:12px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
 @media (max-width:360px){h1{font-size:28px}.feat,.opts.two{grid-template-columns:1fr}}
@@ -75,15 +80,17 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand">
-      <img src="assets/mobigraph-logo.svg" alt="" onerror="this.style.display='none'">
-      <span>موبی‌گراف</span>
+    <div class="trial-nav">
+      <a class="brand" href="./index.html" aria-label="صفحه اصلی موبی‌گراف">
+        <img src="assets/mobigraph-logo.svg" alt="لوگوی موبی‌گراف">
+      </a>
+      <a class="home-link" href="./index.html">بازگشت به صفحه اصلی</a>
     </div>
     <!-- برای تغییر ظرفیت، همین یک خط را عوض کنید -->
-    <div class="tag">ظرفیت محدود · فقط ۳ سالن</div>
-    <h1><span class="gold">یک هفته رایگان</span><br>مدیریت سالنتان را امتحان کنید</h1>
-    <p class="lead">اپلیکیشن اختصاصی مدیریت کسب‌وکار زیبایی، با نام و هویت بصری شما. بدون اینترنت و بدون ثبت‌نام کار می‌کند.</p>
-    <a class="cta" href="#form">درخواست نسخهٔ آزمایشی<small>فرم کوتاه، حدود یک دقیقه · تحویل ۱ تا ۳ روز کاری</small></a>
+    <div class="tag">ظرفیت محدود</div>
+    <h1><span class="gold">یک هفته رایگان</span><br>دستیار مدیریت کسب‌وکارتان را امتحان کنید</h1>
+    <p class="lead">ثبت نوبت، پرونده مشتری و حساب‌وکتاب در یک اپلیکیشن اختصاصی با نام و لوگوی خودتان؛ کاملاً آفلاین، مثل یک منشی و حسابدار در گوشی شما.</p>
+    <a class="cta" href="#form">درخواست نسخهٔ آزمایشی<small>فرم درخواست · تحویل پس از بررسی در ۱ تا ۳ روز کاری</small></a>
     <span class="android">
       <svg viewBox="0 0 24 24"><path d="M6 10h12v7a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 17zM7 9a5 5 0 0110 0zM8.5 4.5L7.5 3M15.5 4.5L16.5 3"/></svg>
       فعلاً فقط برای گوشی‌های اندروید
@@ -93,6 +100,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
 
 <main>
 <div class="wrap">
+
+  <section class="card">
+    <h2>کدام نسخه برای شماست؟</h2>
+    <div class="perk"><div><b>اپلیکیشن مدیریت سالن زیبایی</b><span>برای مدیران سالن؛ ثبت نوبت، مدیریت مشتریان، حسابداری و محاسبه سهم پرسنل و سالن.</span></div></div>
+    <div class="perk"><div><b>اپلیکیشن مدیریت آرتیست زیبایی</b><span>برای آرتیست‌های مستقل؛ مدیریت نوبت‌ها، مشتریان، درآمد و سهمی که به سالن می‌دهید.</span></div></div>
+    <p style="font-size:14px;color:var(--mut);margin-top:8px">هر دو نسخه با نام و لوگوی خودتان ساخته می‌شوند. در فرم، نوع فعالیتتان را انتخاب کنید.</p>
+  </section>
 
   <section class="card">
     <h2>چه چیزی می‌گیرید؟</h2>
@@ -115,13 +129,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
   </section>
 
   <section class="card">
-    <h2>اپ چه کار می‌کند؟</h2>
+    <h2>با اپ چه کارهایی انجام می‌دهید؟</h2>
     <div class="feat">
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>مدیریت نوبت‌ها</div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ثبت نوبت‌ها</div>
       <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14.5a6.5 6.5 0 013.5 5.5"/></svg>پروندهٔ مشتریان</div>
       <div><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>گزارش مالی</div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>فاکتور و پیامک</div>
-      <div><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>مشتریان برتر و تخفیف</div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>فاکتور و پیامک یادآوری</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>پیام تولد و تخفیف وفاداری</div>
       <div><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1" fill="#c8922f"/></svg>بدون نیاز به اینترنت</div>
     </div>
   </section>
@@ -130,15 +144,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
     <h2>چطور شروع کنم؟</h2>
     <ol class="steps">
       <li><div><b>فرم کوتاه پایین را پر کنید</b><span>نام کسب‌وکارتان را هم می‌نویسید تا روی اپ بیاید.</span></div></li>
-      <li><div><b>اپ را برای شما می‌سازیم</b><span>چون اختصاصی است، ۱ تا ۳ روز کاری طول می‌کشد. لوگو را در واتساپ می‌فرستید.</span></div></li>
+      <li><div><b>اپ را برای شما می‌سازیم</b><span>چون اختصاصی است، ۱ تا ۳ روز کاری طول می‌کشد. اگر لوگو دارید، بعد از هماهنگی برایمان می‌فرستید.</span></div></li>
       <li><div><b>فایل نصب و راهنما را می‌گیرید</b><span>نصب چند دقیقه بیشتر نیست.</span></div></li>
       <li><div><b>یک هفته استفاده می‌کنید</b><span>یک هفته از زمان تحویل حساب می‌شود. در این مدت چند سؤال کوتاه می‌پرسیم تا نظر واقعی‌تان را بدانیم.</span></div></li>
     </ol>
   </section>
 
   <section class="card" id="form">
-    <h2>فرم درخواست نسخهٔ آزمایشی</h2>
-    <p style="font-size:14px;color:var(--mut)">با پر کردن این فرم، پیامی آماده می‌شود که در واتساپ برای ما می‌فرستید. ما بعد از بررسی با شما تماس می‌گیریم و ساخت اپ اختصاصی‌تان را شروع می‌کنیم.</p>
+    <h2>فرم درخواست یک هفته تست رایگان</h2>
+    <p style="font-size:14px;color:var(--mut)">فرم را پر کنید و درخواست را در واتساپ یا تلگرام برایمان بفرستید. بعد از بررسی و هماهنگی، نسخه مناسب فعالیتتان را آماده می‌کنیم.</p>
 
     <form id="f" novalidate onsubmit="return false">
 
@@ -209,12 +223,12 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
       </div>
 
       <div class="fld" data-f="phoneType">
-        <span class="fl req">برای نصب، گوشی اندروید دارید؟</span>
+        <span class="fl req">برای نصب اپ، گوشی اندروید در دسترس دارید؟</span>
         <div class="opts two">
           <label class="opt"><input type="radio" name="os" value="بله، گوشی اندروید دارم"><span>بله، اندروید دارم</span></label>
           <label class="opt"><input type="radio" name="os" value="نه، فقط آیفون دارم"><span>نه، فقط آیفون دارم</span></label>
         </div>
-        <div class="ios hide" id="iosNote">اپ فعلاً فقط روی گوشی اندروید نصب می‌شود. اگر می‌توانید یک گوشی اندرویدی ساده برای سالن (مثل منشی و حسابدار) تهیه کنید، فرم را بفرستید. در غیر این صورت هم ثبت می‌شود تا اگر نسخهٔ آیفون آماده شد خبر بدهیم.</div>
+        <div class="ios hide" id="iosNote">این اپ فقط روی اندروید نصب می‌شود و نسخه آیفون ندارد. اگر یک گوشی اندرویدی در دسترس دارید، می‌توانید درخواست بدهید.</div>
         <div class="err">یکی را انتخاب کنید.</div>
       </div>
 
@@ -230,7 +244,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
       </div>
 
       <button class="cta" id="wa" type="button" style="margin-top:22px">ارسال درخواست در واتساپ<small>پیام آماده می‌شود و شما فقط ارسال را می‌زنید</small></button>
-      <button class="sec" id="tg" type="button">ارسال در تلگرام</button>
+      <button class="sec" id="tg" type="button">ارسال در تلگرام<small style="display:block">متن کپی می‌شود؛ در تلگرام جای‌گذاری و ارسال کنید</small></button>
+      <button class="sec" id="eitaa" type="button">ارسال در ایتا<small>متن کپی می‌شود؛ در ایتا جای‌گذاری و ارسال کنید</small></button>
       <button class="sec" id="cp" type="button">فقط کپی متن</button>
       <p id="msg"></p>
       <p class="direct">اطلاعات شما فقط در پیامی که خودتان می‌فرستید برای ما می‌رسد و در سایت ذخیره نمی‌شود.</p>
@@ -238,7 +253,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
   </section>
 
   <section class="card note">
-    <b>اگر راضی نبودید چه؟</b> هیچ تعهدی ندارید. اطلاعات فقط روی گوشی خودتان می‌ماند و می‌توانید آن را حذف کنید. اگر راضی بودید، نسخهٔ دائمی را با تخفیف همکاری تهیه می‌کنید.
+    <b>اگر راضی نبودید چه؟</b> هیچ تعهدی ندارید. اطلاعات فقط روی گوشی خودتان می‌ماند و می‌توانید آن را حذف کنید. اگر راضی بودید، می‌توانید نسخه دائمی را بدون اشتراک ماهانه تهیه کنید.
   </section>
 
 </div>
@@ -250,6 +265,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
 (function () {
   var WA = "https://wa.me/mobigraph_ir";
   var TG = "https://t.me/mobigraph_ir";
+  var EITAA = "https://eitaa.com/mobigraph_ir";
   var $ = function (id) { return document.getElementById(id); };
   var msg = $("msg");
 
@@ -285,6 +301,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
     });
   });
 
+  function clearFeedback() {
+    if (msg.style.color === "rgb(198, 40, 40)") msg.textContent = "";
+  }
+  $("form").addEventListener("input", function (e) {
+    var field = e.target.closest(".fld");
+    if (field) field.classList.remove("bad");
+    clearFeedback();
+  });
+  $("form").addEventListener("change", function (e) {
+    var field = e.target.closest(".fld");
+    if (field) field.classList.remove("bad");
+    clearFeedback();
+  });
+
   function validate() {
     var ok = true;
     var name = $("name").value.trim();
@@ -309,7 +339,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
   function build() {
     var phone = faToEn($("phone").value).replace(/[\s\-]/g, "").replace(/^(\+98|0098|98)/, "0");
     var L = [];
-    L.push("درخواست نسخهٔ آزمایشی یک هفته‌ای اپلیکیشن مدیریت سالن");
+    L.push("درخواست یک هفته تست رایگان اپلیکیشن اختصاصی مدیریت زیبایی");
     L.push("");
     L.push("نام: " + $("name").value.trim());
     L.push("شماره: " + enToFa(phone));
@@ -348,13 +378,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 36px}
     var text = build();
     window.open(withText ? base + "?text=" + encodeURIComponent(text) : base, "_blank", "noopener");
     copy(text).then(function (ok) {
-      msg.textContent = ok ? "پیام کپی هم شد. اگر خودکار در پیام‌رسان نیامد، فقط Paste و ارسال کنید."
+      msg.textContent = ok ? "متن درخواست کپی شد. اگر در پیام‌رسان نمایش داده نشد، آن را جای‌گذاری و ارسال کنید."
                            : "اگر متن خودکار نیامد، دکمهٔ «فقط کپی متن» را بزنید.";
     });
   }
 
   $("wa").onclick = function () { send(WA, true); };
   $("tg").onclick = function () { send(TG, false); };
+  $("eitaa").onclick = function () { send(EITAA, false); };
   $("cp").onclick = function () {
     if (!validate()) { msg.style.color = "#c62828"; msg.textContent = "لطفاً موارد قرمز را کامل کنید."; return; }
     msg.style.color = "#2e7d32";
