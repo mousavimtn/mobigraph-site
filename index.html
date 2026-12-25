@@ -182,6 +182,59 @@
     .need-item:last-child{grid-column:1/-1}
     .needs-close{text-align:center;color:var(--gold);font-weight:600;line-height:1.9;margin:22px auto 0;max-width:720px}
     @media(max-width:600px){.needs-grid{grid-template-columns:1fr;gap:8px}.need-item{padding:12px 14px}.need-item:last-child{grid-column:auto}}
+
+    /* Motion: subtle entrance and interaction effects */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes heroIn { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:translateY(0) } }
+      @keyframes imageIn { from { opacity:0; transform:translateY(12px) scale(.98) } to { opacity:1; transform:translateY(0) scale(1) } }
+      .hero-grid > div:first-child { animation:heroIn .65s ease-out both }
+      .hero-img { animation:imageIn .8s .12s ease-out both }
+      .motion-ready .reveal { opacity:0; transform:translateY(20px); transition:opacity .55s ease, transform .55s ease }
+      .motion-ready .reveal.is-visible { opacity:1; transform:translateY(0) }
+      .btn, .version-card, .need-item, .f, .step { transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease }
+      .btn:active { transform:scale(.97) }
+      @media (hover:hover) {
+        .version-card:hover, .need-item:hover, .f:hover, .step:hover { transform:translateY(-3px); border-color:rgba(232,199,125,.45); box-shadow:0 8px 22px rgba(0,0,0,.15) }
+        .btn-gold:hover { box-shadow:0 5px 18px rgba(232,199,125,.23) }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } }
+
+/* Boutique visual system — visual-only refinements */
+:root{--bg:#100f19;--panel:#211b2a;--gold:#e7c27c;--gold2:#f6dfa8;--muted:#c0b9c9;--line:rgba(231,194,124,.24);--wine:#561c32;--radius:22px}
+body{background:radial-gradient(ellipse at 92% 3%,rgba(112,35,65,.30),transparent 32%),radial-gradient(ellipse at 0% 40%,rgba(82,34,58,.15),transparent 28%),var(--bg)}
+header{background:rgba(19,15,27,.94);border-bottom:1px solid var(--line);box-shadow:0 5px 22px #0003}
+.nav{min-height:64px}.brand img{width:142px}.nav-links a{position:relative;padding:6px 0}.nav-links a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--gold);transition:width .25s}.nav-links a:hover:after{width:100%}
+.hero{position:relative;isolation:isolate;padding:50px 0 38px;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 45%,rgba(126,49,78,.23),transparent 48%)}
+.hero-grid{gap:36px}.eyebrow,.kicker{color:var(--gold);font-weight:700}.eyebrow{display:inline-flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+h1{font-size:clamp(28px,3.8vw,42px);line-height:1.55;letter-spacing:0}.gold{color:var(--gold2)}.lead{color:#d8d1de}
+.hero-img{position:relative;isolation:isolate;border-radius:26px;padding:12px;background:linear-gradient(145deg,rgba(115,43,69,.28),rgba(231,194,124,.05));border:1px solid var(--line);box-shadow:0 18px 48px #0004}
+.hero-img img{border-radius:16px;box-shadow:0 10px 24px #0003}
+.chip{background:rgba(231,194,124,.07);border-color:var(--line)}
+.btn{border-radius:13px}.btn-gold{background:linear-gradient(125deg,#f6dfa8,#d5a856);color:#241b18;box-shadow:0 5px 18px rgba(231,194,124,.13)}
+.trust{background:linear-gradient(90deg,#211725,#2e1b2b,#211725);border-color:var(--line)}.trust-item .ico{color:var(--gold)}
+section{position:relative;padding:54px 0}.head{margin-bottom:26px}.head .kicker{display:inline-block}.head .title:after{content:"";display:block;width:42px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto 0}
+.needs-section{background:linear-gradient(145deg,rgba(85,28,50,.44),rgba(33,22,36,.4));border-color:var(--line)}
+.need-item,.f,.step{background:linear-gradient(135deg,#2a2233,#1d1928);border:1px solid var(--line);box-shadow:0 5px 16px #0002;transition:transform .25s,box-shadow .25s,border-color .25s}
+.need-item::before{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7c27c18;font-size:17px}
+.version-card{border:1px solid var(--line);background:linear-gradient(145deg,#322334,#1c1928);box-shadow:0 12px 30px #0003;transition:transform .25s,border-color .25s}
+.version-card:nth-child(2){background:linear-gradient(145deg,#27253a,#1b1929)}
+.version-card .chip{background:#e7c27c12}.version-card li::marker{color:var(--gold)}
+#features{background:linear-gradient(180deg,#17131f,#100f19)}.f .ico{padding:5px;width:34px;height:34px;border-radius:10px;background:#e7c27c12;color:var(--gold2)}
+.contact-box{background:radial-gradient(ellipse at 50% 0%,#59243b,#251a2c 65%);border:1px solid var(--line);box-shadow:0 14px 36px #0003}
+#exclusive{background:linear-gradient(135deg,rgba(87,31,53,.28),rgba(33,22,36,.15))!important;border-color:var(--line)!important}
+#contact .contact-box{background:linear-gradient(135deg,#302331,#1c1928)}
+footer{background:#15111d;border-color:var(--line)}
+@media(hover:hover){.version-card:hover,.need-item:hover,.f:hover,.step:hover{transform:translateY(-3px);border-color:rgba(231,194,124,.55);box-shadow:0 10px 24px #0004}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-img{animation:gentleFloat 6s ease-in-out infinite}
+ @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ .btn-gold{position:relative;overflow:hidden}.btn-gold:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(120%);transition:transform .55s}.btn-gold:hover:after,.btn-gold:focus-visible:after{transform:translateX(-120%)}
+}
+@media(max-width:820px){.hero{padding:26px 0 24px}.hero-grid{gap:18px}.hero-img{max-width:380px;padding:8px}.nav{min-height:56px}section{padding:36px 0}.trial-section{padding:20px 0 30px}}
+@media(max-width:520px){.hero h1{font-size:clamp(24px,6.6vw,29px);line-height:1.55}.hero .lead{font-size:14px;line-height:1.9}.hero .chips{margin-bottom:12px}.hero .note{margin:8px 0 0}.hero-grid{gap:14px}.brand img{width:110px}.f .ico{width:27px;height:27px;padding:4px}.version-card{padding:17px}.trust-grid{gap:8px}.head{margin-bottom:18px}.hero-img{max-width:310px}.need-item{gap:8px}}
+
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -222,18 +275,11 @@
     <nav class="nav-links" aria-label="منوی اصلی">
       <a href="#features">امکانات</a><a href="#versions">انتخاب نسخه</a><a href="#exclusive">نسخه اختصاصی</a><a href="#contact">سفارش و ارتباط</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="trial.html">یک هفته تست رایگان</a>
   </div>
 </header>
 
 
-<div class="trial-promo">
-  <a href="trial.html" aria-label="درخواست تست رایگان موبی‌گراف">
-    <span>🎁 یک هفته تست رایگان</span>
-    <strong>اپلیکیشن اختصاصی سالن و آرتیست زیبایی</strong>
-    <span class="promo-link">درخواست تست ←</span>
-  </a>
-</div>
+
 
 <main>
   <section class="hero" id="home">
@@ -243,7 +289,7 @@
         <h1>سالن داری یا آرتیست زیبایی هستی؟ <span class="gold">حساب‌وکتابت رو راحت‌تر مدیریت کن!</span></h1>
         <p class="lead">ثبت نوبت، پرونده مشتری‌ها، صدور فاکتور و گزارش درآمد و هزینه؛ همه در یک اپلیکیشن مدیریتی و حسابداری، با نام و لوگوی خودت. بدون اینترنت و بدون هزینه ماهانه.</p>
         <div class="chips"><span class="chip">سالن‌دار</span><span class="chip">میکاپ‌آرتیست</span><span class="chip">ناخن‌کار</span><span class="chip">رنگ‌کار</span></div>
-        <div class="actions"><a class="btn btn-gold" href="#versions">انتخاب نسخه مناسب ←</a><a class="btn btn-outline" href="trial.html">یک هفته تست رایگان</a></div>
+        <div class="actions"><a class="btn btn-gold" href="#versions">انتخاب نسخه مناسب ←</a></div>
         <p class="note">مخصوص گوشی اندرویدی · خرید یک‌باره و استفاده مادام‌العمر</p>
       </div>
       <div class="hero-img"><img src="assets/salonyar-showcase.webp" alt="نمونه اپلیکیشن‌های اختصاصی با برندهای متفاوت برای کسب‌وکارهای زیبایی" fetchpriority="high"></div>
@@ -364,5 +410,18 @@
     <div class="other"><img src="assets/taghvim-plus.webp" alt="آیکون اپلیکیشن تقویم پلاس" loading="lazy" width="34" height="34"><span>محصول دیگر: <a href="https://cafebazaar.ir/app/?id=ir.mobigraph.taghvim&ref=share" target="_blank" rel="noopener noreferrer">تقویم پلاس در کافه‌بازار ←</a></span></div>
   </div>
 </footer>
+<script>
+  (function () {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var targets = document.querySelectorAll('main section:not(.hero) .head, main .version-card, main .need-item, main .f, main .step, main .contact-box');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    targets.forEach(function (el) { el.classList.add('reveal'); observer.observe(el); });
+    document.documentElement.classList.add('motion-ready');
+  })();
+</script>
 </body>
 </html>
