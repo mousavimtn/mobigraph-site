@@ -293,6 +293,13 @@ section{padding:58px 0}.head{margin-bottom:26px}.title,.split h2,.contact-box h2
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114966131" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<style>
+/* Framed app preview: keep the original screenshot inside a compact phone. */
+.hero-img{display:flex;justify-content:center;align-items:center;width:100%;padding:18px 0;background:transparent;border:0;box-shadow:none}
+.showcase-phone{position:relative;box-sizing:border-box;width:min(100%,290px);padding:9px;border:2px solid #a68a62;border-radius:35px;background:linear-gradient(145deg,#39323b,#100f17 45%,#554350);box-shadow:0 22px 45px #0008,0 0 25px #c69b4920;overflow:hidden}
+.hero-img .showcase-phone img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:25px;box-shadow:none;filter:none}
+@media(max-width:520px){.hero-img{padding:10px 0 14px;max-width:100%}.showcase-phone{width:min(72%,265px);padding:7px;border-radius:30px}.hero-img .showcase-phone img{border-radius:22px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -336,7 +343,7 @@ section{padding:58px 0}.head{margin-bottom:26px}.title,.split h2,.contact-box h2
         <div class="actions"><a class="btn btn-gold" href="#versions">انتخاب نسخه مناسب ←</a></div>
         <p class="note">مخصوص گوشی اندرویدی · خرید یک‌باره و استفاده مادام‌العمر</p>
       </div>
-      <div class="hero-img"><img src="assets/salonyar-showcase.webp" alt="نمونه اپلیکیشن‌های اختصاصی با برندهای متفاوت برای کسب‌وکارهای زیبایی" fetchpriority="high"></div>
+      <div class="hero-img"><div class="showcase-phone"><img src="assets/salonyar-showcase.webp" alt="نمای نمونه اپلیکیشن اختصاصی سالن زیبایی" fetchpriority="high"></div></div>
     </div>
   </section>
 
