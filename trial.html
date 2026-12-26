@@ -10,7 +10,7 @@ const overlay=document.getElementById('contact-overlay'), box=document.getElemen
 const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
 function message(type,product,plan){
  if(type==='trial')return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
- if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی') با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
+ if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
  return 'سلام وقت بخیر 🌹\nبرای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
 }
 function show(type,product,plan,trigger){previous=trigger;box.value=message(type,product,plan);status.textContent='';overlay.hidden=false;box.focus();}
