@@ -1,35 +1,994 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#151b30" name="theme-color"/><title>تعرفه‌ها و سفارش | موبی‌گراف</title><style>
-:root{--bg:#f7f6f3;--ink:#202638;--mut:#62697a;--nav:#151b30;--gold:#e9bb62;--line:#e4e1db;--white:#fff;--accent:#762a46}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Vazir,Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.bar{background:var(--nav);color:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff20}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font:bold 25px Arial;direction:ltr;display:inline-flex;align-items:center;gap:3px;color:white}.brand span{color:var(--gold)}.brand img{width:145px;max-height:44px;object-fit:contain}.links{display:flex;align-items:center;gap:18px;font-size:14px}.links a:hover,.links a[aria-current=page]{color:var(--gold)}.hero{background:linear-gradient(125deg,#151b30 25%,#292238 75%,#58283c);color:white;padding:70px 0 64px}.eyebrow{font-size:13px;font-weight:bold;color:var(--gold);letter-spacing:.02em}.hero h1{font-size:clamp(29px,5vw,53px);line-height:1.55;margin:10px 0 16px;max-width:780px}.hero p{color:#e0e1e9;max-width:730px;margin:0 0 24px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:11px 20px;font-weight:bold;background:var(--nav);color:white;min-height:46px}.btn.gold{background:var(--gold);color:#24202b}.btn.out{background:transparent;color:inherit;border-color:currentColor}.btn.light{background:#f2efe9;color:var(--ink)}.section{padding:48px 0}.section h2{font-size:clamp(23px,3vw,34px);line-height:1.5;margin:0 0 8px}.sub{color:var(--mut);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 5px 22px #25203208}.card h3{margin:0 0 8px;font-size:22px}.card p{margin:6px 0 16px}.tag{display:inline-block;background:#f4ede0;color:#6b4c15;border-radius:30px;padding:3px 12px;font-size:12px;font-weight:bold}.product{display:flex;align-items:center;gap:16px;margin-bottom:16px}.appicon{width:78px;height:78px;object-fit:contain;border-radius:16px;flex:none}.product h3{margin:0}.latin{direction:ltr;unicode-bidi:isolate;color:var(--mut);font-size:14px}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feature{padding:15px 18px;background:white;border:1px solid var(--line);border-radius:13px}.feature:before{content:'✓';color:var(--accent);font-weight:bold;margin-left:8px}.muted{color:var(--mut);font-size:14px}.price{font-size:26px;font-weight:bold;color:var(--accent);margin:12px 0}.price small{font-size:13px;color:var(--mut)}.plans{display:flex;gap:8px;margin:15px 0}.plans button{border:1px solid var(--line);background:#f7f6f3;color:var(--ink);border-radius:10px;padding:8px 14px;flex:1}.plans button[aria-pressed=true]{background:var(--nav);color:white}.notice{border-right:4px solid var(--gold);padding:14px 18px;background:#fff9eb;border-radius:10px}.dark{background:var(--nav);color:white;border-radius:22px;padding:28px}.dark .muted{color:#d1d2dd}details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:bold}footer{background:var(--nav);color:#ddd;padding:24px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.steps{counter-reset:step;display:grid;gap:12px}.step{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 18px}.step:before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;background:var(--nav);color:var(--gold);width:30px;height:30px;border-radius:50%;margin-left:10px}.hero .muted{color:#d1d2dd}.center{text-align:center}.formwrap{max-width:760px;margin:auto}.field{margin:16px 0}.field label{display:block;font-weight:bold;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.field input[type=radio],.field input[type=checkbox]{width:auto}.field .opt{font-weight:normal;display:inline-flex;gap:6px;align-items:center;margin:5px 0 5px 12px}.hide{display:none!important}.bad{outline:2px solid #c62828;outline-offset:3px}#msg{color:var(--accent);font-size:14px}.cta,.sec{border:0;border-radius:10px;padding:10px 16px;margin:4px;background:var(--nav);color:white}.sec{background:#ece9e3;color:var(--ink)}.cta small,.sec small{display:block;font-size:12px}.direct{font-size:13px;color:var(--mut)}.ios{color:#8b342b}.fld{margin:15px 0}.fld .fl{display:block;font-weight:bold}.fld .opt{display:inline-flex;align-items:center;gap:5px;margin:4px 8px}.fld input:not([type=radio]):not([type=checkbox]),.fld select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px}.fld.bad{border-radius:8px}.steps li{padding:8px}.steps span{display:block;color:var(--mut)}@media(max-width:700px){.grid{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:38px 0}.section{padding:30px 0}.nav{gap:8px;padding:9px 0}.links{gap:12px;flex-wrap:wrap;font-size:12px}.brand{font-size:21px}.card{padding:18px}.appicon{width:62px;height:62px}.feature{padding:10px;font-size:13px}}@media(max-width:360px){.features{grid-template-columns:1fr}}.install-guide{margin-top:14px;padding:12px 14px;border:1px solid #e9bb62;border-radius:12px;background:#fff9eb}.btn.guide-btn{background:transparent;color:#762a46;border-color:#762a46;min-height:42px;padding:7px 14px}.install-guide p{margin:6px 0 0;font-size:13px;color:#625139}</style><style>
-.product-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.product-actions .btn{width:100%;min-height:54px;padding:10px 8px;line-height:1.55;border-radius:13px;font-size:15px;box-shadow:0 2px 5px #151b3012}
-.product-actions svg{width:21px;height:21px;flex:none}
-.product-actions .action-download{background:#e9bb62;color:#28212b}
-.product-actions .action-buy{background:#16734b;color:#fff}
-.product-actions .action-trial{background:#eaf1ff;color:#254c8a;border:1px solid #b9cbea}
-.product-actions .btn:hover{filter:brightness(.95)}
-.product-actions .btn:focus-visible{outline:3px solid #762a46;outline-offset:3px}
-@media(max-width:700px){.product-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.product-actions .action-trial{grid-column:1/-1}.product-actions .btn{font-size:14px;min-height:50px}}
-@media(max-width:380px){.product-actions{grid-template-columns:1fr}.product-actions .action-trial{grid-column:auto}}
-</style></head><body><header class="bar"><div class="wrap nav"><a aria-label="موبی‌گراف" class="brand" href="index.html"><img alt="MobiGraph" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="assets/mobigraph-logo.svg"/><b hidden="">Mobi<span>Graph</span></b></a><nav class="links"><a href="index.html">خانه</a><a href="order.html">خرید و تعرفه</a><a href="trial.html">تست رایگان</a></nav></div></header><main><section class="hero"><div class="wrap"><div class="eyebrow">تعرفه‌ها و سفارش</div><h1>نسخه مناسب خودتان را انتخاب کنید</h1><p>موبی‌سالن و موبی‌آرتیست را با مجوز یک‌ساله یا مادام‌العمر تهیه کنید؛ یا همان امکانات را با نام و لوگوی خودتان سفارش دهید.</p><div class="actions"><a class="btn gold" href="#public">نسخه‌های عمومی</a><a class="btn out" href="#custom">نسخه اختصاصی</a></div></div></section><section class="section" id="public"><div class="wrap"><h2>نسخه‌های عمومی</h2><p class="sub">دانلود و نصب رایگان است؛ برای شروع به کد آزمایشی یا فعال‌سازی نیاز دارید.</p><div class="grid"><article class="card" id="salon"><div class="product"><img alt="لوگوی موبی‌سالن" class="appicon" onerror="this.hidden=true" src="images/mobisalon.webp"/><div><h3>موبی‌سالن</h3><div class="latin">MobiSalon</div></div></div><p>مخصوص مدیران سالن‌های دارای پرسنل درصدی و ترکیبی.</p><div aria-label="نوع مجوز" class="plans" role="group"><button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button><button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button></div><div class="price"><span data-price-life="۲٬۹۰۰٬۰۰۰" data-price-year="۱٬۱۰۰٬۰۰۰">۲٬۹۰۰٬۰۰۰</span> <small>تومان</small></div><p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p><div class="actions product-actions"><a class="btn gold action-download" download="" href="downloads/MobiSalon.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>دانلود برنامه</a><button class="btn action-buy" type="button" data-request="buy" data-product="salon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>درخواست خرید و کد</button><button class="btn action-trial" type="button" data-request="trial" data-product="salon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>کد آزمایشی ۷ روزه</button></div><div class="install-guide"><a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a><p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p></div></article><article class="card" id="artist"><div class="product"><img alt="لوگوی موبی‌آرتیست" class="appicon" onerror="this.hidden=true" src="images/mobiartist.webp"/><div><h3>موبی‌آرتیست</h3><div class="latin">MobiArtist</div></div></div><p>مخصوص آرایشگران و آرتیست‌های مستقل زیبایی.</p><div aria-label="نوع مجوز" class="plans" role="group"><button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button><button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button></div><div class="price"><span data-price-life="۱٬۷۰۰٬۰۰۰" data-price-year="۶۵۰٬۰۰۰">۱٬۷۰۰٬۰۰۰</span> <small>تومان</small></div><p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p><div class="actions product-actions"><a class="btn gold action-download" download="" href="downloads/MobiArtist.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>دانلود برنامه</a><button class="btn action-buy" type="button" data-request="buy" data-product="artist"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>درخواست خرید و کد</button><button class="btn action-trial" type="button" data-request="trial" data-product="artist"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>کد آزمایشی ۷ روزه</button></div><div class="install-guide"><a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a><p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p></div></article></div><p class="notice">پس از پایان مجوز یک‌ساله، اطلاعات حفظ می‌شود و برنامه فقط نمایشی خواهد بود. با کد جدید، ثبت و ویرایش دوباره فعال می‌شود.</p></div></section><section class="section" id="custom"><div class="wrap"><h2>نسخه اختصاصی با هویت شما</h2><p class="sub">تمام امکانات نسخه عمومی، با نام، آیکون، بنر و لوگوی شما روی فاکتور. فقط مجوز مادام‌العمر.</p><div class="grid"><article class="card"><span class="tag">اختصاصی</span><h3>مدیریت سالن زیبایی</h3><div class="price">۵٬۴۰۰٬۰۰۰ <small>تومان</small></div><button class="btn" type="button" data-request="custom" data-product="salon">درخواست سفارش</button></article><article class="card"><span class="tag">اختصاصی</span><h3>مدیریت آرتیست زیبایی</h3><div class="price">۳٬۲۰۰٬۰۰۰ <small>تومان</small></div><button class="btn" type="button" data-request="custom" data-product="artist">درخواست سفارش</button></article></div><p class="muted">نسخه اختصاصی تست رایگان ندارد؛ برای هر سفارش، اپلیکیشن جداگانه با هویت شما ساخته می‌شود.</p></div></section><section class="section"><div class="wrap"><h2>امکانات مشترک</h2><p class="sub">نسخه عمومی و اختصاصی از نظر امکانات تفاوتی ندارند.</p><div class="features"><div class="feature">ثبت نوبت و پرونده مشتریان</div><div class="feature">مدیریت خدمات و زمان‌بندی</div><div class="feature">یادآوری پیامکی نوبت‌ها</div><div class="feature">فاکتور و ارسال در پیام‌رسان‌ها</div><div class="feature">گزارش درآمد و هزینه</div><div class="feature">محاسبه سهم سالن و پرسنل</div><div class="feature">تحلیل مشتریان و عملکرد خدمات</div><div class="feature">پیام تولد و تخفیف وفاداری</div><div class="feature">پشتیبان‌گیری از اطلاعات</div></div></div></section><section class="section"><div class="wrap"><h2>پرسش‌های متداول</h2><details><summary>آیا برنامه به اینترنت نیاز دارد؟</summary><p>خیر، اطلاعات روی گوشی ذخیره می‌شود. ارسال پیامک و فاکتور از امکانات ارتباطی گوشی استفاده می‌کند.</p></details><details><summary>کد فعال‌سازی برای چند گوشی است؟</summary><p>هر کد برای یک گوشی است. برای انتقال به گوشی جدید با ما هماهنگ کنید.</p></details><details><summary>آیا نسخه آیفون دارد؟</summary><p>فعلاً فقط برای اندروید ارائه می‌شود.</p></details><details><summary>تفاوت عمومی و اختصاصی چیست؟</summary><p>امکانات یکسان است؛ در نسخه اختصاصی هویت بصری و مشخصات شما اعمال می‌شود.</p></details><h2 style="margin-top:24px">ارتباط با ما</h2><div class="actions"><a class="btn light" href="https://t.me/mobigraph_ir" rel="noopener" target="_blank">تلگرام</a><a class="btn light" href="https://eitaa.com/mobigraph_ir" rel="noopener" target="_blank">ایتا</a></div></div></section></main><script>document.querySelectorAll('.plans').forEach(function(group){group.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){var card=group.closest('.card'),year=btn.dataset.plan==='year';group.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});var price=card.querySelector('[data-price-life]');price.textContent=year?price.dataset.priceYear:price.dataset.priceLife;card.querySelector('.plan-note').textContent=year?'مجوز یک‌ساله؛ تمدید با کد جدید':'پرداخت یک‌باره، استفاده مادام‌العمر';card.querySelector('[data-request=buy]').dataset.plan=year?'year':'life';})})});</script><footer><div class="wrap foot"><span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span><a href="index.html">بازگشت به خانه</a></div></footer><style>
-.contact-overlay{position:fixed;inset:0;z-index:1000;background:#101425aa;display:grid;place-items:center;padding:16px}.contact-overlay[hidden]{display:none}.contact-box{background:white;color:#202638;border-radius:20px;padding:22px;width:min(100%,480px);max-height:90vh;overflow:auto;box-shadow:0 12px 50px #0004}.contact-box h2{margin:0 0 8px;font-size:23px}.contact-box textarea{width:100%;min-height:145px;border:1px solid #d5d3d0;border-radius:12px;padding:12px;font:inherit;resize:vertical;direction:rtl}.contact-box .contact-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.contact-box button,.contact-box a{border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;background:#151b30;color:white}.contact-box .close-contact{background:#eee;color:#202638;float:left}.contact-box p{font-size:14px;color:#62697a}.contact-box #contact-status{min-height:22px;font-size:13px}
-</style>
-<div class="contact-overlay" id="contact-overlay" hidden><section class="contact-box" role="dialog" aria-modal="true" aria-labelledby="contact-title"><button type="button" class="close-contact" id="contact-close" aria-label="بستن">×</button><h2 id="contact-title">ارسال درخواست</h2><p>متن آماده است؛ در صورت نیاز ویرایشش کنید و سپس پیام‌رسان را انتخاب کنید.</p><textarea id="contact-text" aria-label="متن درخواست"></textarea><div class="contact-actions"><button type="button" data-channel="telegram">تلگرام</button><button type="button" data-channel="whatsapp">واتساپ</button><button type="button" data-channel="eitaa">ایتا</button><button type="button" data-channel="copy">کپی متن</button></div><p id="contact-status" role="status"></p></section></div>
-<script>
-(function(){
-const overlay=document.getElementById('contact-overlay'), box=document.getElementById('contact-text'), status=document.getElementById('contact-status');let previous=null;
-const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
-function message(type,product,plan){
- if(type==='trial')return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
- if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
- return 'سلام وقت بخیر 🌹\nبرای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
-}
-function show(type,product,plan,trigger){previous=trigger;box.value=message(type,product,plan);status.textContent='';overlay.hidden=false;box.focus();}
-function close(){overlay.hidden=true;if(previous)previous.focus();}
-document.getElementById('contact-close').onclick=close;overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
-async function copy(){try{await navigator.clipboard.writeText(box.value);status.textContent='متن کپی شد؛ در پیام‌رسان جای‌گذاری کنید.';}catch(e){box.focus();box.select();status.textContent='متن را انتخاب و دستی کپی کنید.';}}
-overlay.querySelectorAll('[data-channel]').forEach(b=>b.onclick=async()=>{let ch=b.dataset.channel,txt=encodeURIComponent(box.value);if(ch==='copy'){await copy();return;}if(ch==='telegram'){window.open('https://t.me/mobigraph_ir?text='+txt,'_blank','noopener');}else if(ch==='whatsapp'){window.open('https://wa.me/mobigraph_ir?text='+txt,'_blank','noopener');status.textContent='اگر متن آماده نمایش داده نشد، از گزینه کپی متن استفاده کنید.';}else{window.open('https://eitaa.com/mobigraph_ir','_blank','noopener');await copy();status.textContent='متن را در گفت‌وگوی موبی‌گراف در ایتا جای‌گذاری کنید؛ اگر کپی نشد از دکمه کپی متن استفاده کنید.';}});
-document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.request,b.dataset.product,b.dataset.plan||'life',b)));
-})();
-</script>
-</body></html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#4b0d1e" name="theme-color"/>
+  <title>تعرفه‌ها و سفارش | موبی‌گراف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f3;
+      --surface: #ffffff;
+      --ink: #241319;
+      --mut: #6b535c;
+      --crimson: #4b0d1e;
+      --crimson-deep: #290610;
+      --crimson-bright: #7d1934;
+      --gold: #e8b85a;
+      --gold-soft: #f9efd9;
+      --line: #eadfd9;
+      --line-strong: #dccac2;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 22px rgba(75, 13, 30, 0.05);
+      --shadow-md: 0 16px 40px rgba(75, 13, 30, 0.11);
+      --shadow-gold: 0 10px 26px rgba(232, 184, 90, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15.5px/1.85 'Vazirmatn', Vazir, Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { touch-action: manipulation; }
+    button { cursor: pointer; }
+
+    .wrap {
+      width: min(1140px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Header */
+    .bar {
+      background: rgba(41, 6, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(232, 184, 90, 0.2);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font: 800 23px 'Vazirmatn', Arial, sans-serif;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+      letter-spacing: -0.02em;
+      flex: none;
+    }
+    .brand span { color: var(--gold); }
+    .brand img {
+      width: 145px;
+      max-height: 42px;
+      object-fit: contain;
+    }
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .links a {
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: rgba(255, 246, 248, 0.88);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .links a:hover,
+    .links a[aria-current="page"] {
+      color: var(--gold);
+      background: rgba(232, 184, 90, 0.12);
+    }
+    .links a.ig-nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      color: var(--gold);
+      border: 1px solid rgba(232, 184, 90, 0.35);
+      background: rgba(232, 184, 90, 0.08);
+      margin-right: 4px;
+      flex: none;
+    }
+    .links a.ig-nav-icon:hover {
+      background: var(--gold);
+      color: var(--crimson-deep);
+    }
+    .links a.ig-nav-icon svg { width: 19px; height: 19px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(820px 420px at 18% 20%, rgba(168, 36, 72, 0.55), transparent 65%),
+        radial-gradient(640px 360px at 86% 78%, rgba(232, 184, 90, 0.24), transparent 60%),
+        linear-gradient(135deg, #24050e 0%, #4b0d1e 55%, #69142b 100%);
+      color: #fff;
+      padding: 78px 0 72px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 25%, rgba(255, 232, 186, 0.08), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 236, 188, 0.95) 0%, rgba(232, 184, 90, 0.35) 55%, transparent 75%);
+      box-shadow: 0 0 10px rgba(232, 184, 90, 0.55);
+      opacity: 0;
+      animation: sparkleDrift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes sparkleDrift {
+      0% { transform: translate3d(0, 14px, 0) scale(0.6); opacity: 0; }
+      25% { opacity: var(--peak, 0.75); }
+      75% { opacity: calc(var(--peak, 0.75) * 0.65); }
+      100% { transform: translate3d(var(--drift-x, 12px), -34px, 0) scale(1.15); opacity: 0; }
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(232, 184, 90, 0.14);
+      border: 1px solid rgba(232, 184, 90, 0.36);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+    .hero h1 {
+      font-size: clamp(29px, 4.4vw, 46px);
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 16px;
+      letter-spacing: -0.015em;
+    }
+    .hero p {
+      color: rgba(255, 242, 245, 0.88);
+      font-size: 16.5px;
+      line-height: 1.85;
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 14.5px;
+      background: var(--crimson);
+      color: #fff;
+      min-height: 48px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--crimson-bright);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn.gold {
+      background: linear-gradient(135deg, #f2cb79, #dfa846);
+      color: #260912;
+      box-shadow: var(--shadow-gold);
+    }
+    .btn.gold:hover { background: linear-gradient(135deg, #f7d792, #e7b556); }
+    .btn.out {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border-color: rgba(232, 184, 90, 0.45);
+    }
+    .btn.out:hover {
+      background: rgba(232, 184, 90, 0.14);
+      border-color: var(--gold);
+    }
+    .btn.light {
+      background: var(--surface);
+      color: var(--crimson);
+      border-color: var(--line-strong);
+    }
+    .btn.light:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* Sections */
+    .section { padding: 68px 0; }
+    .section.band {
+      background: #f5ece8;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section h2 {
+      font-size: clamp(23px, 3vw, 33px);
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .sub { color: var(--mut); font-size: 15.5px; margin: 0 0 28px; }
+    .muted { color: var(--mut); font-size: 14px; }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(232, 184, 90, 0.65);
+    }
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .appicon {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 18px;
+      flex: none;
+      background: #fff9f6;
+      padding: 6px;
+      border: 1px solid rgba(232, 184, 90, 0.45);
+      box-shadow: 0 8px 20px rgba(75, 13, 30, 0.08);
+    }
+    .card h3 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+    .card p { margin: 0 0 16px; color: var(--mut); font-size: 15px; }
+    .latin {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--crimson-bright);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: var(--gold-soft);
+      color: var(--crimson);
+      border: 1px solid rgba(232, 184, 90, 0.55);
+      border-radius: 999px;
+      padding: 3px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Plan Switcher & Price */
+    .plans {
+      display: flex;
+      gap: 8px;
+      margin: 6px 0 14px;
+      background: #faf6f3;
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+    }
+    .plans button {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      border-radius: 9px;
+      padding: 8px 14px;
+      flex: 1;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .plans button[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+      color: var(--gold);
+      box-shadow: 0 4px 12px rgba(75, 13, 30, 0.18);
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 4px 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .price small { font-size: 13.5px; font-weight: 600; color: var(--mut); }
+    .plan-note { margin: 0 0 18px !important; }
+
+    /* Product Action Buttons */
+    .product-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: auto;
+    }
+    .product-actions .btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 8px;
+      line-height: 1.45;
+      border-radius: 13px;
+      font-size: 13.5px;
+      box-shadow: 0 4px 12px rgba(75, 13, 30, 0.08);
+    }
+    .product-actions svg { width: 19px; height: 19px; flex: none; }
+    .product-actions .action-download {
+      background: linear-gradient(135deg, #f2cb79, #dfa846);
+      color: #260912;
+      box-shadow: var(--shadow-gold);
+    }
+    .product-actions .action-buy {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
+      color: #fff;
+    }
+    .product-actions .action-trial {
+      background: #fff9f6;
+      color: var(--crimson);
+      border: 1px solid rgba(232, 184, 90, 0.65);
+    }
+    .product-actions .action-trial:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+    .product-actions .btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Install Guide */
+    .install-guide {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border: 1px solid rgba(232, 184, 90, 0.5);
+      border-radius: 14px;
+      background: #fffaf2;
+    }
+    .btn.guide-btn {
+      background: transparent;
+      color: var(--crimson-bright);
+      border-color: rgba(125, 25, 52, 0.45);
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+    }
+    .btn.guide-btn:hover {
+      background: rgba(125, 25, 52, 0.07);
+      border-color: var(--crimson-bright);
+    }
+    .install-guide p { margin: 7px 0 0; font-size: 13px; color: var(--mut); }
+
+    /* Notice */
+    .notice {
+      margin: 24px 0 0;
+      border-right: 4px solid var(--gold);
+      border-top: 1px solid rgba(232, 184, 90, 0.35);
+      border-bottom: 1px solid rgba(232, 184, 90, 0.35);
+      border-left: 1px solid rgba(232, 184, 90, 0.35);
+      padding: 15px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .custom-note { margin: 18px 0 0; }
+
+    /* Custom Cards */
+    .custom-card .btn { align-self: flex-start; margin-top: 10px; }
+
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feature:hover { transform: translateY(-2px); border-color: rgba(232, 184, 90, 0.65); }
+    .feature::before {
+      content: '✓';
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      color: var(--crimson);
+      font-weight: 800;
+      font-size: 12px;
+      flex: none;
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 8px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    details:last-child { border-bottom: 0; }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      color: var(--crimson-bright);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    details[open] summary::after { content: '−'; }
+    details p { margin: 10px 0 0; color: var(--mut); font-size: 14.5px; line-height: 1.85; }
+
+    .contact-strip {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(232, 184, 90, 0.45);
+      border-radius: var(--radius-md);
+      padding: 20px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-strip h2 { margin: 0; font-size: 20px; }
+
+    /* Footer */
+    footer {
+      background: var(--crimson-deep);
+      color: rgba(255, 245, 247, 0.8);
+      padding: 28px 0;
+      font-size: 13.5px;
+      border-top: 1px solid rgba(232, 184, 90, 0.2);
+    }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .foot-links { display: flex; align-items: center; gap: 14px; }
+    .foot a { color: var(--gold); font-weight: 600; }
+    .foot a.ig-foot-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(232, 184, 90, 0.12);
+      border: 1px solid rgba(232, 184, 90, 0.35);
+      color: var(--gold);
+    }
+    .foot a.ig-foot-icon:hover { background: var(--gold); color: var(--crimson-deep); }
+    .foot a.ig-foot-icon svg { width: 17px; height: 17px; }
+
+    /* Contact Modal */
+    .contact-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(36, 5, 14, 0.72);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .contact-overlay[hidden] { display: none; }
+    .contact-box {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 26px;
+      width: min(100%, 480px);
+      max-height: 90vh;
+      overflow: auto;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    }
+    .contact-box h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
+    .contact-box p { font-size: 14px; color: var(--mut); margin: 0 0 12px; }
+    .contact-box textarea {
+      width: 100%;
+      min-height: 145px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      resize: vertical;
+      direction: rtl;
+      background: var(--bg);
+    }
+    .contact-box .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .contact-box button,
+    .contact-box a {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .contact-box .close-contact {
+      background: #f5ece8;
+      color: var(--ink);
+      float: left;
+      padding: 6px 12px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .contact-box #contact-status { min-height: 22px; font-size: 13px; margin-top: 10px; color: var(--crimson-bright); }
+
+    /* Luxury Animations */
+    @keyframes luxFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
+    }
+    @keyframes goldSweep {
+      0%, 72%, 100% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      80% { opacity: 0.45; }
+      94% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+    }
+    .float-slow { animation: luxFloat 6.5s ease-in-out infinite; will-change: transform; }
+    .gold-shine { position: relative; overflow: hidden; }
+    .gold-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 224, 0.7), transparent);
+      animation: goldSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(1140px, calc(100% - 28px)); }
+      .nav { min-height: 58px; padding: 6px 0; flex-wrap: nowrap; gap: 8px; }
+      .brand { font-size: 16px; }
+      .brand img { width: 96px; max-height: 30px; }
+      .links { gap: 3px; font-size: 11.5px; overflow-x: auto; scrollbar-width: none; }
+      .links::-webkit-scrollbar { display: none; }
+      .links a { padding: 6px 8px; border-radius: 8px; }
+      .links a.ig-nav-icon { width: 32px; height: 32px; margin-right: 2px; }
+      .links a.ig-nav-icon svg { width: 16px; height: 16px; }
+
+      .hero { padding: 42px 0 38px; }
+      .hero h1 { font-size: 26px; }
+      .hero p { font-size: 14.5px; margin-bottom: 20px; }
+      .actions .btn { flex: 1 1 0; padding: 10px 12px; font-size: 13px; min-height: 44px; }
+      .section { padding: 44px 0; }
+      .card { padding: 22px; }
+      .appicon { width: 64px; height: 64px; }
+      .product-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-actions .action-trial { grid-column: 1 / -1; }
+      .product-actions .btn { font-size: 13px; min-height: 48px; }
+      .faq-wrap { padding: 4px 18px; }
+      .float-slow { animation: none !important; }
+    }
+    @media (max-width: 420px) {
+      .features { grid-template-columns: 1fr; }
+      .product-actions { grid-template-columns: 1fr; }
+      .product-actions .action-trial { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float-slow, .gold-shine::after, .sparkle { animation: none !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap nav">
+      <a aria-label="موبی‌گراف" class="brand" href="index.html">
+        <img alt="MobiGraph" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="assets/mobigraph-logo.svg"/>
+        <b hidden="">Mobi<span>Graph</span></b>
+      </a>
+      <nav class="links">
+        <a href="index.html">خانه</a>
+        <a href="order.html" aria-current="page">خرید و تعرفه</a>
+        <a href="trial.html">تست رایگان</a>
+        <a class="ig-nav-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sparkles" aria-hidden="true">
+        <span class="sparkle" style="left:9%;top:26%;width:5px;height:5px;--dur:8.5s;--delay:0s;--drift-x:12px;--peak:0.8"></span>
+        <span class="sparkle" style="left:28%;top:74%;width:4px;height:4px;--dur:10s;--delay:1.6s;--drift-x:-10px;--peak:0.65"></span>
+        <span class="sparkle" style="left:54%;top:32%;width:6px;height:6px;--dur:9.2s;--delay:2.8s;--drift-x:14px;--peak:0.75"></span>
+        <span class="sparkle" style="left:77%;top:68%;width:4px;height:4px;--dur:8.8s;--delay:1.1s;--drift-x:-12px;--peak:0.7"></span>
+        <span class="sparkle" style="left:90%;top:38%;width:5px;height:5px;--dur:10.5s;--delay:3.5s;--drift-x:-8px;--peak:0.65"></span>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="eyebrow">تعرفه‌ها و سفارش · MobiGraph</div>
+        <h1>نسخه مناسب خودتان را انتخاب کنید</h1>
+        <p>موبی‌سالن و موبی‌آرتیست را با مجوز یک‌ساله یا مادام‌العمر تهیه کنید؛ یا همان امکانات را با نام و لوگوی خودتان سفارش دهید.</p>
+        <div class="actions">
+          <a class="btn gold" href="#public">نسخه‌های عمومی</a>
+          <a class="btn out" href="#custom">نسخه اختصاصی</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="public">
+      <div class="wrap">
+        <h2>نسخه‌های عمومی</h2>
+        <p class="sub">دانلود و نصب رایگان است؛ برای شروع به کد آزمایشی یا فعال‌سازی نیاز دارید.</p>
+
+        <div class="grid">
+          <article class="card" id="salon">
+            <div class="product">
+              <img alt="لوگوی موبی‌سالن" class="appicon" onerror="this.hidden=true" src="images/mobisalon.webp"/>
+              <div>
+                <h3>موبی‌سالن</h3>
+                <div class="latin">MobiSalon</div>
+              </div>
+            </div>
+            <p>مخصوص مدیران سالن‌های دارای پرسنل درصدی و ترکیبی.</p>
+            <div aria-label="نوع مجوز" class="plans" role="group">
+              <button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button>
+              <button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button>
+            </div>
+            <div class="price"><span data-price-life="۲٬۹۰۰٬۰۰۰" data-price-year="۱٬۱۰۰٬۰۰۰">۲٬۹۰۰٬۰۰۰</span> <small>تومان</small></div>
+            <p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p>
+            <div class="actions product-actions">
+              <a class="btn action-download" download="" href="downloads/MobiSalon.apk">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                دانلود برنامه
+              </a>
+              <button class="btn action-buy" type="button" data-request="buy" data-product="salon" data-plan="life">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>
+                درخواست خرید و کد
+              </button>
+              <button class="btn action-trial" type="button" data-request="trial" data-product="salon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>
+                کد آزمایشی ۷ روزه
+              </button>
+            </div>
+            <div class="install-guide">
+              <a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a>
+              <p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p>
+            </div>
+          </article>
+
+          <article class="card" id="artist">
+            <div class="product">
+              <img alt="لوگوی موبی‌آرتیست" class="appicon" onerror="this.hidden=true" src="images/mobiartist.webp"/>
+              <div>
+                <h3>موبی‌آرتیست</h3>
+                <div class="latin">MobiArtist</div>
+              </div>
+            </div>
+            <p>مخصوص آرایشگران و آرتیست‌های مستقل زیبایی.</p>
+            <div aria-label="نوع مجوز" class="plans" role="group">
+              <button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button>
+              <button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button>
+            </div>
+            <div class="price"><span data-price-life="۱٬۷۰۰٬۰۰۰" data-price-year="۶۵۰٬۰۰۰">۱٬۷۰۰٬۰۰۰</span> <small>تومان</small></div>
+            <p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p>
+            <div class="actions product-actions">
+              <a class="btn action-download" download="" href="downloads/MobiArtist.apk">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                دانلود برنامه
+              </a>
+              <button class="btn action-buy" type="button" data-request="buy" data-product="artist" data-plan="life">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>
+                درخواست خرید و کد
+              </button>
+              <button class="btn action-trial" type="button" data-request="trial" data-product="artist">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>
+                کد آزمایشی ۷ روزه
+              </button>
+            </div>
+            <div class="install-guide">
+              <a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a>
+              <p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="notice">پس از پایان مجوز یک‌ساله، اطلاعات حفظ می‌شود و برنامه فقط نمایشی خواهد بود. با کد جدید، ثبت و ویرایش دوباره فعال می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="section band" id="custom">
+      <div class="wrap">
+        <h2>نسخه اختصاصی با هویت شما</h2>
+        <p class="sub">تمام امکانات نسخه عمومی، با نام، آیکون، بنر و لوگوی شما روی فاکتور. فقط مجوز مادام‌العمر.</p>
+
+        <div class="grid">
+          <article class="card custom-card">
+            <span class="tag">اختصاصی</span>
+            <h3>مدیریت سالن زیبایی</h3>
+            <div class="price">۵٬۴۰۰٬۰۰۰ <small>تومان</small></div>
+            <p>تحویل نسخه مستقل با هویت بصری و مشخصات سالن شما.</p>
+            <button class="btn gold" type="button" data-request="custom" data-product="salon">درخواست سفارش</button>
+          </article>
+
+          <article class="card custom-card">
+            <span class="tag">اختصاصی</span>
+            <h3>مدیریت آرتیست زیبایی</h3>
+            <div class="price">۳٬۲۰۰٬۰۰۰ <small>تومان</small></div>
+            <p>تحویل نسخه مستقل با نام، لوگو و تعرفه‌های اختصاصی شما.</p>
+            <button class="btn gold" type="button" data-request="custom" data-product="artist">درخواست سفارش</button>
+          </article>
+        </div>
+
+        <p class="muted custom-note">نسخه اختصاصی تست رایگان ندارد؛ برای هر سفارش، اپلیکیشن جداگانه با هویت شما ساخته می‌شود.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>امکانات مشترک</h2>
+        <p class="sub">نسخه عمومی و اختصاصی از نظر امکانات تفاوتی ندارند.</p>
+        <div class="features">
+          <div class="feature">ثبت نوبت و پرونده مشتریان</div>
+          <div class="feature">مدیریت خدمات و زمان‌بندی</div>
+          <div class="feature">یادآوری پیامکی نوبت‌ها</div>
+          <div class="feature">فاکتور و ارسال در پیام‌رسان‌ها</div>
+          <div class="feature">گزارش درآمد و هزینه</div>
+          <div class="feature">محاسبه سهم سالن و پرسنل</div>
+          <div class="feature">تحلیل مشتریان و عملکرد خدمات</div>
+          <div class="feature">پیام تولد و تخفیف وفاداری</div>
+          <div class="feature">پشتیبان‌گیری از اطلاعات</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="wrap">
+        <h2>پرسش‌های متداول</h2>
+        <div class="faq-wrap">
+          <details>
+            <summary>آیا برنامه به اینترنت نیاز دارد؟</summary>
+            <p>خیر، اطلاعات روی گوشی ذخیره می‌شود. ارسال پیامک و فاکتور از امکانات ارتباطی گوشی استفاده می‌کند.</p>
+          </details>
+          <details>
+            <summary>کد فعال‌سازی برای چند گوشی است؟</summary>
+            <p>هر کد برای یک گوشی است. برای انتقال به گوشی جدید با ما هماهنگ کنید.</p>
+          </details>
+          <details>
+            <summary>آیا نسخه آیفون دارد؟</summary>
+            <p>فعلاً فقط برای اندروید ارائه می‌شود.</p>
+          </details>
+          <details>
+            <summary>تفاوت عمومی و اختصاصی چیست؟</summary>
+            <p>امکانات یکسان است؛ در نسخه اختصاصی هویت بصری و مشخصات شما اعمال می‌شود.</p>
+          </details>
+        </div>
+
+        <div class="contact-strip">
+          <h2>ارتباط با ما</h2>
+          <div class="actions">
+            <a class="btn light" href="https://t.me/mobigraph_ir" rel="noopener" target="_blank">تلگرام</a>
+            <a class="btn light" href="https://eitaa.com/mobigraph_ir" rel="noopener" target="_blank">ایتا</a>
+            <a class="btn" href="https://instagram.com/mobigraph_ir" rel="noopener" target="_blank" aria-label="اینستاگرام موبی‌گراف">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+                <circle cx="12" cy="12" r="4.2"/>
+                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span>
+      <div class="foot-links">
+        <a class="ig-foot-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="index.html">بازگشت به خانه</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="contact-overlay" id="contact-overlay" hidden>
+    <section class="contact-box" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+      <button type="button" class="close-contact" id="contact-close" aria-label="بستن">×</button>
+      <h2 id="contact-title">ارسال درخواست</h2>
+      <p>متن آماده است؛ در صورت نیاز ویرایشش کنید و سپس پیام‌رسان را انتخاب کنید.</p>
+      <textarea id="contact-text" aria-label="متن درخواست"></textarea>
+      <div class="contact-actions">
+        <button type="button" data-channel="telegram">تلگرام</button>
+        <button type="button" data-channel="whatsapp">واتساپ</button>
+        <button type="button" data-channel="eitaa">ایتا</button>
+        <button type="button" data-channel="copy">کپی متن</button>
+      </div>
+      <p id="contact-status" role="status"></p>
+    </section>
+  </div>
+
+  <script>
+  document.querySelectorAll('.plans').forEach(function(group){
+    group.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var card=group.closest('.card'), year=btn.dataset.plan==='year';
+        group.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});
+        var price=card.querySelector('[data-price-life]');
+        price.textContent=year?price.dataset.priceYear:price.dataset.priceLife;
+        card.querySelector('.plan-note').textContent=year?'مجوز یک‌ساله؛ تمدید با کد جدید':'پرداخت یک‌باره، استفاده مادام‌العمر';
+        card.querySelector('[data-request=buy]').dataset.plan=year?'year':'life';
+      });
+    });
+  });
+
+  (function(){
+    const overlay=document.getElementById('contact-overlay'),
+          box=document.getElementById('contact-text'),
+          status=document.getElementById('contact-status');
+    let previous=null;
+    const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
+    function message(type,product,plan){
+      if(type==='trial')return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
+      if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
+      return 'سلام وقت بخیر 🌹\nبرای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
+    }
+    function show(type,product,plan,trigger){
+      previous=trigger;
+      box.value=message(type,product,plan);
+      status.textContent='';
+      overlay.hidden=false;
+      box.focus();
+    }
+    function close(){
+      overlay.hidden=true;
+      if(previous)previous.focus();
+    }
+    document.getElementById('contact-close').onclick=close;
+    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+    async function copy(){
+      try{
+        await navigator.clipboard.writeText(box.value);
+        status.textContent='متن کپی شد؛ در پیام‌رسان جای‌گذاری کنید.';
+      }catch(e){
+        box.focus();
+        box.select();
+        status.textContent='متن را انتخاب و دستی کپی کنید.';
+      }
+    }
+    overlay.querySelectorAll('[data-channel]').forEach(b=>b.onclick=async()=>{
+      let ch=b.dataset.channel, txt=encodeURIComponent(box.value);
+      if(ch==='copy'){await copy();return;}
+      if(ch==='telegram'){window.open('https://t.me/mobigraph_ir?text='+txt,'_blank','noopener');}
+      else if(ch==='whatsapp'){window.open('https://wa.me/mobigraph_ir?text='+txt,'_blank','noopener');status.textContent='اگر متن آماده نمایش داده نشد، از گزینه کپی متن استفاده کنید.';}
+      else{window.open('https://eitaa.com/mobigraph_ir','_blank','noopener');await copy();status.textContent='متن را در گفت‌وگوی موبی‌گراف در ایتا جای‌گذاری کنید؛ اگر کپی نشد از دکمه کپی متن استفاده کنید.';}
+    });
+    document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.request,b.dataset.product,b.dataset.plan||'life',b)));
+
+    const items = document.querySelectorAll('.card, .feature, .faq-wrap, .notice, .contact-strip');
+    items.forEach((el, i) => {
+      el.setAttribute('data-reveal', '');
+      el.style.transitionDelay = `${Math.min((i % 3) * 70, 210)}ms`;
+    });
+    document.querySelectorAll('.hero .btn.gold').forEach(el => el.classList.add('gold-shine'));
+    document.querySelectorAll('.appicon').forEach(el => el.classList.add('float-slow'));
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(el => io.observe(el));
+  })();
+  </script>
+</body>
+</html>
