@@ -592,8 +592,23 @@
       border-top: 1px solid rgba(232, 184, 90, 0.2);
     }
     .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .foot-meta { display: flex; flex-direction: column; gap: 6px; }
+    .foot-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 245, 247, 0.86);
+      font-size: 13px;
+    }
+    .foot-email a {
+      color: var(--gold);
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(232, 184, 90, 0.45);
+      padding-bottom: 1px;
+    }
+    .foot-email a:hover { border-bottom-style: solid; }
     .foot-links { display: flex; align-items: center; gap: 14px; }
-    .foot a { color: var(--gold); font-weight: 600; }
+    .foot a.home-link { color: var(--gold); font-weight: 600; }
     .foot a.ig-foot-icon {
       display: inline-flex;
       align-items: center;
@@ -783,6 +798,21 @@
       [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "موبی‌گراف | MobiGraph",
+    "email": "info@mobigraph.ir",
+    "url": "https://mobigraph.ir/index.html",
+    "sameAs": [
+      "https://instagram.com/mobigraph_ir",
+      "https://t.me/mobigraph_ir",
+      "https://eitaa.com/mobigraph_ir",
+      "https://wa.me/mobigraph_ir"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -1071,7 +1101,10 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span>
+      <div class="foot-meta">
+        <span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span>
+        <span class="foot-email">ایمیل رسمی: <a href="mailto:info@mobigraph.ir" dir="ltr">info@mobigraph.ir</a></span>
+      </div>
       <div class="foot-links">
         <a class="ig-foot-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1080,7 +1113,7 @@
             <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
           </svg>
         </a>
-        <a href="index.html">بازگشت به خانه</a>
+        <a class="home-link" href="index.html">بازگشت به خانه</a>
       </div>
     </div>
   </footer>
@@ -1109,12 +1142,9 @@
     let previous=null;
     const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
     function message(type,product,plan){
-      if(type==='trial') return 'سلام وقت بخیر 🌹
-برای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
-      if(type==='custom') return 'سلام وقت بخیر 🌹
-برای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
-      return 'سلام وقت بخیر 🌹
-برای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
+      if(type==='trial') return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
+      if(type==='custom') return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
+      return 'سلام وقت بخیر 🌹\nبرای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
     }
     function show(type,product,plan,trigger){
       previous=trigger;
