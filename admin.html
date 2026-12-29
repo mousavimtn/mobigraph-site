@@ -31,6 +31,7 @@
       --danger-ink: #991b1b;
     }
     * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--bg);
@@ -39,7 +40,8 @@
     }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
-    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+    button:disabled { opacity: 0.72; cursor: not-allowed; }
+    .wrap { width: min(1160px, calc(100% - 24px)); margin: 0 auto; }
 
     header {
       background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
@@ -71,21 +73,22 @@
       color: #fff;
       transition: 0.15s ease;
     }
-    .btn:hover { background: var(--crimson-bright); }
+    .btn:hover:not(:disabled) { background: var(--crimson-bright); }
     .btn.gold { background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912; }
     .btn.ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(232,184,90,0.35); }
     .btn.ok { background: #15803d; color: #fff; }
-    .btn.ok:hover { background: #166534; }
+    .btn.ok:hover:not(:disabled) { background: #166534; }
+    .btn.done { background: #e5e7eb; color: #4b5563; border-color: #d1d5db; }
     .btn.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #fecaca; }
-    .btn.danger:hover { background: #fecaca; }
+    .btn.danger:hover:not(:disabled) { background: #fecaca; }
     .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    main { padding: 22px 0 48px; }
+    main { padding: 20px 0 48px; }
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 6px 22px rgba(75, 13, 30, 0.05);
       margin-bottom: 18px;
     }
@@ -99,18 +102,8 @@
       padding: 28px 24px;
       box-shadow: 0 12px 32px rgba(75, 13, 30, 0.08);
     }
-    .lock-wrap h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: var(--crimson);
-      text-align: center;
-    }
-    .lock-wrap p {
-      margin: 0 0 20px;
-      font-size: 13px;
-      color: var(--mut);
-      text-align: center;
-    }
+    .lock-wrap h1 { margin: 0 0 6px; font-size: 20px; color: var(--crimson); text-align: center; }
+    .lock-wrap p { margin: 0 0 20px; font-size: 13px; color: var(--mut); text-align: center; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label { font-size: 13px; font-weight: 700; color: var(--crimson); }
     input, select {
@@ -121,11 +114,7 @@
       color: var(--ink);
       width: 100%;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--crimson-bright);
-      background: #fff;
-    }
+    input:focus, select:focus { outline: none; border-color: var(--crimson-bright); background: #fff; }
     .lock-btn { width: 100%; padding: 11px; font-size: 14px; }
 
     .stats {
@@ -134,71 +123,74 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
     .stat .k { font-size: 12.5px; color: var(--mut); }
-    .stat .v { font-size: 21px; font-weight: 800; color: var(--crimson); margin-top: 2px; }
+    .stat .v { font-size: 20px; font-weight: 800; color: var(--crimson); margin-top: 2px; }
 
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
     .toolbar input { flex: 1 1 240px; }
     .toolbar select { flex: 0 0 190px; }
 
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--line);
-      text-align: right;
-      vertical-align: top;
-    }
-    th {
-      background: #f8f1ed;
-      color: var(--crimson);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      direction: ltr;
-      display: inline-block;
-      word-break: break-all;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th { background: #f8f1ed; color: var(--crimson); font-weight: 800; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; direction: ltr; display: inline-block; overflow-wrap: anywhere; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.paid { background: var(--ok-bg); color: var(--ok-ink); }
     .badge.invoiced { background: var(--info-bg); color: var(--info-ink); }
     .badge.new { background: var(--warn-bg); color: var(--warn-ink); }
 
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row-actions { display: flex; flex-direction: column; gap: 6px; min-width: 104px; }
     .status-msg { margin-top: 10px; font-size: 13px; color: var(--crimson-bright); font-weight: 600; min-height: 20px; text-align: center; }
     .hidden { display: none !important; }
 
     @media (max-width: 820px) {
       header { padding: 11px 0; }
       .brand { font-size: 15px; }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .toolbar select { flex: 1 1 100%; }
       .lock-wrap { margin: 24px auto; }
+      .panel { padding: 12px; border-radius: 14px; }
+    }
+
+    @media (max-width: 760px) {
+      .table-wrap { overflow-x: visible; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        background: #fffaf7;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--line);
+        font-size: 12.5px;
+      }
+      tbody td:last-child { border-bottom: none; padding-bottom: 2px; }
+      tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--mut);
+        flex: 0 0 92px;
+        text-align: right;
+      }
+      tbody td > *:last-child { text-align: left; }
+      .row-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        min-width: 0;
+        width: 100%;
+      }
+      .row-actions .btn { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -345,7 +337,8 @@
 
       tbody.innerHTML = filtered.map(o => {
         const status = o.status || "new";
-        const statusLabel = status === "paid" ? "پرداخت‌شده" : status === "invoiced" ? "صورتحساب‌شده" : "جدید";
+        const isPaid = status === "paid";
+        const statusLabel = isPaid ? "پرداخت‌شده" : status === "invoiced" ? "صورتحساب‌شده" : "جدید";
         const prod = PRODUCT_MAP[o.product] || o.product || "-";
         const term = TERM_MAP[o.term] || o.term || "-";
         const buyer = o.buyer_name || o.customer_name || "ثبت نشده";
@@ -353,25 +346,34 @@
         const biz = o.business_name || o.salon_name || "";
         const amount = Number(o.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
 
+        const payBtnHtml = isPaid
+          ? `<button type="button" class="btn done sm" disabled>تایید شده ✓</button>
+             <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="pay">ویرایش کد</button>`
+          : `<button type="button" class="btn ok sm" data-action="pay">تایید واریز</button>`;
+
         return `
           <tr data-id="${escapeHtml(o.id)}">
-            <td><span class="badge ${escapeHtml(status)}">${statusLabel}</span></td>
-            <td><strong>${escapeHtml(prod)}</strong><br><span style="color:#6b535c;font-size:12px;">${escapeHtml(term)}</span></td>
-            <td><strong>${amount}</strong></td>
-            <td>
-              ${escapeHtml(buyer)}<br>
-              <span style="color:#6b535c;font-size:12px;" dir="ltr">${escapeHtml(phone)}</span>
-              ${biz ? `<br><span style="color:#6b535c;font-size:12px;">${escapeHtml(biz)}</span>` : ""}
+            <td data-label="وضعیت"><span class="badge ${escapeHtml(status)}">${statusLabel}</span></td>
+            <td data-label="محصول و مجوز"><div><strong>${escapeHtml(prod)}</strong><br><span style="color:#6b535c;font-size:12px;">${escapeHtml(term)}</span></div></td>
+            <td data-label="مبلغ"><strong>${amount}</strong></td>
+            <td data-label="خریدار">
+              <div>
+                ${escapeHtml(buyer)}<br>
+                <span style="color:#6b535c;font-size:12px;" dir="ltr">${escapeHtml(phone)}</span>
+                ${biz ? `<br><span style="color:#6b535c;font-size:12px;">${escapeHtml(biz)}</span>` : ""}
+              </div>
             </td>
-            <td><span class="mono">${escapeHtml(o.id)}</span></td>
-            <td style="font-size:12px;color:#6b535c;">
-              ${o.payment_id ? `کد: <strong style="color:#241319;">${escapeHtml(o.payment_id)}</strong><br>` : ""}
-              ثبت: ${escapeHtml(formatFaDate(o.created_at))}
-              ${o.paid_at ? `<br>تایید: ${escapeHtml(formatFaDate(o.paid_at))}` : ""}
+            <td data-label="شناسه سفارش"><span class="mono">${escapeHtml(o.id)}</span></td>
+            <td data-label="کد پیگیری / زمان" style="font-size:12px;color:#6b535c;">
+              <div>
+                ${o.payment_id ? `کد: <strong style="color:#241319;">${escapeHtml(o.payment_id)}</strong><br>` : ""}
+                ثبت: ${escapeHtml(formatFaDate(o.created_at))}
+                ${o.paid_at ? `<br>تایید: ${escapeHtml(formatFaDate(o.paid_at))}` : ""}
+              </div>
             </td>
-            <td>
+            <td data-label="عملیات">
               <div class="row-actions">
-                <button type="button" class="btn ok sm" data-action="pay">تایید واریز</button>
+                ${payBtnHtml}
                 <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="copy">کپی شناسه</button>
                 <button type="button" class="btn danger sm" data-action="delete">حذف</button>
               </div>
@@ -433,7 +435,7 @@
 
     tbody.addEventListener("click", async function(e) {
       const btn = e.target.closest("button[data-action]");
-      if (!btn || !activeToken) return;
+      if (!btn || !activeToken || btn.disabled) return;
       const tr = btn.closest("tr");
       const id = tr && tr.dataset.id;
       if (!id) return;
@@ -454,7 +456,8 @@
         const existing = allOrders.find(o => o.id === id);
         const tracking = prompt("کد پیگیری / شماره رسید واریز (اختیاری):", (existing && existing.payment_id) || "");
         if (tracking === null) return;
-        btn.disabled = true;
+        const rowButtons = tr.querySelectorAll("button");
+        rowButtons.forEach(b => { b.disabled = true; });
         try {
           const res = await fetch(`${WORKER_BASE_URL}/api/orders/${encodeURIComponent(id)}/pay`, {
             method: "POST",
@@ -474,15 +477,15 @@
           await loadOrders(activeToken, false);
         } catch (err) {
           dashMsgEl.textContent = "خطا: " + err.message;
-        } finally {
-          btn.disabled = false;
+          renderTable();
         }
         return;
       }
 
       if (action === "delete") {
         if (!confirm(`سفارش ${id} حذف شود؟`)) return;
-        btn.disabled = true;
+        const rowButtons = tr.querySelectorAll("button");
+        rowButtons.forEach(b => { b.disabled = true; });
         try {
           const res = await fetch(`${WORKER_BASE_URL}/api/orders/${encodeURIComponent(id)}`, {
             method: "DELETE",
@@ -498,8 +501,7 @@
           await loadOrders(activeToken, false);
         } catch (err) {
           dashMsgEl.textContent = "خطا: " + err.message;
-        } finally {
-          btn.disabled = false;
+          renderTable();
         }
       }
     });
