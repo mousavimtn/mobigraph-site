@@ -258,7 +258,7 @@
       letter-spacing: -0.01em;
     }
     .sub { color: var(--mut); font-size: 15.5px; margin: 0 0 28px; }
-    .muted { color: var(--mut); font-size: 14px; }
+    .muted { color: var(--mut); font-size: 13.5px; }
 
     /* Grid & Cards */
     .grid {
@@ -561,56 +561,120 @@
       color: var(--ink);
       border-radius: 22px;
       padding: 26px;
-      width: min(100%, 490px);
+      width: min(100%, 500px);
       max-height: 90vh;
       overflow: auto;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
     }
     .contact-box h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
-    .contact-box p { font-size: 14px; color: var(--mut); margin: 0 0 12px; }
-    .contact-box .field-row {
+    .contact-box p { font-size: 13.8px; color: var(--mut); margin: 0 0 12px; }
+    .contact-box .field-group {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-item label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field-item label span {
+      font-weight: 500;
+      color: var(--mut);
+      font-size: 11.5px;
     }
     .contact-box input {
       width: 100%;
       border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 9px 12px;
-      background: var(--bg);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: #fffaf7;
       color: var(--ink);
       font-size: 13.5px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .contact-box input:focus,
+    .contact-box textarea:focus {
+      outline: none;
+      border-color: var(--crimson-bright);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(125, 25, 52, 0.12);
     }
     .contact-box textarea {
       width: 100%;
-      min-height: 120px;
+      min-height: 112px;
       border: 1px solid var(--line-strong);
       border-radius: 12px;
       padding: 12px;
       resize: vertical;
       direction: rtl;
-      background: var(--bg);
-    }
-    .contact-box .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .contact-box button,
-    .contact-box a {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      cursor: pointer;
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 600;
+      background: #fffaf7;
       font-size: 13.5px;
     }
+
+    /* Button layout: full-width primary + 2x2 grid */
+    .contact-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
     .contact-box button.card-submit {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
       background: linear-gradient(135deg, #f2cb79, #dfa846);
       color: #260912;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: var(--shadow-gold);
     }
+    .contact-box button.card-submit[hidden] { display: none; }
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .contact-box .channel-grid button {
+      width: 100%;
+      min-height: 42px;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .contact-box .channel-grid button:hover {
+      background: var(--crimson-bright);
+      transform: translateY(-1px);
+    }
+    .contact-box .channel-grid button[data-channel="copy"] {
+      background: #f5ece8;
+      color: var(--crimson);
+      border: 1px solid var(--line-strong);
+    }
+    .contact-box .channel-grid button[data-channel="copy"]:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
     .contact-box .close-contact {
+      border: 0;
+      border-radius: 10px;
       background: #f5ece8;
       color: var(--ink);
       float: left;
@@ -618,17 +682,56 @@
       font-size: 18px;
       line-height: 1;
     }
+
     .card-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
       background: #fffaf2;
-      border: 1px solid rgba(232, 184, 90, 0.65);
+      border: 1px solid rgba(232, 184, 90, 0.75);
       font-size: 13.5px;
       line-height: 1.85;
     }
-    .card-box strong { color: var(--crimson); }
-    .contact-box #contact-status { min-height: 22px; font-size: 13px; margin-top: 10px; color: var(--crimson-bright); }
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(232, 184, 90, 0.5);
+    }
+    .card-row:last-of-type { border-bottom: 0; }
+    .card-row strong { color: var(--crimson); flex: none; }
+    .card-val {
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+      text-align: left;
+    }
+    .copy-mini {
+      border: 1px solid rgba(125, 25, 52, 0.35);
+      background: #fff;
+      color: var(--crimson-bright);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      flex: none;
+      white-space: nowrap;
+    }
+    .copy-mini:hover { background: var(--gold-soft); }
+    .card-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+    .contact-box #contact-status {
+      min-height: 22px;
+      font-size: 13px;
+      margin-top: 10px;
+      color: var(--crimson-bright);
+      font-weight: 600;
+    }
 
     /* Luxury Animations */
     @keyframes luxFloat {
@@ -687,6 +790,7 @@
       .product-actions .btn { font-size: 13px; min-height: 48px; }
       .faq-wrap { padding: 4px 18px; }
       .float-slow { animation: none !important; }
+      .contact-box { padding: 20px; }
     }
     @media (max-width: 420px) {
       .features { grid-template-columns: 1fr; }
@@ -927,20 +1031,38 @@
     <section class="contact-box" role="dialog" aria-modal="true" aria-labelledby="contact-title">
       <button type="button" class="close-contact" id="contact-close" aria-label="بستن">×</button>
       <h2 id="contact-title">ارسال درخواست</h2>
-      <p>در صورت تمایل نام و شماره موبایل را وارد کنید تا سفارش ثبت و اطلاعات کارت‌به‌کارت نمایش داده شود.</p>
-      <div class="field-row">
-        <input id="buyer-name" type="text" placeholder="نام و نام خانوادگی (اختیاری)" />
-        <input id="buyer-phone" type="tel" placeholder="شماره موبایل (اختیاری، مثلاً 09120000000)" />
-        <input id="business-name" type="text" placeholder="نام سالن یا آرتیست (اختیاری)" />
+      <p>در صورت تمایل اطلاعات زیر را تکمیل کنید تا سفارش ثبت و کارت‌به‌کارت نمایش داده شود.</p>
+
+      <div class="field-group">
+        <div class="field-item">
+          <label for="buyer-name">نام و نام خانوادگی <span>(اختیاری)</span></label>
+          <input id="buyer-name" type="text" placeholder="مثلاً مریم احمدی" />
+        </div>
+        <div class="field-item">
+          <label for="buyer-phone">شماره موبایل <span>(اختیاری)</span></label>
+          <input id="buyer-phone" type="tel" placeholder="مثلاً 09120000000" />
+        </div>
+        <div class="field-item">
+          <label for="business-name">نام سالن یا آرتیست <span>(اختیاری)</span></label>
+          <input id="business-name" type="text" placeholder="مثلاً سالن زیبایی مریم یا برند شخصی" />
+        </div>
       </div>
-      <textarea id="contact-text" aria-label="متن درخواست"></textarea>
-      <div class="contact-actions">
+
+      <div class="field-item">
+        <label for="contact-text">متن درخواست</label>
+        <textarea id="contact-text" aria-label="متن درخواست"></textarea>
+      </div>
+
+      <div class="contact-actions-stack">
         <button type="button" class="card-submit" id="register-order-btn">ثبت سفارش و نمایش کارت</button>
-        <button type="button" data-channel="telegram">تلگرام</button>
-        <button type="button" data-channel="whatsapp">واتساپ</button>
-        <button type="button" data-channel="eitaa">ایتا</button>
-        <button type="button" data-channel="copy">کپی متن</button>
+        <div class="channel-grid">
+          <button type="button" data-channel="telegram">تلگرام</button>
+          <button type="button" data-channel="whatsapp">واتساپ</button>
+          <button type="button" data-channel="eitaa">ایتا</button>
+          <button type="button" data-channel="copy">کپی متن</button>
+        </div>
       </div>
+
       <div class="card-box" id="card-box" hidden></div>
       <p id="contact-status" role="status"></p>
     </section>
@@ -1023,6 +1145,17 @@
       }
     }
 
+    cardBox.addEventListener('click', async function(e){
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      const kind = btn.dataset.copy;
+      if (kind === 'card') {
+        await copyText(CARD_NUMBER, 'شماره کارت کپی شد.');
+      } else if (kind === 'order') {
+        await copyText(currentCtx.lastOrderId || '', 'شناسه سفارش کپی شد.');
+      }
+    });
+
     registerBtn.addEventListener('click', async function(){
       registerBtn.disabled = true;
       status.textContent = 'در حال ثبت سفارش...';
@@ -1048,11 +1181,11 @@
         currentCtx.lastOrderId = data.order_id || '';
         const amountStr = Number(data.amount_toman || currentCtx.amountToman || 0).toLocaleString('fa-IR');
         cardBox.innerHTML =
-          '<div><strong>شناسه سفارش:</strong> ' + currentCtx.lastOrderId + '</div>' +
-          '<div><strong>مبلغ قابل واریز:</strong> ' + amountStr + ' تومان</div>' +
-          '<div><strong>صاحب حساب:</strong> ' + CARD_HOLDER + ' (' + CARD_BANK + ')</div>' +
-          '<div><strong>شماره کارت:</strong> <span dir="ltr">' + formatCard(CARD_NUMBER) + '</span></div>' +
-          '<div class="muted">رسید واریز را همراه با شناسه سفارش در تلگرام، واتساپ یا ایتا بفرستید.</div>';
+          '<div class="card-row"><strong>شناسه سفارش:</strong><span class="card-val" dir="ltr">' + currentCtx.lastOrderId + '</span><button type="button" class="copy-mini" data-copy="order">کپی شناسه</button></div>' +
+          '<div class="card-row"><strong>مبلغ قابل واریز:</strong><span class="card-val">' + amountStr + ' تومان</span></div>' +
+          '<div class="card-row"><strong>صاحب حساب:</strong><span class="card-val">' + CARD_HOLDER + ' (' + CARD_BANK + ')</span></div>' +
+          '<div class="card-row"><strong>شماره کارت:</strong><span class="card-val" dir="ltr">' + formatCard(CARD_NUMBER) + '</span><button type="button" class="copy-mini" data-copy="card">کپی کارت</button></div>' +
+          '<div class="card-note">پس از واریز، رسید را همراه با شناسه سفارش در تلگرام، واتساپ یا ایتا ارسال کنید تا کد فعال‌سازی توسط ادمین تایید و صادر شود.</div>';
         cardBox.hidden = false;
         if (!box.value.includes(currentCtx.lastOrderId)) {
           box.value = box.value + '\nشناسه سفارش: ' + currentCtx.lastOrderId;
