@@ -2,1232 +2,185 @@
 <html dir="rtl" lang="fa">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="#4b0d1e" name="theme-color"/>
-  <title>تعرفه‌ها و سفارش | موبی‌گراف</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#4b0d1e"/>
+  <title>ثبت سفارش و درخواست کد | موبی‌گراف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf6f3;
-      --surface: #ffffff;
-      --ink: #241319;
-      --mut: #6b535c;
-      --crimson: #4b0d1e;
-      --crimson-deep: #290610;
-      --crimson-bright: #7d1934;
-      --gold: #e8b85a;
-      --gold-soft: #f9efd9;
-      --line: #eadfd9;
-      --line-strong: #dccac2;
-      --radius-lg: 26px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --shadow-sm: 0 6px 22px rgba(75, 13, 30, 0.05);
-      --shadow-md: 0 16px 40px rgba(75, 13, 30, 0.11);
-      --shadow-gold: 0 10px 26px rgba(232, 184, 90, 0.28);
+      --bg: #faf6f3; --surface: #fff; --ink: #241319; --mut: #6b535c;
+      --crimson: #4b0d1e; --crimson-deep: #290610; --crimson-bright: #7d1934;
+      --gold: #e8b85a; --line: #eadfd9; --line-strong: #dccac2;
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 15.5px/1.85 'Vazirmatn', Vazir, Tahoma, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    button, a { touch-action: manipulation; }
-    button { cursor: pointer; }
-
-    .wrap {
-      width: min(1140px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    /* Header */
-    .bar {
-      background: rgba(41, 6, 16, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid rgba(232, 184, 90, 0.2);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      font: 800 23px 'Vazirmatn', Arial, sans-serif;
-      direction: ltr;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: #fff;
-      letter-spacing: -0.02em;
-      flex: none;
-    }
-    .brand span { color: var(--gold); }
-    .brand img {
-      width: 145px;
-      max-height: 42px;
-      object-fit: contain;
-    }
-    .links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .links a {
-      padding: 8px 14px;
-      border-radius: 10px;
-      color: rgba(255, 246, 248, 0.88);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .links a:hover,
-    .links a[aria-current="page"] {
-      color: var(--gold);
-      background: rgba(232, 184, 90, 0.12);
-    }
-    .links a.ig-nav-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 10px;
-      color: var(--gold);
-      border: 1px solid rgba(232, 184, 90, 0.35);
-      background: rgba(232, 184, 90, 0.08);
-      margin-right: 4px;
-      flex: none;
-    }
-    .links a.ig-nav-icon:hover {
-      background: var(--gold);
-      color: var(--crimson-deep);
-    }
-    .links a.ig-nav-icon svg { width: 19px; height: 19px; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(820px 420px at 18% 20%, rgba(168, 36, 72, 0.55), transparent 65%),
-        radial-gradient(640px 360px at 86% 78%, rgba(232, 184, 90, 0.24), transparent 60%),
-        linear-gradient(135deg, #24050e 0%, #4b0d1e 55%, #69142b 100%);
-      color: #fff;
-      padding: 78px 0 72px;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 70% 25%, rgba(255, 232, 186, 0.08), transparent 45%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .sparkles {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .sparkle {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 236, 188, 0.95) 0%, rgba(232, 184, 90, 0.35) 55%, transparent 75%);
-      box-shadow: 0 0 10px rgba(232, 184, 90, 0.55);
-      opacity: 0;
-      animation: sparkleDrift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
-      will-change: transform, opacity;
-    }
-    @keyframes sparkleDrift {
-      0% { transform: translate3d(0, 14px, 0) scale(0.6); opacity: 0; }
-      25% { opacity: var(--peak, 0.75); }
-      75% { opacity: calc(var(--peak, 0.75) * 0.65); }
-      100% { transform: translate3d(var(--drift-x, 12px), -34px, 0) scale(1.15); opacity: 0; }
-    }
-    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gold);
-      background: rgba(232, 184, 90, 0.14);
-      border: 1px solid rgba(232, 184, 90, 0.36);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex: none;
-    }
-    .hero h1 {
-      font-size: clamp(29px, 4.4vw, 46px);
-      font-weight: 800;
-      line-height: 1.45;
-      margin: 0 0 16px;
-      letter-spacing: -0.015em;
-    }
-    .hero p {
-      color: rgba(255, 242, 245, 0.88);
-      font-size: 16.5px;
-      line-height: 1.85;
-      max-width: 680px;
-      margin: 0 0 28px;
-    }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 12px 22px;
-      font-weight: 700;
-      font-size: 14.5px;
-      background: var(--crimson);
-      color: #fff;
-      min-height: 48px;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      background: var(--crimson-bright);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn.gold {
-      background: linear-gradient(135deg, #f2cb79, #dfa846);
-      color: #260912;
-      box-shadow: var(--shadow-gold);
-    }
-    .btn.gold:hover { background: linear-gradient(135deg, #f7d792, #e7b556); }
-    .btn.out {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      border-color: rgba(232, 184, 90, 0.45);
-    }
-    .btn.out:hover {
-      background: rgba(232, 184, 90, 0.14);
-      border-color: var(--gold);
-    }
-    .btn.light {
-      background: var(--surface);
-      color: var(--crimson);
-      border-color: var(--line-strong);
-    }
-    .btn.light:hover { border-color: var(--gold); background: var(--gold-soft); }
-
-    /* Sections */
-    .section { padding: 68px 0; }
-    .section.band {
-      background: #f5ece8;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .section h2 {
-      font-size: clamp(23px, 3vw, 33px);
-      font-weight: 800;
-      line-height: 1.45;
-      margin: 0 0 8px;
-      letter-spacing: -0.01em;
-    }
-    .sub { color: var(--mut); font-size: 15.5px; margin: 0 0 28px; }
-    .muted { color: var(--mut); font-size: 13.5px; }
-
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: rgba(232, 184, 90, 0.65);
-    }
-    .product {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 16px;
-    }
-    .appicon {
-      width: 78px;
-      height: 78px;
-      object-fit: contain;
-      border-radius: 18px;
-      flex: none;
-      background: #fff9f6;
-      padding: 6px;
-      border: 1px solid rgba(232, 184, 90, 0.45);
-      box-shadow: 0 8px 20px rgba(75, 13, 30, 0.08);
-    }
-    .card h3 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
-    .card p { margin: 0 0 16px; color: var(--mut); font-size: 15px; }
-    .latin {
-      direction: ltr;
-      unicode-bidi: isolate;
-      color: var(--crimson-bright);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      align-self: flex-start;
-      background: var(--gold-soft);
-      color: var(--crimson);
-      border: 1px solid rgba(232, 184, 90, 0.55);
-      border-radius: 999px;
-      padding: 3px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    /* Plan Switcher & Price */
-    .plans {
-      display: flex;
-      gap: 8px;
-      margin: 6px 0 14px;
-      background: #faf6f3;
-      padding: 5px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-    }
-    .plans button {
-      border: 0;
-      background: transparent;
-      color: var(--mut);
-      border-radius: 9px;
-      padding: 8px 14px;
-      flex: 1;
-      font-weight: 700;
-      font-size: 14px;
-      transition: all 0.2s ease;
-    }
-    .plans button[aria-pressed="true"] {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
-      color: var(--gold);
-      box-shadow: 0 4px 12px rgba(75, 13, 30, 0.18);
-    }
-    .price {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--crimson);
-      margin: 4px 0 4px;
-      letter-spacing: -0.01em;
-    }
-    .price small { font-size: 13.5px; font-weight: 600; color: var(--mut); }
-    .plan-note { margin: 0 0 18px !important; }
-
-    /* Product Action Buttons */
-    .product-actions {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: auto;
-    }
-    .product-actions .btn {
-      width: 100%;
-      min-height: 52px;
-      padding: 10px 8px;
-      line-height: 1.45;
-      border-radius: 13px;
-      font-size: 13.5px;
-      box-shadow: 0 4px 12px rgba(75, 13, 30, 0.08);
-    }
-    .product-actions svg { width: 19px; height: 19px; flex: none; }
-    .product-actions .action-download {
-      background: linear-gradient(135deg, #f2cb79, #dfa846);
-      color: #260912;
-      box-shadow: var(--shadow-gold);
-    }
-    .product-actions .action-buy {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright));
-      color: #fff;
-    }
-    .product-actions .action-trial {
-      background: #fff9f6;
-      color: var(--crimson);
-      border: 1px solid rgba(232, 184, 90, 0.65);
-    }
-    .product-actions .action-trial:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-    .product-actions .btn:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    /* Install Guide */
-    .install-guide {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border: 1px solid rgba(232, 184, 90, 0.5);
-      border-radius: 14px;
-      background: #fffaf2;
-    }
-    .btn.guide-btn {
-      background: transparent;
-      color: var(--crimson-bright);
-      border-color: rgba(125, 25, 52, 0.45);
-      min-height: 40px;
-      padding: 6px 14px;
-      font-size: 13.5px;
-    }
-    .btn.guide-btn:hover {
-      background: rgba(125, 25, 52, 0.07);
-      border-color: var(--crimson-bright);
-    }
-    .install-guide p { margin: 7px 0 0; font-size: 13px; color: var(--mut); }
-
-    /* Notice */
-    .notice {
-      margin: 24px 0 0;
-      border-right: 4px solid var(--gold);
-      border-top: 1px solid rgba(232, 184, 90, 0.35);
-      border-bottom: 1px solid rgba(232, 184, 90, 0.35);
-      border-left: 1px solid rgba(232, 184, 90, 0.35);
-      padding: 15px 20px;
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      font-size: 14.5px;
-      color: var(--ink);
-    }
-    .custom-note { margin: 18px 0 0; }
-
-    /* Custom Cards */
-    .custom-card .btn { align-self: flex-start; margin-top: 10px; }
-
-    /* Features Grid */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .feature {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      font-size: 14.5px;
-      font-weight: 500;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .feature:hover { transform: translateY(-2px); border-color: rgba(232, 184, 90, 0.65); }
-    .feature::before {
-      content: '✓';
-      display: grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      background: var(--gold-soft);
-      color: var(--crimson);
-      font-weight: 800;
-      font-size: 12px;
-      flex: none;
-    }
-
-    /* FAQ */
-    .faq-wrap {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 8px 26px;
-      box-shadow: var(--shadow-sm);
-    }
-    details { border-bottom: 1px solid var(--line); padding: 16px 0; }
-    details:last-child { border-bottom: 0; }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 15.5px;
-      color: var(--ink);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: '+';
-      color: var(--crimson-bright);
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1;
-    }
-    details[open] summary::after { content: '−'; }
-    details p { margin: 10px 0 0; color: var(--mut); font-size: 14.5px; line-height: 1.85; }
-
-    .contact-strip {
-      margin-top: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid rgba(232, 184, 90, 0.45);
-      border-radius: var(--radius-md);
-      padding: 20px 26px;
-      box-shadow: var(--shadow-sm);
-    }
-    .contact-strip h2 { margin: 0; font-size: 20px; }
-
-    /* Footer */
-    footer {
-      background: var(--crimson-deep);
-      color: rgba(255, 245, 247, 0.8);
-      padding: 28px 0;
-      font-size: 13.5px;
-      border-top: 1px solid rgba(232, 184, 90, 0.2);
-    }
-    .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .foot-links { display: flex; align-items: center; gap: 14px; }
-    .foot a { color: var(--gold); font-weight: 600; }
-    .foot a.ig-foot-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(232, 184, 90, 0.12);
-      border: 1px solid rgba(232, 184, 90, 0.35);
-      color: var(--gold);
-    }
-    .foot a.ig-foot-icon:hover { background: var(--gold); color: var(--crimson-deep); }
-    .foot a.ig-foot-icon svg { width: 17px; height: 17px; }
-
-    /* Contact Modal */
-    .contact-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(36, 5, 14, 0.72);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .contact-overlay[hidden] { display: none; }
-    .contact-box {
-      background: #fff;
-      color: var(--ink);
-      border-radius: 22px;
-      padding: 26px;
-      width: min(100%, 500px);
-      max-height: 90vh;
-      overflow: auto;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
-    }
-    .contact-box h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
-    .contact-box p { font-size: 13.8px; color: var(--mut); margin: 0 0 12px; }
-    .contact-box .field-group {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .field-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field-item label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--crimson);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .field-item label span {
-      font-weight: 500;
-      color: var(--mut);
-      font-size: 11.5px;
-    }
-    .contact-box input {
-      width: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 11px;
-      padding: 10px 12px;
-      background: #fffaf7;
-      color: var(--ink);
-      font-size: 13.5px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    .contact-box input:focus,
-    .contact-box textarea:focus {
-      outline: none;
-      border-color: var(--crimson-bright);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(125, 25, 52, 0.12);
-    }
-    .contact-box textarea {
-      width: 100%;
-      min-height: 112px;
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 12px;
-      resize: vertical;
-      direction: rtl;
-      background: #fffaf7;
-      font-size: 13.5px;
-    }
-
-    /* Button layout: full-width primary + 2x2 grid */
-    .contact-actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
-    }
-    .contact-box button.card-submit {
-      width: 100%;
-      min-height: 46px;
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 16px;
-      background: linear-gradient(135deg, #f2cb79, #dfa846);
-      color: #260912;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: var(--shadow-gold);
-    }
-    .contact-box button.card-submit[hidden] { display: none; }
-    .channel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .contact-box .channel-grid button {
-      width: 100%;
-      min-height: 42px;
-      border: 0;
-      border-radius: 11px;
-      padding: 9px 12px;
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13.5px;
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-    .contact-box .channel-grid button:hover {
-      background: var(--crimson-bright);
-      transform: translateY(-1px);
-    }
-    .contact-box .channel-grid button[data-channel="copy"] {
-      background: #f5ece8;
-      color: var(--crimson);
-      border: 1px solid var(--line-strong);
-    }
-    .contact-box .channel-grid button[data-channel="copy"]:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-
-    .contact-box .close-contact {
-      border: 0;
-      border-radius: 10px;
-      background: #f5ece8;
-      color: var(--ink);
-      float: left;
-      padding: 6px 12px;
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .card-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: #fffaf2;
-      border: 1px solid rgba(232, 184, 90, 0.75);
-      font-size: 13.5px;
-      line-height: 1.85;
-    }
-    .card-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 0;
-      border-bottom: 1px dashed rgba(232, 184, 90, 0.5);
-    }
-    .card-row:last-of-type { border-bottom: 0; }
-    .card-row strong { color: var(--crimson); flex: none; }
-    .card-val {
-      font-weight: 700;
-      color: var(--ink);
-      word-break: break-all;
-      text-align: left;
-    }
-    .copy-mini {
-      border: 1px solid rgba(125, 25, 52, 0.35);
-      background: #fff;
-      color: var(--crimson-bright);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      flex: none;
-      white-space: nowrap;
-    }
-    .copy-mini:hover { background: var(--gold-soft); }
-    .card-note {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--mut);
-    }
-    .contact-box #contact-status {
-      min-height: 22px;
-      font-size: 13px;
-      margin-top: 10px;
-      color: var(--crimson-bright);
-      font-weight: 600;
-    }
-
-    /* Luxury Animations */
-    @keyframes luxFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -7px, 0); }
-    }
-    @keyframes goldSweep {
-      0%, 72%, 100% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
-      80% { opacity: 0.45; }
-      94% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
-    }
-    .float-slow { animation: luxFloat 6.5s ease-in-out infinite; will-change: transform; }
-    .gold-shine { position: relative; overflow: hidden; }
-    .gold-shine::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 224, 0.7), transparent);
-      animation: goldSweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 680px) {
-      .wrap { width: min(1140px, calc(100% - 28px)); }
-      .nav { min-height: 58px; padding: 6px 0; flex-wrap: nowrap; gap: 8px; }
-      .brand { font-size: 16px; }
-      .brand img { width: 96px; max-height: 30px; }
-      .links { gap: 3px; font-size: 11.5px; overflow-x: auto; scrollbar-width: none; }
-      .links::-webkit-scrollbar { display: none; }
-      .links a { padding: 6px 8px; border-radius: 8px; }
-      .links a.ig-nav-icon { width: 32px; height: 32px; margin-right: 2px; }
-      .links a.ig-nav-icon svg { width: 16px; height: 16px; }
-
-      .hero { padding: 42px 0 38px; }
-      .hero h1 { font-size: 26px; }
-      .hero p { font-size: 14.5px; margin-bottom: 20px; }
-      .actions .btn { flex: 1 1 0; padding: 10px 12px; font-size: 13px; min-height: 44px; }
-      .section { padding: 44px 0; }
-      .card { padding: 22px; }
-      .appicon { width: 64px; height: 64px; }
-      .product-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .product-actions .action-trial { grid-column: 1 / -1; }
-      .product-actions .btn { font-size: 13px; min-height: 48px; }
-      .faq-wrap { padding: 4px 18px; }
-      .float-slow { animation: none !important; }
-      .contact-box { padding: 20px; }
-    }
-    @media (max-width: 420px) {
-      .features { grid-template-columns: 1fr; }
-      .product-actions { grid-template-columns: 1fr; }
-      .product-actions .action-trial { grid-column: auto; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .float-slow, .gold-shine::after, .sparkle { animation: none !important; }
-      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.8 'Vazirmatn', Tahoma, sans-serif; }
+    .wrap { width: min(680px, calc(100% - 28px)); margin: 28px auto 56px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(75,13,30,.06); }
+    h1 { margin: 0 0 6px; font-size: 21px; color: var(--crimson); }
+    .guide { background: #fffaf7; border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px; }
+    .guide ol { margin: 6px 0 8px; padding-right: 18px; font-size: 13.5px; }
+    .guide a { color: var(--crimson-bright); font-weight: 700; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 13px; font-weight: 700; color: var(--crimson); }
+    input, select { border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; background: #fffaf7; width: 100%; font: inherit; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 14px 0 18px; cursor: pointer; }
+    .check input { width: auto; margin-top: 4px; }
+    .btn { width: 100%; border: 0; border-radius: 12px; padding: 12px; font: 700 15px/1.4 'Vazirmatn', sans-serif; background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912; cursor: pointer; }
+    .btn:disabled { opacity: .65; cursor: not-allowed; }
+    .msg { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--crimson-bright); }
+    .box-card { margin-top: 14px; background: #f8f1ed; border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px; font-size: 13.5px; }
   </style>
 </head>
 <body>
-  <header class="bar">
-    <div class="wrap nav">
-      <a aria-label="موبی‌گراف" class="brand" href="index.html">
-        <img alt="MobiGraph" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="assets/mobigraph-logo.svg"/>
-        <b hidden="">Mobi<span>Graph</span></b>
-      </a>
-      <nav class="links">
-        <a href="index.html">خانه</a>
-        <a href="order.html" aria-current="page">خرید و تعرفه</a>
-        <a href="trial.html">تست رایگان</a>
-        <a class="ig-nav-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-            <circle cx="12" cy="12" r="4.2"/>
-            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
-          </svg>
-        </a>
-      </nav>
-    </div>
-  </header>
+  <main class="wrap">
+    <section class="card">
+      <h1>ثبت درخواست کد آزمایشی یا خرید دائمی</h1>
+      <p style="margin:0;color:var(--mut);font-size:13.5px;">کد آزمایشی ۷ روزه رایگان فقط برای موبی‌سالن و موبی‌آرتیست صادر می‌شود.</p>
 
-  <main>
-    <section class="hero">
-      <div class="sparkles" aria-hidden="true">
-        <span class="sparkle" style="left:9%;top:26%;width:5px;height:5px;--dur:8.5s;--delay:0s;--drift-x:12px;--peak:0.8"></span>
-        <span class="sparkle" style="left:28%;top:74%;width:4px;height:4px;--dur:10s;--delay:1.6s;--drift-x:-10px;--peak:0.65"></span>
-        <span class="sparkle" style="left:54%;top:32%;width:6px;height:6px;--dur:9.2s;--delay:2.8s;--drift-x:14px;--peak:0.75"></span>
-        <span class="sparkle" style="left:77%;top:68%;width:4px;height:4px;--dur:8.8s;--delay:1.1s;--drift-x:-12px;--peak:0.7"></span>
-        <span class="sparkle" style="left:90%;top:38%;width:5px;height:5px;--dur:10.5s;--delay:3.5s;--drift-x:-8px;--peak:0.65"></span>
+      <div class="guide">
+        <strong style="color:var(--crimson);">مراحل الزامی قبل از ارسال فرم:</strong>
+        <ol>
+          <li>اپ را دانلود کنید و <a href="/guide.html" target="_blank" rel="noopener">راهنمای نصب و ویدیوی آپارات</a> را ببینید.</li>
+          <li>اپ را نصب و اجرا کنید تا <strong>کد دستگاه</strong> نمایش داده شود.</li>
+          <li>کد دستگاه را کپی کنید و همراه با مشخصات و شماره موبایل واقعی در فرم زیر بفرستید.</li>
+        </ol>
       </div>
-      <div class="wrap hero-inner">
-        <div class="eyebrow">تعرفه‌ها و سفارش · MobiGraph</div>
-        <h1>نسخه مناسب خودتان را انتخاب کنید</h1>
-        <p>موبی‌سالن و موبی‌آرتیست را با مجوز یک‌ساله یا مادام‌العمر تهیه کنید؛ یا همان امکانات را با نام و لوگوی خودتان سفارش دهید.</p>
-        <div class="actions">
-          <a class="btn gold" href="#public">نسخه‌های عمومی</a>
-          <a class="btn out" href="#custom">نسخه اختصاصی</a>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="public">
-      <div class="wrap">
-        <h2>نسخه‌های عمومی</h2>
-        <p class="sub">دانلود و نصب رایگان است؛ برای شروع به کد آزمایشی یا فعال‌سازی نیاز دارید.</p>
-
-        <div class="grid">
-          <article class="card" id="salon">
-            <div class="product">
-              <img alt="لوگوی موبی‌سالن" class="appicon" onerror="this.hidden=true" src="images/mobisalon.webp"/>
-              <div>
-                <h3>موبی‌سالن</h3>
-                <div class="latin">MobiSalon</div>
-              </div>
-            </div>
-            <p>مخصوص مدیران سالن‌های دارای پرسنل درصدی و ترکیبی.</p>
-            <div aria-label="نوع مجوز" class="plans" role="group">
-              <button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button>
-              <button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button>
-            </div>
-            <div class="price"><span data-price-life="۲٬۹۰۰٬۰۰۰" data-price-year="۱٬۱۰۰٬۰۰۰">۲٬۹۰۰٬۰۰۰</span> <small>تومان</small></div>
-            <p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p>
-            <div class="actions product-actions">
-              <a class="btn action-download" download="" href="downloads/MobiSalon.apk">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-                دانلود برنامه
-              </a>
-              <button class="btn action-buy" type="button" data-request="buy" data-product="salon" data-plan="life">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>
-                درخواست خرید و کد
-              </button>
-              <button class="btn action-trial" type="button" data-request="trial" data-product="salon">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>
-                کد آزمایشی ۷ روزه
-              </button>
-            </div>
-            <div class="install-guide">
-              <a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a>
-              <p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p>
-            </div>
-          </article>
-
-          <article class="card" id="artist">
-            <div class="product">
-              <img alt="لوگوی موبی‌آرتیست" class="appicon" onerror="this.hidden=true" src="images/mobiartist.webp"/>
-              <div>
-                <h3>موبی‌آرتیست</h3>
-                <div class="latin">MobiArtist</div>
-              </div>
-            </div>
-            <p>مخصوص آرایشگران و آرتیست‌های مستقل زیبایی.</p>
-            <div aria-label="نوع مجوز" class="plans" role="group">
-              <button aria-pressed="true" data-plan="life" type="button">مادام‌العمر</button>
-              <button aria-pressed="false" data-plan="year" type="button">یک‌ساله</button>
-            </div>
-            <div class="price"><span data-price-life="۱٬۷۰۰٬۰۰۰" data-price-year="۶۵۰٬۰۰۰">۱٬۷۰۰٬۰۰۰</span> <small>تومان</small></div>
-            <p class="muted plan-note">پرداخت یک‌باره، استفاده مادام‌العمر</p>
-            <div class="actions product-actions">
-              <a class="btn action-download" download="" href="downloads/MobiArtist.apk">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-                دانلود برنامه
-              </a>
-              <button class="btn action-buy" type="button" data-request="buy" data-product="artist" data-plan="life">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2 11h10l3-8H7M9 19h.01M17 19h.01"/></svg>
-                درخواست خرید و کد
-              </button>
-              <button class="btn action-trial" type="button" data-request="trial" data-product="artist">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 3-2 4-5 5-3-1-5-2-5-5V3Zm0 18h10M9 13l-2 4v4m8-8 2 4v4"/></svg>
-                کد آزمایشی ۷ روزه
-              </button>
-            </div>
-            <div class="install-guide">
-              <a class="btn guide-btn" href="guide.html">📖 راهنمای نصب اندروید</a>
-              <p>پیش از نصب، حتماً راهنمای نصب را مطالعه کنید.</p>
-            </div>
-          </article>
+      <form id="order-form">
+        <div class="field">
+          <label for="request-type">نوع درخواست</label>
+          <select id="request-type" name="type">
+            <option value="trial">کد آزمایشی ۷ روزه رایگان (موبی‌سالن / موبی‌آرتیست)</option>
+            <option value="order">سفارش دائمی / خرید مجوز</option>
+          </select>
         </div>
 
-        <p class="notice">پس از پایان مجوز یک‌ساله، اطلاعات حفظ می‌شود و برنامه فقط نمایشی خواهد بود. با کد جدید، ثبت و ویرایش دوباره فعال می‌شود.</p>
-      </div>
-    </section>
-
-    <section class="section band" id="custom">
-      <div class="wrap">
-        <h2>نسخه اختصاصی با هویت شما</h2>
-        <p class="sub">تمام امکانات نسخه عمومی، با نام، آیکون، بنر و لوگوی شما روی فاکتور. فقط مجوز مادام‌العمر.</p>
-
-        <div class="grid">
-          <article class="card custom-card">
-            <span class="tag">اختصاصی</span>
-            <h3>مدیریت سالن زیبایی</h3>
-            <div class="price">۵٬۴۰۰٬۰۰۰ <small>تومان</small></div>
-            <p>تحویل نسخه مستقل با هویت بصری و مشخصات سالن شما.</p>
-            <button class="btn gold" type="button" data-request="custom" data-product="salon">درخواست سفارش</button>
-          </article>
-
-          <article class="card custom-card">
-            <span class="tag">اختصاصی</span>
-            <h3>مدیریت آرتیست زیبایی</h3>
-            <div class="price">۳٬۲۰۰٬۰۰۰ <small>تومان</small></div>
-            <p>تحویل نسخه مستقل با نام، لوگو و تعرفه‌های اختصاصی شما.</p>
-            <button class="btn gold" type="button" data-request="custom" data-product="artist">درخواست سفارش</button>
-          </article>
+        <div class="field">
+          <label for="product">محصول</label>
+          <select id="product" name="product">
+            <option value="salon">موبی‌سالن</option>
+            <option value="artist">موبی‌آرتیست</option>
+            <option value="plus" id="opt-plus">موبی‌پلاس</option>
+          </select>
         </div>
 
-        <p class="muted custom-note">نسخه اختصاصی تست رایگان ندارد؛ برای هر سفارش، اپلیکیشن جداگانه با هویت شما ساخته می‌شود.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>امکانات مشترک</h2>
-        <p class="sub">نسخه عمومی و اختصاصی از نظر امکانات تفاوتی ندارند.</p>
-        <div class="features">
-          <div class="feature">ثبت نوبت و پرونده مشتریان</div>
-          <div class="feature">مدیریت خدمات و زمان‌بندی</div>
-          <div class="feature">یادآوری پیامکی نوبت‌ها</div>
-          <div class="feature">فاکتور و ارسال در پیام‌رسان‌ها</div>
-          <div class="feature">گزارش درآمد و هزینه</div>
-          <div class="feature">محاسبه سهم سالن و پرسنل</div>
-          <div class="feature">تحلیل مشتریان و عملکرد خدمات</div>
-          <div class="feature">پیام تولد و تخفیف وفاداری</div>
-          <div class="feature">پشتیبان‌گیری از اطلاعات</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section band">
-      <div class="wrap">
-        <h2>پرسش‌های متداول</h2>
-        <div class="faq-wrap">
-          <details>
-            <summary>آیا برنامه به اینترنت نیاز دارد؟</summary>
-            <p>خیر، اطلاعات روی گوشی ذخیره می‌شود. ارسال پیامک و فاکتور از امکانات ارتباطی گوشی استفاده می‌کند.</p>
-          </details>
-          <details>
-            <summary>کد فعال‌سازی برای چند گوشی است؟</summary>
-            <p>هر کد برای یک گوشی است. برای انتقال به گوشی جدید با ما هماهنگ کنید.</p>
-          </details>
-          <details>
-            <summary>آیا نسخه آیفون دارد؟</summary>
-            <p>فعلاً فقط برای اندروید ارائه می‌شود.</p>
-          </details>
-          <details>
-            <summary>تفاوت عمومی و اختصاصی چیست؟</summary>
-            <p>امکانات یکسان است؛ در نسخه اختصاصی هویت بصری و مشخصات شما اعمال می‌شود.</p>
-          </details>
+        <div class="field" id="term-wrap" style="display:none;">
+          <label for="term">مدت مجوز</label>
+          <select id="term" name="term">
+            <option value="life">مادام‌العمر</option>
+            <option value="year">یک‌ساله</option>
+            <option value="custom">اختصاصی</option>
+          </select>
         </div>
 
-        <div class="contact-strip">
-          <h2>ارتباط با ما</h2>
-          <div class="actions">
-            <a class="btn light" href="https://t.me/mobigraph_ir" rel="noopener" target="_blank">تلگرام</a>
-            <a class="btn light" href="https://eitaa.com/mobigraph_ir" rel="noopener" target="_blank">ایتا</a>
-            <a class="btn" href="https://instagram.com/mobigraph_ir" rel="noopener" target="_blank" aria-label="اینستاگرام موبی‌گراف">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-                <circle cx="12" cy="12" r="4.2"/>
-                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
-              </svg>
-            </a>
-          </div>
+        <div class="field">
+          <label for="device-id">کد دستگاه (اجباری)</label>
+          <input id="device-id" name="device_id" type="text" dir="ltr" placeholder="کد دستگاه نمایش‌داده‌شده در اپ" required/>
         </div>
-      </div>
+
+        <div class="field">
+          <label for="buyer-name">نام و نام خانوادگی</label>
+          <input id="buyer-name" name="buyer_name" type="text" required/>
+        </div>
+
+        <div class="field">
+          <label for="buyer-phone">شماره موبایل (برای دریافت کد)</label>
+          <input id="buyer-phone" name="buyer_phone" type="tel" dir="ltr" pattern="09[0-9]{9}" placeholder="09xxxxxxxxx" required/>
+        </div>
+
+        <div class="field">
+          <label for="business-name">نام سالن / مجموعه (اختیاری)</label>
+          <input id="business-name" name="business_name" type="text"/>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="confirm-install" required/>
+          <span>اپ را نصب و اجرا کرده‌ام، راهنمای نصب را دیده‌ام و کد دستگاه را درست وارد کرده‌ام.</span>
+        </label>
+
+        <button type="submit" class="btn" id="submit-btn">ارسال درخواست</button>
+        <div class="msg" id="form-msg"></div>
+        <div class="box-card" id="result-box" style="display:none;"></div>
+      </form>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span>
-      <div class="foot-links">
-        <a class="ig-foot-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-            <circle cx="12" cy="12" r="4.2"/>
-            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
-          </svg>
-        </a>
-        <a href="index.html">بازگشت به خانه</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="contact-overlay" id="contact-overlay" hidden>
-    <section class="contact-box" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-      <button type="button" class="close-contact" id="contact-close" aria-label="بستن">×</button>
-      <h2 id="contact-title">ارسال درخواست</h2>
-      <p>در صورت تمایل اطلاعات زیر را تکمیل کنید تا سفارش ثبت و کارت‌به‌کارت نمایش داده شود.</p>
-
-      <div class="field-group">
-        <div class="field-item">
-          <label for="buyer-name">نام و نام خانوادگی <span>(اختیاری)</span></label>
-          <input id="buyer-name" type="text" placeholder="مثلاً مریم احمدی" />
-        </div>
-        <div class="field-item">
-          <label for="buyer-phone">شماره موبایل <span>(اختیاری)</span></label>
-          <input id="buyer-phone" type="tel" placeholder="مثلاً 09120000000" />
-        </div>
-        <div class="field-item">
-          <label for="business-name">نام سالن یا آرتیست <span>(اختیاری)</span></label>
-          <input id="business-name" type="text" placeholder="مثلاً سالن زیبایی مریم یا برند شخصی" />
-        </div>
-      </div>
-
-      <div class="field-item">
-        <label for="contact-text">متن درخواست</label>
-        <textarea id="contact-text" aria-label="متن درخواست"></textarea>
-      </div>
-
-      <div class="contact-actions-stack">
-        <button type="button" class="card-submit" id="register-order-btn">ثبت سفارش و نمایش کارت</button>
-        <div class="channel-grid">
-          <button type="button" data-channel="telegram">تلگرام</button>
-          <button type="button" data-channel="whatsapp">واتساپ</button>
-          <button type="button" data-channel="eitaa">ایتا</button>
-          <button type="button" data-channel="copy">کپی متن</button>
-        </div>
-      </div>
-
-      <div class="card-box" id="card-box" hidden></div>
-      <p id="contact-status" role="status"></p>
-    </section>
-  </div>
-
   <script>
-  document.querySelectorAll('.plans').forEach(function(group){
-    group.querySelectorAll('button').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var card=group.closest('.card'), year=btn.dataset.plan==='year';
-        group.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});
-        var price=card.querySelector('[data-price-life]');
-        price.textContent=year?price.dataset.priceYear:price.dataset.priceLife;
-        card.querySelector('.plan-note').textContent=year?'مجوز یک‌ساله؛ تمدید با کد جدید':'پرداخت یک‌باره، استفاده مادام‌العمر';
-        card.querySelector('[data-request=buy]').dataset.plan=year?'year':'life';
-      });
-    });
-  });
-
   (function(){
-    const WORKER_CHECKOUT_URL = 'https://mobigraph-payment.matinapp.workers.dev/checkout';
-    const CARD_HOLDER = 'مژده کوچک';
-    const CARD_BANK = 'بانک مهر';
-    const CARD_NUMBER = '6063731012976693';
-
-    const PRICES_TOMAN = {
-      salon: { life: 2900000, year: 1100000, custom: 5400000 },
-      artist: { life: 1700000, year: 650000, custom: 3200000 }
+    const WORKER_BASE_URL = "https://mobigraph-payment.matinapp.workers.dev";
+    const CARD_NUMBER = "6063731012976693";
+    const CARD_HOLDER = "مژده کوچک (بانک مهر)";
+    const PRICE_MAP = {
+      salon: { life: 2900000, year: 1900000, custom: 0 },
+      artist: { life: 2400000, year: 1600000, custom: 0 },
+      plus: { life: 3500000, year: 2300000, custom: 0 }
     };
 
-    const overlay=document.getElementById('contact-overlay'),
-          box=document.getElementById('contact-text'),
-          status=document.getElementById('contact-status'),
-          cardBox=document.getElementById('card-box'),
-          registerBtn=document.getElementById('register-order-btn'),
-          buyerNameEl=document.getElementById('buyer-name'),
-          buyerPhoneEl=document.getElementById('buyer-phone'),
-          businessNameEl=document.getElementById('business-name');
-    let previous=null;
-    let currentCtx={ type:'buy', product:'salon', plan:'life', amountToman:2900000, lastOrderId:'' };
+    const typeEl = document.getElementById("request-type");
+    const prodEl = document.getElementById("product");
+    const plusOpt = document.getElementById("opt-plus");
+    const termWrap = document.getElementById("term-wrap");
+    const termEl = document.getElementById("term");
+    const form = document.getElementById("order-form");
+    const msgEl = document.getElementById("form-msg");
+    const resultBox = document.getElementById("result-box");
+    const submitBtn = document.getElementById("submit-btn");
 
-    const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
-    function formatCard(num){
-      return String(num||'').replace(/(\d{4})(?=\d)/g, '$1-');
+    function syncForm() {
+      const isTrial = typeEl.value === "trial";
+      plusOpt.disabled = isTrial;
+      if (isTrial && prodEl.value === "plus") prodEl.value = "salon";
+      termWrap.style.display = isTrial ? "none" : "flex";
     }
-    function message(type,product,plan){
-      if(type==='trial')return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
-      if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
-      return 'سلام وقت بخیر 🌹\nبرای خرید '+names[product]+' با مجوز '+(plan==='year'?'یک‌ساله':'مادام‌العمر')+' پیام می‌دم. لطفاً برای پرداخت و دریافت کد فعال‌سازی راهنمایی کنید. ممنونم.';
-    }
-    function show(type,product,plan,trigger){
-      previous=trigger;
-      const effectivePlan = type === 'custom' ? 'custom' : (plan || 'life');
-      const amountToman = (PRICES_TOMAN[product] && PRICES_TOMAN[product][effectivePlan]) || 0;
-      currentCtx = { type, product, plan: effectivePlan, amountToman, lastOrderId: '' };
-      box.value=message(type,product,effectivePlan);
-      cardBox.hidden=true;
-      cardBox.innerHTML='';
-      status.textContent='';
-      registerBtn.hidden = (type === 'trial');
-      overlay.hidden=false;
-      box.focus();
-    }
-    function close(){
-      overlay.hidden=true;
-      if(previous)previous.focus();
-    }
-    document.getElementById('contact-close').onclick=close;
-    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+    typeEl.addEventListener("change", syncForm);
+    syncForm();
 
-    async function copyText(val, okMsg){
-      try{
-        await navigator.clipboard.writeText(val);
-        status.textContent=okMsg||'متن کپی شد؛ در پیام‌رسان جای‌گذاری کنید.';
-      }catch(e){
-        box.focus();
-        box.select();
-        status.textContent='متن را انتخاب و دستی کپی کنید.';
-      }
-    }
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const isTrial = typeEl.value === "trial";
+      const product = prodEl.value;
+      const term = isTrial ? "trial_7d" : termEl.value;
+      const amount = isTrial ? 0 : ((PRICE_MAP[product] && PRICE_MAP[product][term]) || 0);
 
-    cardBox.addEventListener('click', async function(e){
-      const btn = e.target.closest('[data-copy]');
-      if (!btn) return;
-      const kind = btn.dataset.copy;
-      if (kind === 'card') {
-        await copyText(CARD_NUMBER, 'شماره کارت کپی شد.');
-      } else if (kind === 'order') {
-        await copyText(currentCtx.lastOrderId || '', 'شناسه سفارش کپی شد.');
-      }
-    });
+      const payload = {
+        type: isTrial ? "trial" : "order",
+        product,
+        term,
+        amount_toman: amount,
+        device_id: document.getElementById("device-id").value.trim(),
+        buyer_name: document.getElementById("buyer-name").value.trim(),
+        buyer_phone: document.getElementById("buyer-phone").value.trim(),
+        business_name: document.getElementById("business-name").value.trim()
+      };
 
-    registerBtn.addEventListener('click', async function(){
-      registerBtn.disabled = true;
-      status.textContent = 'در حال ثبت سفارش...';
+      submitBtn.disabled = true;
+      msgEl.textContent = "در حال ثبت درخواست...";
+      resultBox.style.display = "none";
+
       try {
-        const payload = {
-          product: currentCtx.product,
-          term: currentCtx.plan,
-          request_type: currentCtx.type,
-          amount_toman: currentCtx.amountToman,
-          buyer_name: buyerNameEl.value.trim(),
-          buyer_phone: buyerPhoneEl.value.trim(),
-          business_name: businessNameEl.value.trim()
-        };
-        const res = await fetch(WORKER_CHECKOUT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch(`${WORKER_BASE_URL}/checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'خطا در ثبت سفارش');
-        }
-        currentCtx.lastOrderId = data.order_id || '';
-        const amountStr = Number(data.amount_toman || currentCtx.amountToman || 0).toLocaleString('fa-IR');
-        cardBox.innerHTML =
-          '<div class="card-row"><strong>شناسه سفارش:</strong><span class="card-val" dir="ltr">' + currentCtx.lastOrderId + '</span><button type="button" class="copy-mini" data-copy="order">کپی شناسه</button></div>' +
-          '<div class="card-row"><strong>مبلغ قابل واریز:</strong><span class="card-val">' + amountStr + ' تومان</span></div>' +
-          '<div class="card-row"><strong>صاحب حساب:</strong><span class="card-val">' + CARD_HOLDER + ' (' + CARD_BANK + ')</span></div>' +
-          '<div class="card-row"><strong>شماره کارت:</strong><span class="card-val" dir="ltr">' + formatCard(CARD_NUMBER) + '</span><button type="button" class="copy-mini" data-copy="card">کپی کارت</button></div>' +
-          '<div class="card-note">پس از واریز، رسید را همراه با شناسه سفارش در تلگرام، واتساپ یا ایتا ارسال کنید تا کد فعال‌سازی توسط ادمین تایید و صادر شود.</div>';
-        cardBox.hidden = false;
-        if (!box.value.includes(currentCtx.lastOrderId)) {
-          box.value = box.value + '\nشناسه سفارش: ' + currentCtx.lastOrderId;
-        }
-        status.textContent = 'سفارش ثبت شد؛ اطلاعات کارت‌به‌کارت نمایش داده شد.';
+        if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ثبت درخواست");
+
+        msgEl.textContent = "درخواست شما ثبت شد.";
+        resultBox.style.display = "block";
+        resultBox.innerHTML = isTrial
+          ? `شناسه درخواست: <strong dir="ltr">${data.order_id || data.id || "-"}</strong><br>درخواست کد آزمایشی ۷ روزه ثبت شد و پس از بررسی کد دستگاه، از طریق خط کاری برایتان پیامک می‌شود.`
+          : `شناسه سفارش: <strong dir="ltr">${data.order_id || data.id || "-"}</strong><br>مبلغ: <strong>${amount.toLocaleString("fa-IR")} تومان</strong><br>واریز به کارت: <strong dir="ltr">${CARD_NUMBER}</strong> به نام ${CARD_HOLDER}`;
+        form.reset();
+        syncForm();
       } catch (err) {
-        status.textContent = 'ثبت سفارش انجام نشد: ' + ((err && err.message) || 'خطای شبکه');
+        msgEl.textContent = "خطا: " + err.message;
       } finally {
-        registerBtn.disabled = false;
+        submitBtn.disabled = false;
       }
     });
-
-    overlay.querySelectorAll('[data-channel]').forEach(b=>b.onclick=async()=>{
-      let ch=b.dataset.channel, txt=encodeURIComponent(box.value);
-      if(ch==='copy'){await copyText(box.value);return;}
-      if(ch==='telegram'){window.open('https://t.me/mobigraph_ir?text='+txt,'_blank','noopener');}
-      else if(ch==='whatsapp'){window.open('https://wa.me/mobigraph_ir?text='+txt,'_blank','noopener');status.textContent='اگر متن آماده نمایش داده نشد، از گزینه کپی متن استفاده کنید.';}
-      else{window.open('https://eitaa.com/mobigraph_ir','_blank','noopener');await copyText(box.value,'متن را در گفت‌وگوی موبی‌گراف در ایتا جای‌گذاری کنید؛ اگر کپی نشد از دکمه کپی متن استفاده کنید.');}
-    });
-    document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.request,b.dataset.product,b.dataset.plan||'life',b)));
-
-    const items = document.querySelectorAll('.card, .feature, .faq-wrap, .notice, .contact-strip');
-    items.forEach((el, i) => {
-      el.setAttribute('data-reveal', '');
-      el.style.transitionDelay = `${Math.min((i % 3) * 70, 210)}ms`;
-    });
-    document.querySelectorAll('.hero .btn.gold').forEach(el => el.classList.add('gold-shine'));
-    document.querySelectorAll('.appicon').forEach(el => el.classList.add('float-slow'));
-
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(el => el.classList.add('is-visible'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    items.forEach(el => io.observe(el));
   })();
   </script>
 </body>
