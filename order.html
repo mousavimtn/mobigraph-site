@@ -4,184 +4,283 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#4b0d1e"/>
-  <title>ثبت سفارش و درخواست کد | موبی‌گراف</title>
+  <title>ثبت سفارش و کد آزمایشی | موبی‌گراف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf6f3; --surface: #fff; --ink: #241319; --mut: #6b535c;
-      --crimson: #4b0d1e; --crimson-deep: #290610; --crimson-bright: #7d1934;
-      --gold: #e8b85a; --line: #eadfd9; --line-strong: #dccac2;
+      --bg: #faf6f3; --surface: #ffffff; --ink: #241319; --mut: #6b535c;
+      --crimson: #4b0d1e; --crimson-deep: #290610; --gold: #e8b85a;
+      --line: #eadfd9; --line-strong: #dccac2;
+      --ok-bg: #e7f6ec; --ok-ink: #166534;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.8 'Vazirmatn', Tahoma, sans-serif; }
-    .wrap { width: min(680px, calc(100% - 28px)); margin: 28px auto 56px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(75,13,30,.06); }
-    h1 { margin: 0 0 6px; font-size: 21px; color: var(--crimson); }
-    .guide { background: #fffaf7; border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px; }
-    .guide ol { margin: 6px 0 8px; padding-right: 18px; font-size: 13.5px; }
-    .guide a { color: var(--crimson-bright); font-weight: 700; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.8 'Vazirmatn', Tahoma, Arial, sans-serif; }
+    .wrap { width: min(880px, calc(100% - 24px)); margin: 0 auto; }
+    header { background: linear-gradient(135deg, var(--crimson-deep), var(--crimson)); color: #fff; padding: 16px 0; border-bottom: 1px solid rgba(232,184,90,.35); }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 18px; font-weight: 800; }
+    .brand span { color: var(--gold); }
+    .head-link { color: #fff; text-decoration: none; border: 1px solid rgba(232,184,90,.45); padding: 6px 12px; border-radius: 10px; font-size: 13px; }
+    main { padding: 22px 0 52px; display: grid; gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 8px 26px rgba(75,13,30,.05); }
+    h1 { margin: 0 0 8px; color: var(--crimson); font-size: 20px; }
+    .mut { color: var(--mut); font-size: 13px; margin: 0 0 14px; }
+    .prices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .price-box { border: 1px solid var(--line); background: #fffaf7; border-radius: 16px; padding: 14px; }
+    .price-box.active { border-color: var(--crimson); box-shadow: 0 0 0 2px rgba(75,13,30,.1); }
+    .price-box h2 { margin: 0 0 8px; font-size: 15px; color: var(--crimson); }
+    .price-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+    .price-row:last-child { border-bottom: none; }
+    .summary-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #3a0917, var(--crimson)); color: #fff; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; }
+    .summary-bar .lbl { font-size: 12.5px; opacity: .92; }
+    .summary-bar .val { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
     label { font-size: 13px; font-weight: 700; color: var(--crimson); }
-    input, select { border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; background: #fffaf7; width: 100%; font: inherit; }
-    .check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 14px 0 18px; cursor: pointer; }
+    input, select { width: 100%; border: 1px solid var(--line-strong); border-radius: 12px; padding: 11px 13px; font: inherit; background: #fffaf7; color: var(--ink); }
+    .check { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--ink); cursor: pointer; }
     .check input { width: auto; margin-top: 4px; }
-    .btn { width: 100%; border: 0; border-radius: 12px; padding: 12px; font: 700 15px/1.4 'Vazirmatn', sans-serif; background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912; cursor: pointer; }
-    .btn:disabled { opacity: .65; cursor: not-allowed; }
-    .msg { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--crimson-bright); }
-    .box-card { margin-top: 14px; background: #f8f1ed; border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px; font-size: 13.5px; }
+    .btn { border: none; border-radius: 12px; padding: 12px 18px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912; width: 100%; }
+    .btn.secondary { background: var(--crimson); color: #fff; width: auto; padding: 8px 14px; font-size: 12.5px; }
+    .alert { margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 13.5px; display: none; }
+    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #bbf7d0; }
+    .alert.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .card-box { background: #fffaf7; border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 14px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: embed; }
+    @media (max-width: 720px) {
+      .prices-grid, .form-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap head-row">
+      <div class="brand">فروشگاه <span>MobiGraph</span></div>
+      <a class="head-link" href="/guide.html">راهنمای نصب و ویدیو</a>
+    </div>
+  </header>
+
   <main class="wrap">
     <section class="card">
-      <h1>ثبت درخواست کد آزمایشی یا خرید دائمی</h1>
-      <p style="margin:0;color:var(--mut);font-size:13.5px;">کد آزمایشی ۷ روزه رایگان فقط برای موبی‌سالن و موبی‌آرتیست صادر می‌شود.</p>
+      <h1>تعرفه محصولات و ثبت سفارش</h1>
+      <p class="mut">محصول و نوع مجوز را انتخاب کنید؛ مبلغ به‌صورت زنده محاسبه می‌شود.</p>
+      <div class="prices-grid">
+        <div class="price-box" data-card-product="salon">
+          <h2>موبی‌سالن (MobiSalon)</h2>
+          <div class="price-row"><span>یک‌ساله</span><strong>۱,۱۰۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>مادام‌العمر</span><strong>۲,۹۰۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>اختصاصی</span><strong>۵,۴۰۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>آزمایشی ۷ روزه</span><strong>رایگان</strong></div>
+        </div>
+        <div class="price-box" data-card-product="artist">
+          <h2>موبی‌آرتیست (MobiArtist)</h2>
+          <div class="price-row"><span>یک‌ساله</span><strong>۶۵۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>مادام‌العمر</span><strong>۱,۷۰۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>اختصاصی</span><strong>۳,۲۰۰,۰۰۰ تومان</strong></div>
+          <div class="price-row"><span>آزمایشی ۷ روزه</span><strong>رایگان</strong></div>
+        </div>
+      </div>
+    </section>
 
-      <div class="guide">
-        <strong style="color:var(--crimson);">مراحل الزامی قبل از ارسال فرم:</strong>
-        <ol>
-          <li>اپ را دانلود کنید و <a href="/guide.html" target="_blank" rel="noopener">راهنمای نصب و ویدیوی آپارات</a> را ببینید.</li>
-          <li>اپ را نصب و اجرا کنید تا <strong>کد دستگاه</strong> نمایش داده شود.</li>
-          <li>کد دستگاه را کپی کنید و همراه با مشخصات و شماره موبایل واقعی در فرم زیر بفرستید.</li>
-        </ol>
+    <section class="card">
+      <div class="summary-bar">
+        <div>
+          <div class="lbl" id="summary-title">موبی‌سالن · مادام‌العمر</div>
+          <div class="lbl" id="summary-note">کارت بانک مهر: 6063731012976693 (مژده کوچک)</div>
+        </div>
+        <div class="val" id="summary-price">۲,۹۰۰,۰۰۰ تومان</div>
       </div>
 
       <form id="order-form">
-        <div class="field">
-          <label for="request-type">نوع درخواست</label>
-          <select id="request-type" name="type">
-            <option value="trial">کد آزمایشی ۷ روزه رایگان (موبی‌سالن / موبی‌آرتیست)</option>
-            <option value="order">سفارش دائمی / خرید مجوز</option>
-          </select>
+        <div class="form-grid">
+          <div class="field">
+            <label for="req-type">نوع درخواست</label>
+            <select id="req-type" name="type">
+              <option value="order">سفارش دائمی / خرید مجوز</option>
+              <option value="trial">درخواست کد آزمایشی ۷ روزه (رایگان)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="product">محصول</label>
+            <select id="product" name="product">
+              <option value="salon">موبی‌سالن (MobiSalon)</option>
+              <option value="artist">موبی‌آرتیست (MobiArtist)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="term">مدت مجوز</label>
+            <select id="term" name="term">
+              <option value="life">مادام‌العمر</option>
+              <option value="year">یک‌ساله</option>
+              <option value="custom">اختصاصی</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="device-id">کد دستگاه (اجباری)</label>
+            <input id="device-id" name="device_id" type="text" dir="ltr" placeholder="کد دستگاه نمایش‌داده‌شده در اپ" required/>
+          </div>
+
+          <div class="field">
+            <label for="buyer-name">نام و نام خانوادگی</label>
+            <input id="buyer-name" name="buyer_name" type="text" required/>
+          </div>
+
+          <div class="field">
+            <label for="buyer-phone">شماره موبایل (برای دریافت کد)</label>
+            <input id="buyer-phone" name="buyer_phone" type="tel" dir="ltr" placeholder="09xxxxxxxxx" required/>
+          </div>
+
+          <div class="field full">
+            <label for="business-name">نام سالن / مجموعه (اختیاری)</label>
+            <input id="business-name" name="business_name" type="text"/>
+          </div>
+
+          <div class="field full">
+            <label class="check">
+              <input id="confirm-guide" type="checkbox" required/>
+              <span>اپ را نصب و اجرا کرده‌ام، راهنمای نصب را دیده‌ام و کد دستگاه را درست وارد کرده‌ام.</span>
+            </label>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn" id="submit-btn">ثبت سفارش و دریافت اطلاعات واریز</button>
+          </div>
         </div>
-
-        <div class="field">
-          <label for="product">محصول</label>
-          <select id="product" name="product">
-            <option value="salon">موبی‌سالن</option>
-            <option value="artist">موبی‌آرتیست</option>
-            <option value="plus" id="opt-plus">موبی‌پلاس</option>
-          </select>
-        </div>
-
-        <div class="field" id="term-wrap" style="display:none;">
-          <label for="term">مدت مجوز</label>
-          <select id="term" name="term">
-            <option value="life">مادام‌العمر</option>
-            <option value="year">یک‌ساله</option>
-            <option value="custom">اختصاصی</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="device-id">کد دستگاه (اجباری)</label>
-          <input id="device-id" name="device_id" type="text" dir="ltr" placeholder="کد دستگاه نمایش‌داده‌شده در اپ" required/>
-        </div>
-
-        <div class="field">
-          <label for="buyer-name">نام و نام خانوادگی</label>
-          <input id="buyer-name" name="buyer_name" type="text" required/>
-        </div>
-
-        <div class="field">
-          <label for="buyer-phone">شماره موبایل (برای دریافت کد)</label>
-          <input id="buyer-phone" name="buyer_phone" type="tel" dir="ltr" pattern="09[0-9]{9}" placeholder="09xxxxxxxxx" required/>
-        </div>
-
-        <div class="field">
-          <label for="business-name">نام سالن / مجموعه (اختیاری)</label>
-          <input id="business-name" name="business_name" type="text"/>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="confirm-install" required/>
-          <span>اپ را نصب و اجرا کرده‌ام، راهنمای نصب را دیده‌ام و کد دستگاه را درست وارد کرده‌ام.</span>
-        </label>
-
-        <button type="submit" class="btn" id="submit-btn">ارسال درخواست</button>
-        <div class="msg" id="form-msg"></div>
-        <div class="box-card" id="result-box" style="display:none;"></div>
       </form>
+
+      <div id="result-box" class="alert"></div>
     </section>
   </main>
 
   <script>
   (function(){
     const WORKER_BASE_URL = "https://mobigraph-payment.matinapp.workers.dev";
-    const CARD_NUMBER = "6063731012976693";
-    const CARD_HOLDER = "مژده کوچک (بانک مهر)";
-    const PRICE_MAP = {
-      salon: { life: 2900000, year: 1900000, custom: 0 },
-      artist: { life: 2400000, year: 1600000, custom: 0 },
-      plus: { life: 3500000, year: 2300000, custom: 0 }
+    const PRICES = {
+      salon: { life: 2900000, year: 1100000, custom: 5400000, trial_7d: 0 },
+      artist: { life: 1700000, year: 650000, custom: 3200000, trial_7d: 0 }
     };
+    const PRODUCT_NAMES = { salon: "موبی‌سالن", artist: "موبی‌آرتیست" };
+    const TERM_NAMES = { life: "مادام‌العمر", year: "یک‌ساله", custom: "اختصاصی", trial_7d: "آزمایشی ۷ روزه" };
 
-    const typeEl = document.getElementById("request-type");
+    const typeEl = document.getElementById("req-type");
     const prodEl = document.getElementById("product");
-    const plusOpt = document.getElementById("opt-plus");
-    const termWrap = document.getElementById("term-wrap");
     const termEl = document.getElementById("term");
-    const form = document.getElementById("order-form");
-    const msgEl = document.getElementById("form-msg");
-    const resultBox = document.getElementById("result-box");
+    const summaryTitle = document.getElementById("summary-title");
+    const summaryNote = document.getElementById("summary-note");
+    const summaryPrice = document.getElementById("summary-price");
     const submitBtn = document.getElementById("submit-btn");
+    const resultBox = document.getElementById("result-box");
+    const form = document.getElementById("order-form");
 
-    function syncForm() {
+    function syncUI() {
       const isTrial = typeEl.value === "trial";
-      plusOpt.disabled = isTrial;
-      if (isTrial && prodEl.value === "plus") prodEl.value = "salon";
-      termWrap.style.display = isTrial ? "none" : "flex";
+      termEl.disabled = isTrial;
+      const termKey = isTrial ? "trial_7d" : termEl.value;
+      const prodKey = prodEl.value;
+      const amount = (PRICES[prodKey] && PRICES[prodKey][termKey]) || 0;
+
+      document.querySelectorAll("[data-card-product]").forEach(el => {
+        el.classList.toggle("active", el.dataset.cardProduct === prodKey);
+      });
+
+      summaryTitle.textContent = `${PRODUCT_NAMES[prodKey] || prodKey} · ${TERM_NAMES[termKey] || termKey}`;
+      if (isTrial) {
+        summaryPrice.textContent = "رایگان (۷ روزه)";
+        summaryNote.textContent = "نیازی به واریز وجه نیست؛ پس از بررسی کد ارسال می‌شود.";
+        submitBtn.textContent = "ثبت درخواست کد آزمایشی ۷ روزه";
+      } else {
+        summaryPrice.textContent = amount.toLocaleString("fa-IR") + " تومان";
+        summaryNote.textContent = "کارت بانک مهر: 6063731012976693 (مژده کوچک)";
+        submitBtn.textContent = "ثبت سفارش و دریافت اطلاعات واریز";
+      }
     }
-    typeEl.addEventListener("change", syncForm);
-    syncForm();
+
+    typeEl.addEventListener("change", syncUI);
+    prodEl.addEventListener("change", syncUI);
+    termEl.addEventListener("change", syncUI);
+    syncUI();
 
     form.addEventListener("submit", async function(e) {
       e.preventDefault();
+      resultBox.className = "alert";
+      resultBox.style.display = "none";
+
       const isTrial = typeEl.value === "trial";
       const product = prodEl.value;
       const term = isTrial ? "trial_7d" : termEl.value;
-      const amount = isTrial ? 0 : ((PRICE_MAP[product] && PRICE_MAP[product][term]) || 0);
+      const amountToman = isTrial ? 0 : ((PRICES[product] && PRICES[product][term]) || 0);
+      const deviceId = document.getElementById("device-id").value.trim();
 
-      const payload = {
-        type: isTrial ? "trial" : "order",
-        product,
-        term,
-        amount_toman: amount,
-        device_id: document.getElementById("device-id").value.trim(),
-        buyer_name: document.getElementById("buyer-name").value.trim(),
-        buyer_phone: document.getElementById("buyer-phone").value.trim(),
-        business_name: document.getElementById("business-name").value.trim()
-      };
+      if (!deviceId) {
+        resultBox.className = "alert err";
+        resultBox.textContent = "وارد کردن کد دستگاه الزامی است.";
+        return;
+      }
 
       submitBtn.disabled = true;
-      msgEl.textContent = "در حال ثبت درخواست...";
-      resultBox.style.display = "none";
+      submitBtn.textContent = "در حال ثبت...";
 
       try {
         const res = await fetch(`${WORKER_BASE_URL}/checkout`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            type: isTrial ? "trial" : "order",
+            product,
+            term,
+            amount_toman: amountToman,
+            device_id: deviceId,
+            buyer_name: document.getElementById("buyer-name").value.trim(),
+            buyer_phone: document.getElementById("buyer-phone").value.trim(),
+            business_name: document.getElementById("business-name").value.trim()
+          })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ثبت درخواست");
 
-        msgEl.textContent = "درخواست شما ثبت شد.";
-        resultBox.style.display = "block";
-        resultBox.innerHTML = isTrial
-          ? `شناسه درخواست: <strong dir="ltr">${data.order_id || data.id || "-"}</strong><br>درخواست کد آزمایشی ۷ روزه ثبت شد و پس از بررسی کد دستگاه، از طریق خط کاری برایتان پیامک می‌شود.`
-          : `شناسه سفارش: <strong dir="ltr">${data.order_id || data.id || "-"}</strong><br>مبلغ: <strong>${amount.toLocaleString("fa-IR")} تومان</strong><br>واریز به کارت: <strong dir="ltr">${CARD_NUMBER}</strong> به نام ${CARD_HOLDER}`;
+        const orderId = data.order_id || "";
+        const payHtml = isTrial
+          ? `<div class="card-box"><span>درخواست رایگان ثبت شد؛ کد آزمایشی پس از بررسی با خط کاری ارسال می‌شود.</span></div>`
+          : `<div class="card-box">
+               <div>
+                 <div>مبلغ قابل پرداخت: <strong>${amountToman.toLocaleString("fa-IR")} تومان</strong></div>
+                 <div>کارت بانک مهر به نام <strong>مژده کوچک</strong>: <span class="mono">6063731012976693</span></div>
+               </div>
+               <button type="button" class="btn secondary" id="copy-card-btn">کپی شماره کارت</button>
+             </div>`;
+
+        resultBox.className = "alert ok";
+        resultBox.innerHTML = `
+          <div><strong>درخواست شما با موفقیت ثبت شد.</strong></div>
+          <div>شناسه پیگیری: <span class="mono">${orderId}</span></div>
+          ${payHtml}
+        `;
+
+        const copyBtn = document.getElementById("copy-card-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText("6063731012976693"); copyBtn.textContent = "کپی شد ✓"; }
+            catch { copyBtn.textContent = "6063731012976693"; }
+          });
+        }
         form.reset();
-        syncForm();
+        syncUI();
       } catch (err) {
-        msgEl.textContent = "خطا: " + err.message;
+        resultBox.className = "alert err";
+        resultBox.textContent = "خطا: " + err.message;
       } finally {
         submitBtn.disabled = false;
+        syncUI();
       }
     });
   })();
   </script>
 </body>
 </html>
+
