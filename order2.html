@@ -1,99 +1,273 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سفارش اپلیکیشن | موبی‌گراف</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ثبت سفارش موبی‌گراف | MobiGraph</title>
   <style>
-    :root{--bg:#100f18;--panel:#211c2b;--text:#fbf8f3;--muted:#c0bac9;--gold:#e5bf76;--gold2:#f4d99e;--line:rgba(229,191,118,.25)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
-    .wrap{width:min(620px,calc(100% - 28px));margin:32px auto}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
-    h1{margin:0 0 8px;font-size:24px;color:var(--gold2)}p.sub{margin:0 0 18px;color:var(--muted);font-size:14px}
-    label{display:block;margin:12px 0;font-size:14px}
-    select,input{width:100%;padding:12px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:#15121d;color:var(--text);font:inherit}
-    .total{margin:16px 0;padding:12px 14px;border-radius:12px;background:rgba(229,191,118,.1);color:var(--gold2);font-weight:800;font-size:17px}
-    button{width:100%;padding:13px;border-radius:12px;border:0;background:linear-gradient(125deg,#f4d99e,#d5a856);color:#211821;font:inherit;font-weight:800;cursor:pointer}
-    button:disabled{opacity:.6}
-    #msg{margin-top:12px;font-size:14px;overflow-wrap:anywhere}
-    a{color:var(--gold2)}
+    :root {
+      --bg: #0f1117;
+      --card: #171a24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #7c5cff;
+      --accent-hover: #6948f5;
+      --border: #2a2f42;
+      --error: #ef4444;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Vazirmatn, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    p.sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 12px 0 6px;
+      color: #e5e7eb;
+    }
+    select, input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #10131c;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+    .price-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .fallback-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #fff;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>ثبت سفارش موبی‌گراف</h1>
-      <p class="sub">محصول، نوع مجوز و اطلاعات خریدار را وارد کنید تا سفارش در سیستم ثبت و به بله منتقل شود.</p>
-      <form id="orderForm">
-        <label>محصول
-          <select id="product" required>
-            <option value="salon">موبی‌سالن (MobiSalon)</option>
-            <option value="artist">موبی‌آرتیست (MobiArtist)</option>
-          </select>
-        </label>
-        <label>نوع مجوز
-          <select id="term" required>
-            <option value="year">یک‌ساله</option>
-            <option value="life">مادام‌العمر</option>
-          </select>
-        </label>
-        <label>نام و نام خانوادگی خریدار
-          <input id="buyerName" type="text" required placeholder="مثلاً سارا محمدی">
-        </label>
-        <label>شماره موبایل
-          <input id="phone" type="tel" required inputmode="numeric" placeholder="09xxxxxxxxx">
-        </label>
-        <label>نام سالن یا نام آرتیست
-          <input id="businessName" type="text" required placeholder="مثلاً سالن رز یا آرتیست مینا">
-        </label>
-        <div class="total" id="totalBox">مبلغ قابل پرداخت: ۱٬۱۰۰٬۰۰۰ تومان</div>
-        <button id="submitBtn" type="submit">ادامه و پرداخت در بله</button>
-      </form>
-      <p id="msg" role="status" aria-live="polite"></p>
-      <p><a href="index.html">بازگشت به صفحه اصلی</a></p>
-    </div>
+  <div class="card">
+    <h1>ثبت سفارش موبی‌گراف</h1>
+    <p class="sub">اطلاعات را وارد کنید تا سفارش ثبت و وارد ربات بله شوید.</p>
+
+    <form id="orderForm">
+      <label for="product">محصول</label>
+      <select id="product" name="product">
+        <option value="salon">موبی‌سالن (MobiSalon)</option>
+        <option value="artist">موبی‌آرتیست (MobiArtist)</option>
+        <option value="plus">موبی‌پلاس (MobiPlus)</option>
+      </select>
+
+      <label for="term">نوع مجوز</label>
+      <select id="term" name="term">
+        <option value="year">یک‌ساله</option>
+        <option value="life">دائمی</option>
+        <option value="custom">اختصاصی</option>
+      </select>
+
+      <label for="buyer_name">نام و نام خانوادگی خریدار</label>
+      <input id="buyer_name" name="buyer_name" type="text" required placeholder="مثلاً: سارا محمدی" />
+
+      <label for="buyer_phone">شماره موبایل</label>
+      <input id="buyer_phone" name="buyer_phone" type="tel" required placeholder="09120000000" />
+
+      <label for="business_name">نام سالن یا آرتیست</label>
+      <input id="business_name" name="business_name" type="text" required placeholder="مثلاً: سالن رز" />
+
+      <div class="price-box">
+        <span>مبلغ قابل پرداخت:</span>
+        <strong id="priceText">۱٬۱۰۰٬۰۰۰ تومان</strong>
+      </div>
+
+      <button id="submitBtn" type="submit">ثبت سفارش و ورود به بله</button>
+    </form>
+
+    <div id="msgBox" class="msg"></div>
   </div>
+
   <script>
-    const API_URL = 'https://mobigraph-payment.matinapp.workers.dev/api/create-order';
-    const PRICES = { salon: { year: 1100000, life: 2900000 }, artist: { year: 650000, life: 1700000 } };
-    const productEl = document.getElementById('product');
-    const termEl = document.getElementById('term');
-    const totalBox = document.getElementById('totalBox');
-    const msg = document.getElementById('msg');
-    const btn = document.getElementById('submitBtn');
+    const WORKER_CHECKOUT_URL = "https://mobigraph-payment.matinapp.workers.dev/checkout";
+    const FALLBACK_BOT_USERNAME = "mobigraphshopbot";
+
+    const PRICES = {
+      salon: { life: 2400000, year: 1100000, custom: 3900000 },
+      artist: { life: 1600000, year: 790000, custom: 2900000 },
+      plus: { life: 4500000, year: 2500000, custom: 5900000 }
+    };
+
+    const productEl = document.getElementById("product");
+    const termEl = document.getElementById("term");
+    const priceTextEl = document.getElementById("priceText");
+    const formEl = document.getElementById("orderForm");
+    const btnEl = document.getElementById("submitBtn");
+    const msgBox = document.getElementById("msgBox");
+
     function updatePrice() {
-      const amount = PRICES[productEl.value][termEl.value];
-      totalBox.textContent = 'مبلغ قابل پرداخت: ' + amount.toLocaleString('fa-IR') + ' تومان';
+      const p = productEl.value;
+      const t = termEl.value;
+      const amount = (PRICES[p] && PRICES[p][t]) || 1100000;
+      priceTextEl.textContent = amount.toLocaleString("fa-IR") + " تومان";
     }
-    productEl.addEventListener('change', updatePrice);
-    termEl.addEventListener('change', updatePrice);
-    updatePrice();
-    document.getElementById('orderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const buyerName = document.getElementById('buyerName').value.trim();
-      const phoneRaw = document.getElementById('phone').value.trim();
-      const phone = phoneRaw.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
-      const businessName = document.getElementById('businessName').value.trim();
-      if (buyerName.length < 2 || !/^09\d{9}$/.test(phone) || businessName.length < 2) {
-        msg.textContent = 'لطفاً نام، شماره موبایل معتبر (09xxxxxxxxx) و نام سالن/آرتیست را وارد کنید.';
-        return;
+
+    function showMsg(type, text, botUrl = "") {
+      msgBox.className = "msg " + type;
+      msgBox.textContent = text;
+      if (botUrl) {
+        const a = document.createElement("a");
+        a.href = botUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.className = "fallback-link";
+        a.textContent = "باز کردن دستی ربات بله";
+        msgBox.appendChild(document.createElement("br"));
+        msgBox.appendChild(a);
       }
-      btn.disabled = true;
-      msg.textContent = 'در حال ثبت سفارش...';
+    }
+
+    productEl.addEventListener("change", updatePrice);
+    termEl.addEventListener("change", updatePrice);
+    updatePrice();
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnEl.disabled = true;
+      showMsg("ok", "در حال ثبت سفارش...");
+
+      const payload = {
+        product: productEl.value,
+        term: termEl.value,
+        buyer_name: document.getElementById("buyer_name").value.trim(),
+        buyer_phone: document.getElementById("buyer_phone").value.trim(),
+        business_name: document.getElementById("business_name").value.trim()
+      };
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p: productEl.value, t: termEl.value, buyerName, phone, businessName })
+        const res = await fetch(WORKER_CHECKOUT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.id) throw new Error(data.error || 'خطا در ثبت سفارش');
-        const url = 'https://ble.ir/mobigraphshopbot?start=' + encodeURIComponent(data.id);
-        msg.innerHTML = 'سفارش ثبت شد. <a href="' + url + '">ورود به ربات بله برای پرداخت</a>';
-        window.location.href = url;
+
+        clearTimeout(timer);
+
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`پاسخ نامعتبر از سرور (کد ${res.status}): ${rawText.slice(0, 140)}`);
+        }
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `خطای سرور (کد ${res.status})`);
+        }
+
+        const botUrl = data.bot_url || `https://ble.ir/${FALLBACK_BOT_USERNAME}?start=${data.order_id || ""}`;
+        showMsg(
+          "ok",
+          `سفارش ثبت شد.
+شناسه سفارش: ${data.order_id}
+در حال انتقال به بله...`,
+          botUrl
+        );
+
+        setTimeout(() => {
+          window.location.href = botUrl;
+        }, 400);
       } catch (err) {
-        msg.textContent = err.message || 'ارتباط با سرور برقرار نشد.';
-        btn.disabled = false;
+        clearTimeout(timer);
+        const isAbort = err && err.name === "AbortError";
+        const reason = isAbort
+          ? "پاسخ از سرور بیش از حد طول کشید (Timeout)."
+          : (err && err.message) || "خطای ناشناخته";
+
+        showMsg(
+          "err",
+          `ارسال سفارش انجام نشد.
+علت: ${reason}
+آدرس مقصد: ${WORKER_CHECKOUT_URL}
+اگر با VPN هستید یک بار خاموش/روشن کنید یا از اینترنت همراه تست بگیرید.`
+        );
+      } finally {
+        btnEl.disabled = false;
       }
     });
   </script>
