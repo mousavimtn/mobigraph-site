@@ -221,7 +221,7 @@
         if (tf === "order" && isTrial) return false;
         if (st !== "all" && (o.status || "new") !== st) return false;
         if (!q) return true;
-        return [o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone, o.business_name, o.device_id, o.payment_id, o.product, o.term]
+        return [o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone, o.business_name, o.device_id, o.license_code, o.payment_id, o.product, o.term]
           .join(" ").toLowerCase().includes(q);
       });
 
@@ -241,7 +241,7 @@
         const phone = o.buyer_phone || o.phone || "-";
         const biz = o.business_name || o.salon_name || "";
         const deviceId = o.device_id || "";
-        const license = issuedCodes[o.id] || "";
+        const license = o.license_code || issuedCodes[o.id] || "";
         const amount = isTrial ? "رایگان (۷ روزه)" : Number(o.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
 
         const payBtnHtml = isPaid
@@ -347,17 +347,34 @@
       }
 
       if (action === "set-code") {
-        const code = prompt("کد فعال‌سازی صادرشده از ابزار را وارد کنید:", issuedCodes[id] || "");
+        const currentCode = order.license_code || issuedCodes[id] || "";
+        const code = prompt("کد فعال‌سازی صادرشده از ابزار را وارد کنید:", currentCode);
         if (code === null) return;
-        issuedCodes[id] = code.trim();
-        saveCodes();
-        renderTable();
-        dashMsgEl.textContent = "کد فعال‌سازی ذخیره شد.";
+        const trimmed = code.trim();
+        tr.querySelectorAll("button").forEach(b => { b.disabled = true; });
+        try {
+          const res = await fetch(`${WORKER_BASE_URL}/api/orders/${encodeURIComponent(id)}/license`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeToken}` },
+            body: JSON.stringify({ license_code: trimmed })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) { setLocked(true, "نشست منقضی شده؛ دوباره وارد شوید."); return; }
+          if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ذخیره کد فعال‌سازی");
+          if (trimmed) issuedCodes[id] = trimmed;
+          else delete issuedCodes[id];
+          saveCodes();
+          dashMsgEl.textContent = "کد فعال‌سازی در KV ذخیره شد.";
+          await loadOrders(activeToken, false);
+        } catch (err) {
+          dashMsgEl.textContent = "خطا: " + err.message;
+          renderTable();
+        }
         return;
       }
 
       if (action === "copy-sms") {
-        const code = issuedCodes[id] || "[کد فعال‌سازی]";
+        const code = order.license_code || issuedCodes[id] || "[کد فعال‌سازی]";
         const smsText = `شماره: ${phone}\nموبی‌گراف (${prod} - ${term})\nکد فعال‌سازی شما: ${code}\nشناسه: ${id}`;
         await copyText(smsText, "متن پیامک آماده برای ارسال با خط کاری کپی شد.");
         return;
