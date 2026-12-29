@@ -11,185 +11,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf6f3;
-      --surface: #ffffff;
-      --ink: #241319;
-      --mut: #6b535c;
-      --crimson: #4b0d1e;
-      --crimson-deep: #290610;
-      --crimson-bright: #7d1934;
-      --gold: #e8b85a;
-      --line: #eadfd9;
-      --line-strong: #dccac2;
-      --ok-bg: #e7f6ec;
-      --ok-ink: #166534;
-      --warn-bg: #fef3c7;
-      --warn-ink: #92400e;
-      --info-bg: #e0f2fe;
-      --info-ink: #075985;
-      --danger-bg: #fee2e2;
-      --danger-ink: #991b1b;
+      --bg: #faf6f3; --surface: #ffffff; --ink: #241319; --mut: #6b535c;
+      --crimson: #4b0d1e; --crimson-deep: #290610; --crimson-bright: #7d1934;
+      --gold: #e8b85a; --line: #eadfd9; --line-strong: #dccac2;
+      --ok-bg: #e7f6ec; --ok-ink: #166534; --warn-bg: #fef3c7; --warn-ink: #92400e;
+      --info-bg: #e0f2fe; --info-ink: #075985; --danger-bg: #fee2e2; --danger-ink: #991b1b;
     }
     * { box-sizing: border-box; }
     html, body { overflow-x: hidden; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 14.5px/1.75 'Vazirmatn', Tahoma, Arial, sans-serif;
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.75 'Vazirmatn', Tahoma, Arial, sans-serif; }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     button:disabled { opacity: 0.72; cursor: not-allowed; }
-    .wrap { width: min(1160px, calc(100% - 24px)); margin: 0 auto; }
-
-    header {
-      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
-      color: #fff;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(232, 184, 90, 0.3);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .wrap { width: min(1220px, calc(100% - 24px)); margin: 0 auto; }
+    header { background: linear-gradient(135deg, var(--crimson-deep), var(--crimson)); color: #fff; padding: 14px 0; border-bottom: 1px solid rgba(232,184,90,.3); position: sticky; top: 0; z-index: 20; }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .brand { font-size: 17px; font-weight: 800; }
     .brand span { color: var(--gold); }
     .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      background: var(--crimson);
-      color: #fff;
-      transition: 0.15s ease;
-    }
+    .btn { border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 13px; background: var(--crimson); color: #fff; transition: .15s ease; }
     .btn:hover:not(:disabled) { background: var(--crimson-bright); }
     .btn.gold { background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912; }
-    .btn.ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(232,184,90,0.35); }
+    .btn.ghost { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(232,184,90,.35); }
     .btn.ok { background: #15803d; color: #fff; }
-    .btn.ok:hover:not(:disabled) { background: #166534; }
     .btn.done { background: #e5e7eb; color: #4b5563; border-color: #d1d5db; }
     .btn.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #fecaca; }
-    .btn.danger:hover:not(:disabled) { background: #fecaca; }
     .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-
     main { padding: 20px 0 48px; }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 22px rgba(75, 13, 30, 0.05);
-      margin-bottom: 18px;
-    }
-
-    .lock-wrap {
-      max-width: 440px;
-      margin: 48px auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 12px 32px rgba(75, 13, 30, 0.08);
-    }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 6px 22px rgba(75,13,30,.05); margin-bottom: 18px; }
+    .lock-wrap { max-width: 440px; margin: 48px auto; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px 24px; }
     .lock-wrap h1 { margin: 0 0 6px; font-size: 20px; color: var(--crimson); text-align: center; }
     .lock-wrap p { margin: 0 0 20px; font-size: 13px; color: var(--mut); text-align: center; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label { font-size: 13px; font-weight: 700; color: var(--crimson); }
-    input, select {
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fffaf7;
-      color: var(--ink);
-      width: 100%;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--crimson-bright); background: #fff; }
+    input, select { border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; background: #fffaf7; color: var(--ink); width: 100%; }
     .lock-btn { width: 100%; padding: 11px; font-size: 14px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-    .stat .k { font-size: 12.5px; color: var(--mut); }
-    .stat .v { font-size: 20px; font-weight: 800; color: var(--crimson); margin-top: 2px; }
-
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+    .stat .k { font-size: 12px; color: var(--mut); }
+    .stat .v { font-size: 19px; font-weight: 800; color: var(--crimson); margin-top: 2px; }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
     .toolbar input { flex: 1 1 240px; }
-    .toolbar select { flex: 0 0 190px; }
-
+    .toolbar select { flex: 0 0 180px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
     th { background: #f8f1ed; color: var(--crimson); font-weight: 800; white-space: nowrap; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; direction: ltr; display: inline-block; overflow-wrap: anywhere; }
     .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     .badge.paid { background: var(--ok-bg); color: var(--ok-ink); }
     .badge.invoiced { background: var(--info-bg); color: var(--info-ink); }
     .badge.new { background: var(--warn-bg); color: var(--warn-ink); }
-
-    .row-actions { display: flex; flex-direction: column; gap: 6px; min-width: 104px; }
+    .badge.trial { background: #f3e8ff; color: #6b21a8; }
+    .row-actions { display: flex; flex-direction: column; gap: 6px; min-width: 118px; }
     .status-msg { margin-top: 10px; font-size: 13px; color: var(--crimson-bright); font-weight: 600; min-height: 20px; text-align: center; }
     .hidden { display: none !important; }
-
-    @media (max-width: 820px) {
-      header { padding: 11px 0; }
-      .brand { font-size: 15px; }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .toolbar select { flex: 1 1 100%; }
-      .lock-wrap { margin: 24px auto; }
-      .panel { padding: 12px; border-radius: 14px; }
-    }
-
+    @media (max-width: 960px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 760px) {
       .table-wrap { overflow-x: visible; }
       table, thead, tbody, tr, th, td { display: block; width: 100%; }
       thead { display: none; }
-      tbody tr {
-        background: #fffaf7;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 10px 12px;
-        margin-bottom: 12px;
-      }
-      tbody td {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 7px 0;
-        border-bottom: 1px dashed var(--line);
-        font-size: 12.5px;
-      }
-      tbody td:last-child { border-bottom: none; padding-bottom: 2px; }
-      tbody td::before {
-        content: attr(data-label);
-        font-weight: 700;
-        color: var(--mut);
-        flex: 0 0 92px;
-        text-align: right;
-      }
-      tbody td > *:last-child { text-align: left; }
-      .row-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        min-width: 0;
-        width: 100%;
-      }
+      tbody tr { background: #fffaf7; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+      tbody td { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+      tbody td:last-child { border-bottom: none; }
+      tbody td::before { content: attr(data-label); font-weight: 700; color: var(--mut); flex: 0 0 96px; }
+      .row-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; width: 100%; }
       .row-actions .btn { flex: 1 1 auto; }
     }
   </style>
@@ -212,24 +98,30 @@
       <form id="login-form">
         <div class="field">
           <label for="admin-token">رمز / توکن مدیر</label>
-          <input id="admin-token" type="password" placeholder="رمز ورود را وارد کنید" dir="ltr" autocomplete="current-password" required/>
+          <input id="admin-token" type="password" dir="ltr" autocomplete="current-password" required/>
         </div>
-        <button type="submit" class="btn gold lock-btn" id="login-btn">ورود</button>
+        <button type="submit" class="btn gold lock-btn">ورود</button>
       </form>
       <div class="status-msg" id="login-msg"></div>
     </section>
 
     <div id="dashboard" class="hidden">
       <section class="stats">
-        <div class="stat"><div class="k">کل سفارش‌ها</div><div class="v" id="stat-total">—</div></div>
+        <div class="stat"><div class="k">کل موارد</div><div class="v" id="stat-total">—</div></div>
+        <div class="stat"><div class="k">جدید (new)</div><div class="v" id="stat-new">—</div></div>
         <div class="stat"><div class="k">در انتظار واریز</div><div class="v" id="stat-pending">—</div></div>
         <div class="stat"><div class="k">پرداخت‌شده</div><div class="v" id="stat-paid">—</div></div>
-        <div class="stat"><div class="k">مجموع تاییدشده</div><div class="v" id="stat-revenue">—</div></div>
+        <div class="stat"><div class="k">درآمد تاییدشده</div><div class="v" id="stat-revenue">—</div></div>
       </section>
 
       <section class="panel">
         <div class="toolbar">
-          <input id="search-input" type="search" placeholder="جستجو با شناسه، نام، موبایل یا سالن..."/>
+          <input id="search-input" type="search" placeholder="جستجو با شناسه، نام، موبایل، سالن یا کد دستگاه..."/>
+          <select id="type-filter" aria-label="فیلتر نوع">
+            <option value="all">همه نوع‌ها</option>
+            <option value="order">دائمی / خرید</option>
+            <option value="trial">آزمایشی ۷ روزه</option>
+          </select>
           <select id="status-filter" aria-label="فیلتر وضعیت">
             <option value="all">همه وضعیت‌ها</option>
             <option value="new">جدید (new)</option>
@@ -237,9 +129,7 @@
             <option value="paid">پرداخت‌شده (paid)</option>
           </select>
         </div>
-
         <div class="status-msg" id="dash-msg" style="text-align:right;margin-bottom:10px;"></div>
-
         <div class="table-wrap">
           <table>
             <thead>
@@ -248,8 +138,8 @@
                 <th>محصول و مجوز</th>
                 <th>مبلغ</th>
                 <th>خریدار</th>
-                <th>شناسه سفارش</th>
-                <th>کد پیگیری / زمان</th>
+                <th>کد دستگاه و لایسنس</th>
+                <th>شناسه / زمان</th>
                 <th>عملیات</th>
               </tr>
             </thead>
@@ -264,6 +154,7 @@
   (function(){
     const WORKER_BASE_URL = "https://mobigraph-payment.matinapp.workers.dev";
     const STORAGE_TOKEN = "mg_admin_token";
+    const STORAGE_CODES = "mg_issued_licenses_v1";
 
     const headerEl = document.getElementById("admin-header");
     const lockScreenEl = document.getElementById("lock-screen");
@@ -274,14 +165,17 @@
     const dashMsgEl = document.getElementById("dash-msg");
     const tbody = document.getElementById("orders-tbody");
     const searchEl = document.getElementById("search-input");
+    const typeFilterEl = document.getElementById("type-filter");
     const filterEl = document.getElementById("status-filter");
 
     const PRODUCT_MAP = { salon: "موبی‌سالن", artist: "موبی‌آرتیست", plus: "موبی‌پلاس" };
-    const TERM_MAP = { life: "مادام‌العمر", year: "یک‌ساله", custom: "اختصاصی" };
+    const TERM_MAP = { life: "مادام‌العمر", year: "یک‌ساله", custom: "اختصاصی", trial_7d: "آزمایشی ۷ روزه" };
 
     let allOrders = [];
     let activeToken = sessionStorage.getItem(STORAGE_TOKEN) || "";
+    let issuedCodes = JSON.parse(localStorage.getItem(STORAGE_CODES) || "{}");
 
+    function saveCodes() { localStorage.setItem(STORAGE_CODES, JSON.stringify(issuedCodes)); }
     function setLocked(locked, msg) {
       headerEl.classList.toggle("hidden", locked);
       dashboardEl.classList.toggle("hidden", locked);
@@ -289,26 +183,27 @@
       loginMsgEl.textContent = locked ? (msg || "") : "";
       if (locked) dashMsgEl.textContent = "";
     }
-
     function formatFaDate(iso) {
       if (!iso) return "-";
       const d = new Date(iso);
       return Number.isNaN(d.getTime()) ? iso : d.toLocaleString("fa-IR");
     }
-
     function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
-      }[m]));
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+    }
+    async function copyText(text, okMsg) {
+      try { await navigator.clipboard.writeText(text); dashMsgEl.textContent = okMsg; }
+      catch { dashMsgEl.textContent = "کپی خودکار انجام نشد؛ متن را دستی کپی کنید."; }
     }
 
     function renderStats(list) {
       const total = list.length;
+      const newCount = list.filter(o => (o.status || "new") === "new").length;
       const paidList = list.filter(o => o.status === "paid");
       const pending = total - paidList.length;
-      const revenue = paidList.reduce((sum, o) => sum + Number(o.amount_toman || 0), 0);
-
+      const revenue = paidList.reduce((s, o) => s + Number(o.amount_toman || 0), 0);
       document.getElementById("stat-total").textContent = total.toLocaleString("fa-IR");
+      document.getElementById("stat-new").textContent = newCount.toLocaleString("fa-IR");
       document.getElementById("stat-pending").textContent = pending.toLocaleString("fa-IR");
       document.getElementById("stat-paid").textContent = paidList.length.toLocaleString("fa-IR");
       document.getElementById("stat-revenue").textContent = revenue.toLocaleString("fa-IR") + " تومان";
@@ -316,26 +211,27 @@
 
     function renderTable() {
       const q = (searchEl.value || "").trim().toLowerCase();
+      const tf = typeFilterEl.value;
       const st = filterEl.value;
-
-      const filtered = allOrders.filter(o => {
-        if (st !== "all" && (o.status || "new") !== st) return false;
-        if (!q) return true;
-        const hay = [
-          o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone,
-          o.business_name, o.salon_name, o.payment_id, o.product, o.term
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
-      });
-
       renderStats(allOrders);
 
+      const filtered = allOrders.filter(o => {
+        const isTrial = o.type === "trial" || o.term === "trial_7d";
+        if (tf === "trial" && !isTrial) return false;
+        if (tf === "order" && isTrial) return false;
+        if (st !== "all" && (o.status || "new") !== st) return false;
+        if (!q) return true;
+        return [o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone, o.business_name, o.device_id, o.payment_id, o.product, o.term]
+          .join(" ").toLowerCase().includes(q);
+      });
+
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b535c;">سفارشی با این فیلتر یافت نشد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b535c;">موردی با این فیلتر یافت نشد.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map(o => {
+        const isTrial = o.type === "trial" || o.term === "trial_7d";
         const status = o.status || "new";
         const isPaid = status === "paid";
         const statusLabel = isPaid ? "پرداخت‌شده" : status === "invoiced" ? "صورتحساب‌شده" : "جدید";
@@ -344,37 +240,51 @@
         const buyer = o.buyer_name || o.customer_name || "ثبت نشده";
         const phone = o.buyer_phone || o.phone || "-";
         const biz = o.business_name || o.salon_name || "";
-        const amount = Number(o.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
+        const deviceId = o.device_id || "";
+        const license = issuedCodes[o.id] || "";
+        const amount = isTrial ? "رایگان (۷ روزه)" : Number(o.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
 
         const payBtnHtml = isPaid
           ? `<button type="button" class="btn done sm" disabled>تایید شده ✓</button>
-             <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="pay">ویرایش کد</button>`
+             <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="pay">ویرایش کد رسید</button>`
           : `<button type="button" class="btn ok sm" data-action="pay">تایید واریز</button>`;
 
         return `
           <tr data-id="${escapeHtml(o.id)}">
-            <td data-label="وضعیت"><span class="badge ${escapeHtml(status)}">${statusLabel}</span></td>
+            <td data-label="وضعیت">
+              <div>
+                <span class="badge ${escapeHtml(status)}">${statusLabel}</span>
+                ${isTrial ? '<br><span class="badge trial" style="margin-top:4px;">۷ روزه</span>' : ""}
+              </div>
+            </td>
             <td data-label="محصول و مجوز"><div><strong>${escapeHtml(prod)}</strong><br><span style="color:#6b535c;font-size:12px;">${escapeHtml(term)}</span></div></td>
             <td data-label="مبلغ"><strong>${amount}</strong></td>
             <td data-label="خریدار">
               <div>
                 ${escapeHtml(buyer)}<br>
-                <span style="color:#6b535c;font-size:12px;" dir="ltr">${escapeHtml(phone)}</span>
+                <span dir="ltr" style="font-weight:700;color:#241319;">${escapeHtml(phone)}</span>
                 ${biz ? `<br><span style="color:#6b535c;font-size:12px;">${escapeHtml(biz)}</span>` : ""}
               </div>
             </td>
-            <td data-label="شناسه سفارش"><span class="mono">${escapeHtml(o.id)}</span></td>
-            <td data-label="کد پیگیری / زمان" style="font-size:12px;color:#6b535c;">
+            <td data-label="دستگاه و لایسنس">
               <div>
-                ${o.payment_id ? `کد: <strong style="color:#241319;">${escapeHtml(o.payment_id)}</strong><br>` : ""}
+                دستگاه: <span class="mono">${escapeHtml(deviceId || "ثبت نشده")}</span><br>
+                کد فعال‌سازی: <strong dir="ltr">${escapeHtml(license || "ثبت نشده")}</strong>
+              </div>
+            </td>
+            <td data-label="شناسه / زمان" style="font-size:12px;color:#6b535c;">
+              <div>
+                <span class="mono">${escapeHtml(o.id)}</span><br>
+                ${o.payment_id ? `رسید: <strong style="color:#241319;">${escapeHtml(o.payment_id)}</strong><br>` : ""}
                 ثبت: ${escapeHtml(formatFaDate(o.created_at))}
-                ${o.paid_at ? `<br>تایید: ${escapeHtml(formatFaDate(o.paid_at))}` : ""}
               </div>
             </td>
             <td data-label="عملیات">
               <div class="row-actions">
                 ${payBtnHtml}
-                <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="copy">کپی شناسه</button>
+                <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="set-code">ثبت کد فعال‌سازی</button>
+                <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="copy-sms">کپی متن پیامک</button>
+                <button type="button" class="btn ghost sm" style="color:#4b0d1e;border-color:#dccac2;background:#fff;" data-action="copy-device">کپی کد دستگاه</button>
                 <button type="button" class="btn danger sm" data-action="delete">حذف</button>
               </div>
             </td>
@@ -385,51 +295,35 @@
 
     async function loadOrders(tokenToUse, isInitialLogin = false) {
       const token = (tokenToUse || "").trim();
-      if (!token) {
-        setLocked(true, "رمز ورود را وارد کنید.");
-        return;
-      }
-
+      if (!token) { setLocked(true, "رمز ورود را وارد کنید."); return; }
       if (isInitialLogin) loginMsgEl.textContent = "در حال بررسی رمز...";
       else dashMsgEl.textContent = "در حال به‌روزرسانی...";
 
       try {
-        const res = await fetch(`${WORKER_BASE_URL}/api/orders`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const data = await res.json();
+        const res = await fetch(`${WORKER_BASE_URL}/api/orders`, { headers: { Authorization: `Bearer ${token}` } });
+        const data = await res.json().catch(() => ({}));
         if (res.status === 401 || !res.ok || !data.ok) {
-          throw new Error(res.status === 401 ? "رمز ورود اشتباه است." : (data.error || `HTTP ${res.status}`));
+          throw new Error(res.status === 401 ? "رمز ورود اشتباه است." : (data.error || `خطای سرور (${res.status})`));
         }
-
         activeToken = token;
         sessionStorage.setItem(STORAGE_TOKEN, token);
         allOrders = Array.isArray(data.orders) ? data.orders : [];
         setLocked(false);
         renderTable();
-        dashMsgEl.textContent = `تعداد ${allOrders.length} سفارش بارگذاری شد.`;
+        dashMsgEl.textContent = `تعداد ${allOrders.length} مورد بارگذاری شد.`;
       } catch (err) {
+        const isNet = err instanceof TypeError;
         sessionStorage.removeItem(STORAGE_TOKEN);
         activeToken = "";
         allOrders = [];
-        setLocked(true, err.message || "خطا در ورود");
+        setLocked(true, isNet ? "خطای ارتباط با سرور؛ اینترنت یا Worker را بررسی کنید." : (err.message || "خطا در ورود"));
       }
     }
 
-    loginForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-      loadOrders(tokenEl.value, true);
-    });
-
-    document.getElementById("refresh-btn").addEventListener("click", function() {
-      loadOrders(activeToken, false);
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", function() {
-      sessionStorage.removeItem(STORAGE_TOKEN);
-      activeToken = "";
-      tokenEl.value = "";
-      allOrders = [];
+    loginForm.addEventListener("submit", e => { e.preventDefault(); loadOrders(tokenEl.value, true); });
+    document.getElementById("refresh-btn").addEventListener("click", () => loadOrders(activeToken, false));
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(STORAGE_TOKEN); activeToken = ""; tokenEl.value = ""; allOrders = [];
       setLocked(true, "از پنل خارج شدید.");
     });
 
@@ -438,40 +332,49 @@
       if (!btn || !activeToken || btn.disabled) return;
       const tr = btn.closest("tr");
       const id = tr && tr.dataset.id;
-      if (!id) return;
+      const order = allOrders.find(o => o.id === id);
+      if (!id || !order) return;
 
       const action = btn.dataset.action;
+      const prod = PRODUCT_MAP[order.product] || order.product || "موبی‌گراف";
+      const term = TERM_MAP[order.term] || order.term || "";
+      const phone = order.buyer_phone || order.phone || "";
+      const buyer = order.buyer_name || order.customer_name || "";
 
-      if (action === "copy") {
-        try {
-          await navigator.clipboard.writeText(id);
-          dashMsgEl.textContent = "شناسه سفارش کپی شد.";
-        } catch {
-          dashMsgEl.textContent = "امکان کپی خودکار نبود.";
-        }
+      if (action === "copy-device") {
+        await copyText(order.device_id || "", order.device_id ? "کد دستگاه کپی شد." : "کد دستگاه ثبت نشده است.");
+        return;
+      }
+
+      if (action === "set-code") {
+        const code = prompt("کد فعال‌سازی صادرشده از ابزار را وارد کنید:", issuedCodes[id] || "");
+        if (code === null) return;
+        issuedCodes[id] = code.trim();
+        saveCodes();
+        renderTable();
+        dashMsgEl.textContent = "کد فعال‌سازی ذخیره شد.";
+        return;
+      }
+
+      if (action === "copy-sms") {
+        const code = issuedCodes[id] || "[کد فعال‌سازی]";
+        const smsText = `شماره: ${phone}\nموبی‌گراف (${prod} - ${term})\nکد فعال‌سازی شما: ${code}\nشناسه: ${id}`;
+        await copyText(smsText, "متن پیامک آماده برای ارسال با خط کاری کپی شد.");
         return;
       }
 
       if (action === "pay") {
-        const existing = allOrders.find(o => o.id === id);
-        const tracking = prompt("کد پیگیری / شماره رسید واریز (اختیاری):", (existing && existing.payment_id) || "");
+        const tracking = prompt("کد پیگیری / شماره رسید واریز (اختیاری):", order.payment_id || "");
         if (tracking === null) return;
-        const rowButtons = tr.querySelectorAll("button");
-        rowButtons.forEach(b => { b.disabled = true; });
+        tr.querySelectorAll("button").forEach(b => { b.disabled = true; });
         try {
           const res = await fetch(`${WORKER_BASE_URL}/api/orders/${encodeURIComponent(id)}/pay`, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${activeToken}`
-            },
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeToken}` },
             body: JSON.stringify({ payment_id: tracking.trim() })
           });
-          const data = await res.json();
-          if (res.status === 401) {
-            setLocked(true, "نشست منقضی شده؛ دوباره وارد شوید.");
-            return;
-          }
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) { setLocked(true, "نشست منقضی شده؛ دوباره وارد شوید."); return; }
           if (!res.ok || !data.ok) throw new Error(data.error || "خطا در تایید واریز");
           dashMsgEl.textContent = "واریز سفارش تایید شد.";
           await loadOrders(activeToken, false);
@@ -483,21 +386,22 @@
       }
 
       if (action === "delete") {
-        if (!confirm(`سفارش ${id} حذف شود؟`)) return;
-        const rowButtons = tr.querySelectorAll("button");
-        rowButtons.forEach(b => { b.disabled = true; });
+        const amountTxt = (order.type === "trial" || order.term === "trial_7d")
+          ? "رایگان ۷ روزه"
+          : Number(order.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
+        if (!confirm(`حذف سفارش ${buyer} (${prod} - ${amountTxt}) با شناسه ${id}؟`)) return;
+        tr.querySelectorAll("button").forEach(b => { b.disabled = true; });
         try {
           const res = await fetch(`${WORKER_BASE_URL}/api/orders/${encodeURIComponent(id)}`, {
             method: "DELETE",
             headers: { Authorization: `Bearer ${activeToken}` }
           });
-          const data = await res.json();
-          if (res.status === 401) {
-            setLocked(true, "نشست منقضی شده؛ دوباره وارد شوید.");
-            return;
-          }
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) { setLocked(true, "نشست منقضی شده؛ دوباره وارد شوید."); return; }
           if (!res.ok || !data.ok) throw new Error(data.error || "خطا در حذف");
-          dashMsgEl.textContent = "سفارش حذف شد.";
+          delete issuedCodes[id];
+          saveCodes();
+          dashMsgEl.textContent = "مورد حذف شد.";
           await loadOrders(activeToken, false);
         } catch (err) {
           dashMsgEl.textContent = "خطا: " + err.message;
@@ -507,13 +411,11 @@
     });
 
     searchEl.addEventListener("input", renderTable);
+    typeFilterEl.addEventListener("change", renderTable);
     filterEl.addEventListener("change", renderTable);
 
-    if (activeToken) {
-      loadOrders(activeToken, true);
-    } else {
-      setLocked(true);
-    }
+    if (activeToken) loadOrders(activeToken, true);
+    else setLocked(true);
   })();
   </script>
 </body>
