@@ -561,16 +561,31 @@
       color: var(--ink);
       border-radius: 22px;
       padding: 26px;
-      width: min(100%, 480px);
+      width: min(100%, 490px);
       max-height: 90vh;
       overflow: auto;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
     }
     .contact-box h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
     .contact-box p { font-size: 14px; color: var(--mut); margin: 0 0 12px; }
+    .contact-box .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .contact-box input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
     .contact-box textarea {
       width: 100%;
-      min-height: 145px;
+      min-height: 120px;
       border: 1px solid var(--line-strong);
       border-radius: 12px;
       padding: 12px;
@@ -578,17 +593,22 @@
       direction: rtl;
       background: var(--bg);
     }
-    .contact-box .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .contact-box .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .contact-box button,
     .contact-box a {
       border: 0;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       cursor: pointer;
       background: var(--crimson);
       color: #fff;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+    .contact-box button.card-submit {
+      background: linear-gradient(135deg, #f2cb79, #dfa846);
+      color: #260912;
+      font-weight: 700;
     }
     .contact-box .close-contact {
       background: #f5ece8;
@@ -598,6 +618,16 @@
       font-size: 18px;
       line-height: 1;
     }
+    .card-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fffaf2;
+      border: 1px solid rgba(232, 184, 90, 0.65);
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+    .card-box strong { color: var(--crimson); }
     .contact-box #contact-status { min-height: 22px; font-size: 13px; margin-top: 10px; color: var(--crimson-bright); }
 
     /* Luxury Animations */
@@ -897,14 +927,21 @@
     <section class="contact-box" role="dialog" aria-modal="true" aria-labelledby="contact-title">
       <button type="button" class="close-contact" id="contact-close" aria-label="بستن">×</button>
       <h2 id="contact-title">ارسال درخواست</h2>
-      <p>متن آماده است؛ در صورت نیاز ویرایشش کنید و سپس پیام‌رسان را انتخاب کنید.</p>
+      <p>در صورت تمایل نام و شماره موبایل را وارد کنید تا سفارش ثبت و اطلاعات کارت‌به‌کارت نمایش داده شود.</p>
+      <div class="field-row">
+        <input id="buyer-name" type="text" placeholder="نام و نام خانوادگی (اختیاری)" />
+        <input id="buyer-phone" type="tel" placeholder="شماره موبایل (اختیاری، مثلاً 09120000000)" />
+        <input id="business-name" type="text" placeholder="نام سالن یا آرتیست (اختیاری)" />
+      </div>
       <textarea id="contact-text" aria-label="متن درخواست"></textarea>
       <div class="contact-actions">
+        <button type="button" class="card-submit" id="register-order-btn">ثبت سفارش و نمایش کارت</button>
         <button type="button" data-channel="telegram">تلگرام</button>
         <button type="button" data-channel="whatsapp">واتساپ</button>
         <button type="button" data-channel="eitaa">ایتا</button>
         <button type="button" data-channel="copy">کپی متن</button>
       </div>
+      <div class="card-box" id="card-box" hidden></div>
       <p id="contact-status" role="status"></p>
     </section>
   </div>
@@ -924,11 +961,31 @@
   });
 
   (function(){
+    const WORKER_CHECKOUT_URL = 'https://mobigraph-payment.matinapp.workers.dev/checkout';
+    const CARD_HOLDER = 'مژده کوچک';
+    const CARD_BANK = 'بانک مهر';
+    const CARD_NUMBER = '6063731012976693';
+
+    const PRICES_TOMAN = {
+      salon: { life: 2900000, year: 1100000, custom: 5400000 },
+      artist: { life: 1700000, year: 650000, custom: 3200000 }
+    };
+
     const overlay=document.getElementById('contact-overlay'),
           box=document.getElementById('contact-text'),
-          status=document.getElementById('contact-status');
+          status=document.getElementById('contact-status'),
+          cardBox=document.getElementById('card-box'),
+          registerBtn=document.getElementById('register-order-btn'),
+          buyerNameEl=document.getElementById('buyer-name'),
+          buyerPhoneEl=document.getElementById('buyer-phone'),
+          businessNameEl=document.getElementById('business-name');
     let previous=null;
+    let currentCtx={ type:'buy', product:'salon', plan:'life', amountToman:2900000, lastOrderId:'' };
+
     const names={salon:'موبی‌سالن (MobiSalon)',artist:'موبی‌آرتیست (MobiArtist)'};
+    function formatCard(num){
+      return String(num||'').replace(/(\d{4})(?=\d)/g, '$1-');
+    }
     function message(type,product,plan){
       if(type==='trial')return 'سلام وقت بخیر 🌹\nبرای '+names[product]+' کد آزمایشی ۷ روزه می‌خواستم. لطفاً راهنمایی کنید. ممنونم.';
       if(type==='custom')return 'سلام وقت بخیر 🌹\nبرای سفارش اپلیکیشن اختصاصی مدیریت '+(product==='salon'?'سالن زیبایی':'آرتیست زیبایی')+' با نام و لوگوی خودم پیام می‌دم. لطفاً برای ثبت سفارش و مراحل آماده‌سازی راهنمایی کنید. ممنونم.';
@@ -936,8 +993,14 @@
     }
     function show(type,product,plan,trigger){
       previous=trigger;
-      box.value=message(type,product,plan);
+      const effectivePlan = type === 'custom' ? 'custom' : (plan || 'life');
+      const amountToman = (PRICES_TOMAN[product] && PRICES_TOMAN[product][effectivePlan]) || 0;
+      currentCtx = { type, product, plan: effectivePlan, amountToman, lastOrderId: '' };
+      box.value=message(type,product,effectivePlan);
+      cardBox.hidden=true;
+      cardBox.innerHTML='';
       status.textContent='';
+      registerBtn.hidden = (type === 'trial');
       overlay.hidden=false;
       box.focus();
     }
@@ -948,22 +1011,66 @@
     document.getElementById('contact-close').onclick=close;
     overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
-    async function copy(){
+
+    async function copyText(val, okMsg){
       try{
-        await navigator.clipboard.writeText(box.value);
-        status.textContent='متن کپی شد؛ در پیام‌رسان جای‌گذاری کنید.';
+        await navigator.clipboard.writeText(val);
+        status.textContent=okMsg||'متن کپی شد؛ در پیام‌رسان جای‌گذاری کنید.';
       }catch(e){
         box.focus();
         box.select();
         status.textContent='متن را انتخاب و دستی کپی کنید.';
       }
     }
+
+    registerBtn.addEventListener('click', async function(){
+      registerBtn.disabled = true;
+      status.textContent = 'در حال ثبت سفارش...';
+      try {
+        const payload = {
+          product: currentCtx.product,
+          term: currentCtx.plan,
+          request_type: currentCtx.type,
+          amount_toman: currentCtx.amountToman,
+          buyer_name: buyerNameEl.value.trim(),
+          buyer_phone: buyerPhoneEl.value.trim(),
+          business_name: businessNameEl.value.trim()
+        };
+        const res = await fetch(WORKER_CHECKOUT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'خطا در ثبت سفارش');
+        }
+        currentCtx.lastOrderId = data.order_id || '';
+        const amountStr = Number(data.amount_toman || currentCtx.amountToman || 0).toLocaleString('fa-IR');
+        cardBox.innerHTML =
+          '<div><strong>شناسه سفارش:</strong> ' + currentCtx.lastOrderId + '</div>' +
+          '<div><strong>مبلغ قابل واریز:</strong> ' + amountStr + ' تومان</div>' +
+          '<div><strong>صاحب حساب:</strong> ' + CARD_HOLDER + ' (' + CARD_BANK + ')</div>' +
+          '<div><strong>شماره کارت:</strong> <span dir="ltr">' + formatCard(CARD_NUMBER) + '</span></div>' +
+          '<div class="muted">رسید واریز را همراه با شناسه سفارش در تلگرام، واتساپ یا ایتا بفرستید.</div>';
+        cardBox.hidden = false;
+        if (!box.value.includes(currentCtx.lastOrderId)) {
+          box.value = box.value + '\nشناسه سفارش: ' + currentCtx.lastOrderId;
+        }
+        status.textContent = 'سفارش ثبت شد؛ اطلاعات کارت‌به‌کارت نمایش داده شد.';
+      } catch (err) {
+        status.textContent = 'ثبت سفارش انجام نشد: ' + ((err && err.message) || 'خطای شبکه');
+      } finally {
+        registerBtn.disabled = false;
+      }
+    });
+
     overlay.querySelectorAll('[data-channel]').forEach(b=>b.onclick=async()=>{
       let ch=b.dataset.channel, txt=encodeURIComponent(box.value);
-      if(ch==='copy'){await copy();return;}
+      if(ch==='copy'){await copyText(box.value);return;}
       if(ch==='telegram'){window.open('https://t.me/mobigraph_ir?text='+txt,'_blank','noopener');}
       else if(ch==='whatsapp'){window.open('https://wa.me/mobigraph_ir?text='+txt,'_blank','noopener');status.textContent='اگر متن آماده نمایش داده نشد، از گزینه کپی متن استفاده کنید.';}
-      else{window.open('https://eitaa.com/mobigraph_ir','_blank','noopener');await copy();status.textContent='متن را در گفت‌وگوی موبی‌گراف در ایتا جای‌گذاری کنید؛ اگر کپی نشد از دکمه کپی متن استفاده کنید.';}
+      else{window.open('https://eitaa.com/mobigraph_ir','_blank','noopener');await copyText(box.value,'متن را در گفت‌وگوی موبی‌گراف در ایتا جای‌گذاری کنید؛ اگر کپی نشد از دکمه کپی متن استفاده کنید.');}
     });
     document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.request,b.dataset.product,b.dataset.plan||'life',b)));
 
