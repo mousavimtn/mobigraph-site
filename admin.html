@@ -47,6 +47,9 @@
     .sms-preview { background: #faf6f3; border: 1px dashed var(--line-strong); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; white-space: pre-line; color: var(--ink); }
     .status-msg { font-size: 13px; color: var(--mut); }
     .err-msg { font-size: 13px; color: #991b1b; text-align: center; min-height: 20px; }
+    .warn { font-size: 12.5px; color: var(--warn-ink); background: var(--warn-bg); border-radius: 10px; padding: 6px 10px; }
+    .wrap-any { overflow-wrap: anywhere; }
+    button:disabled { opacity: .6; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -90,7 +93,8 @@
     const WORKER_BASE_URL = "https://order.mobigraph.ir";
     const PRODUCT_LABELS = {
       salon: "موبی سالن",
-      artist: "موبی آرتیست"
+      artist: "موبی آرتیست",
+      plus: "موبی پلاس"
     };
     const TERM_LABELS = {
       life: "مادام العمر",
@@ -109,7 +113,29 @@
     const filterType = document.getElementById("filter-type");
     const searchInput = document.getElementById("search-input");
 
+    const CHANNELS = {
+      bale: ["بله", "https://ble.ir/"], telegram: ["تلگرام", "https://t.me/"],
+      eitaa: ["ایتا", "https://eitaa.com/"], whatsapp: ["واتساپ", "https://wa.me/"]
+    };
+
     let allOrders = [];
+    const drafts = new Map(); // کدهای تایپ‌شده و هنوز ذخیره‌نشده
+
+    // لینک گفتگو فقط وقتی ساخته می‌شود که آیدی یا شماره قابل استفاده باشد
+    function chatHref(channel, contact) {
+      const c = CHANNELS[channel];
+      const v = String(contact || "").trim()
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/^https?:\/\/(www\.)?(ble\.ir|t\.me|eitaa\.com|wa\.me)\//i, "")
+        .replace(/^@/, "");
+      if (!c || !v) return "";
+      const digits = v.replace(/[\s-]/g, "");
+      if (/^\+?\d+$/.test(digits)) {
+        if (channel !== "whatsapp") return "";
+        return c[1] + digits.replace(/^\+|^00/, "").replace(/^0/, "98");
+      }
+      return /^[A-Za-z0-9_.]+$/.test(v) ? c[1] + v : "";
+    }
 
     function getToken() {
       return (localStorage.getItem("mg_admin_token") || "").trim();
@@ -138,11 +164,18 @@
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
-    function buildSmsText(order) {
+    // واتساپ و تلگرام متن آماده را می‌پذیرند؛ بقیه فقط گفتگو را باز می‌کنند
+    function sendHref(order, text) {
+      const base = chatHref(order.delivery_channel, order.delivery_contact);
+      const prefill = order.delivery_channel === "whatsapp" || order.delivery_channel === "telegram";
+      return base && prefill ? `${base}?text=${encodeURIComponent(text)}` : base;
+    }
+
+    function buildSmsText(order, draft) {
       const prod = PRODUCT_LABELS[order.product] || order.product || "موبی گراف";
       const term = TERM_LABELS[order.term] || order.term || "";
       const isTrial = order.type === "trial" || order.term === "trial_7d";
-      const code = String(order.license_code || "").trim() || "[کد]";
+      const code = String(draft ?? order.license_code ?? "").trim() || "[کد]";
       const label = isTrial ? `آزمایشی ۷ روزه ${prod}` : `${prod} ${term}`.trim();
 
       return `سلام کد ${label} :\n${code}`;
@@ -205,7 +238,8 @@
         if (typeFilter === "order" && isTrial) return false;
         if (!q) return true;
         const hay = [
-          o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone, o.device_id, o.business_name
+          o.id, o.buyer_name, o.customer_name, o.buyer_phone, o.phone, o.device_id, o.business_name,
+          o.instagram_handle, o.delivery_contact
         ].join(" ").toLowerCase();
         return hay.includes(q);
       });
@@ -221,16 +255,25 @@
         const name = o.buyer_name || o.customer_name || "-";
         const prod = PRODUCT_LABELS[o.product] || o.product || "-";
         const term = TERM_LABELS[o.term] || o.term || "-";
-        const smsText = buildSmsText(o);
+        const draft = drafts.get(o.id);
+        const smsText = buildSmsText(o, draft);
         const smsHref = buildSmsHref(phone, smsText);
         const isPaid = o.status === "paid";
+
+        const channel = CHANNELS[o.delivery_channel] ? CHANNELS[o.delivery_channel][0] : (o.delivery_channel || "-");
+        const contact = o.delivery_contact || "";
+        const chat = sendHref(o, smsText);
+        const ig = o.instagram_handle || "";
+        const created = o.created_at && !isNaN(new Date(o.created_at))
+          ? new Date(o.created_at).toLocaleString("fa-IR", { dateStyle: "short", timeStyle: "short" }) : "-";
+        const badge = isPaid ? "تایید شده" : (isTrial && o.license_code ? "کد ثبت شده" : "در انتظار");
 
         return `
           <div class="order" data-id="${escapeHtml(o.id)}">
             <div class="order-top">
               <div class="row">
                 <strong>${escapeHtml(prod)} · ${escapeHtml(term)}</strong>
-                <span class="badge ${isPaid ? "paid" : "new"}">${isPaid ? "تایید شده" : "در انتظار"}</span>
+                <span class="badge ${isPaid || badge === "کد ثبت شده" ? "paid" : "new"}">${badge}</span>
               </div>
               <span class="mono" style="font-size:12px;color:var(--mut)">${escapeHtml(o.id)}</span>
             </div>
@@ -240,10 +283,15 @@
               <div>موبایل: <strong class="mono">${escapeHtml(phone || "-")}</strong></div>
               <div>دستگاه: <strong class="mono">${escapeHtml(o.device_id || "-")}</strong></div>
               <div>مبلغ: <strong>${isTrial ? "رایگان (۷ روزه)" : Number(o.amount_toman || 0).toLocaleString("fa-IR") + " تومان"}</strong></div>
+              <div class="wrap-any">سالن/برند: <strong>${escapeHtml(o.business_name || "-")}</strong></div>
+              <div>اینستاگرام: ${ig ? `<a href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener"><strong class="mono">@${escapeHtml(ig)}</strong></a>` : "<strong>-</strong>"}</div>
+              <div class="wrap-any">ارسال کد در <strong>${escapeHtml(channel)}</strong>: <strong class="mono">${escapeHtml(contact || "-")}</strong></div>
+              <div>تاریخ ثبت: <strong>${escapeHtml(created)}</strong></div>
             </div>
+            ${o.duplicate_ig_warning ? `<div class="warn">⚠️ برای این پیج قبلاً درخواست تست ثبت شده است.</div>` : ""}
 
             <div class="row">
-              <input class="grow mono license-input" type="text" placeholder="کد فعال‌سازی" value="${escapeHtml(o.license_code || "")}"/>
+              <input class="grow mono license-input" type="text" placeholder="کد فعال‌سازی" value="${escapeHtml(draft ?? o.license_code ?? "")}"/>
               <button type="button" class="btn-crimson save-license-btn">ذخیره کد</button>
               ${!isTrial && !isPaid ? `<button type="button" class="btn-gold pay-btn">تایید واریز</button>` : ""}
               <button type="button" class="btn-danger del-btn">حذف</button>
@@ -254,6 +302,8 @@
             <div class="row">
               <a class="btn btn-sms" href="${escapeHtml(smsHref)}">ارسال پیامک</a>
               <button type="button" class="btn-soft copy-sms-btn">کپی متن</button>
+              ${contact ? `<button type="button" class="btn-soft copy-contact-btn">کپی آیدی</button>` : ""}
+              ${chat ? `<a class="btn btn-gold send-btn" href="${escapeHtml(chat)}" target="_blank" rel="noopener">ارسال کد در ${escapeHtml(channel)}</a>` : ""}
             </div>
           </div>
         `;
@@ -264,37 +314,86 @@
         const order = allOrders.find(x => x.id === id);
         if (!order) return;
 
-        card.querySelector(".save-license-btn").addEventListener("click", async () => {
-          const code = card.querySelector(".license-input").value.trim();
-          await api(`/api/orders/${encodeURIComponent(id)}/license`, {
-            method: "POST",
-            body: JSON.stringify({ license_code: code })
+        const input = card.querySelector(".license-input");
+        const smsLink = card.querySelector(".btn-sms");
+        const phone = order.buyer_phone || order.phone || "";
+        const sendLink = card.querySelector(".send-btn");
+        if (sendLink) sendLink.addEventListener("click", e => {
+          if (!input.value.trim()) {
+            e.preventDefault();
+            alert("اول کد فعال‌سازی را وارد کنید.");
+            return;
+          }
+          // متن کپی می‌شود تا اگر خودکار در گفتگو نیامد، جای‌گذاری کنید
+          navigator.clipboard?.writeText(buildSmsText(order, input.value)).catch(() => {});
+        });
+        const who = order.buyer_name || order.customer_name || "-";
+
+        input.addEventListener("input", () => {
+          drafts.set(id, input.value);
+          const text = buildSmsText(order, input.value);
+          card.querySelector(".sms-preview").textContent = text;
+          smsLink.setAttribute("href", buildSmsHref(phone, text));
+          if (sendLink) sendLink.setAttribute("href", sendHref(order, text));
+        });
+
+        card.querySelector(".save-license-btn").addEventListener("click", e => {
+          runAction(e.currentTarget, async () => {
+            await api(`/api/orders/${encodeURIComponent(id)}/license`, {
+              method: "POST",
+              body: JSON.stringify({ license_code: input.value.trim() })
+            });
+            drafts.delete(id);
           });
-          await loadOrders();
         });
 
         const payBtn = card.querySelector(".pay-btn");
         if (payBtn) {
-          payBtn.addEventListener("click", async () => {
-            await api(`/api/orders/${encodeURIComponent(id)}/pay`, {
-              method: "POST",
-              body: JSON.stringify({})
-            });
-            await loadOrders();
+          payBtn.addEventListener("click", () => {
+            const amount = Number(order.amount_toman || 0).toLocaleString("fa-IR");
+            if (!confirm(`مبلغ ${amount} تومان از «${who}» واقعاً به حساب واریز شده؟`)) return;
+            runAction(payBtn, () => api(`/api/orders/${encodeURIComponent(id)}/pay`, { method: "POST", body: "{}" }));
           });
         }
 
-        card.querySelector(".del-btn").addEventListener("click", async () => {
-          await api(`/api/orders/${encodeURIComponent(id)}`, { method: "DELETE" });
-          await loadOrders();
+        card.querySelector(".del-btn").addEventListener("click", e => {
+          if (!confirm(`سفارش «${who}» برای همیشه حذف شود؟`)) return;
+          const btn = e.currentTarget;
+          runAction(btn, async () => {
+            await api(`/api/orders/${encodeURIComponent(id)}`, { method: "DELETE" });
+            drafts.delete(id);
+          });
         });
 
-        card.querySelector(".copy-sms-btn").addEventListener("click", async (e) => {
-          const text = buildSmsText(order);
-          try { await navigator.clipboard.writeText(text); e.target.textContent = "کپی شد ✓"; }
-          catch { e.target.textContent = "خطا در کپی"; }
-        });
+        const bindCopy = (selector, getText) => {
+          const btn = card.querySelector(selector);
+          if (!btn) return;
+          const label = btn.textContent;
+          btn.addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(getText()); btn.textContent = "کپی شد ✓"; }
+            catch { btn.textContent = "خطا در کپی"; }
+            setTimeout(() => { btn.textContent = label; }, 2000);
+          });
+        };
+        bindCopy(".copy-sms-btn", () => buildSmsText(order, input.value));
+        bindCopy(".copy-contact-btn", () => order.delivery_contact);
       });
+    }
+
+    async function runAction(btn, action) {
+      btn.disabled = true;
+      try {
+        await action();
+        await loadOrders();
+      } catch (e) {
+        btn.disabled = false;
+        if (e.status === 401 || e.status === 403) {
+          setToken("");
+          showLogin("توکن نامعتبر است.");
+          return;
+        }
+        alert("انجام نشد: " + e.message);
+      }
     }
 
     document.getElementById("login-btn").addEventListener("click", () => {
@@ -314,6 +413,7 @@
       setToken("");
       tokenInput.value = "";
       ordersList.innerHTML = "";
+      drafts.clear();
       showLogin("");
     });
     filterType.addEventListener("change", renderOrders);
