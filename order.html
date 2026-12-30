@@ -2,7 +2,21 @@
 const btn=document.getElementById('go'), statusEl=document.getElementById('status');
 btn.onclick=async()=>{btn.disabled=true;statusEl.textContent='در حال دریافت...';try{
 let res=await fetch('https://raw.githubusercontent.com/mousavimtn/mobigraph-site/main/order.html',{cache:'no-store'});if(!res.ok)throw Error('دریافت فایل ناموفق بود');let s=await res.text();
-const marker='        const copyBtn = resultEl.querySelector(".copy-card-btn");';if(!s.includes(marker)||!s.includes('const WORKER_BASE_URL'))throw Error('ساختار فایل تغییر کرده است؛ اصلاح متوقف شد.');
+const marker='        if (!isTrial) {
+          const receipt = document.createElement("div");
+          receipt.style.cssText = "margin-top:16px;line-height:2";
+          receipt.innerHTML = '<strong>مراحل تکمیل خرید</strong><ol style="padding-right:22px"><li>مبلغ بالا را به شماره کارت اعلام‌شده واریز کنید.</li><li>از رسید موفق پرداخت تصویر بگیرید.</li><li>تصویر رسید و شناسه پیگیری سفارش را برای پشتیبانی موبی‌گراف ارسال کنید.</li></ol>';
+          const links = { telegram: "https://t.me/mobigraph_ir", eitaa: "https://eitaa.com/mobigraph_ir" };
+          if (links[payload.delivery_channel]) {
+            const link = document.createElement("a"); link.className = "btn gold"; link.href = links[payload.delivery_channel]; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "ارسال رسید به پشتیبانی"; receipt.appendChild(link);
+          } else {
+            const note = document.createElement("p"); note.textContent = "لطفاً از پیام‌رسان انتخابی به پشتیبانی موبی‌گراف پیام دهید و شناسه سفارش را همراه تصویر رسید ارسال کنید."; receipt.appendChild(note);
+          }
+          const copy = document.createElement("button"); copy.type = "button"; copy.className = "btn-crimson"; copy.textContent = "کپی شناسه سفارش"; copy.style.margin = "8px";
+          copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(String(orderId)); copy.textContent = "کپی شد ✓"; } catch { copy.textContent = String(orderId); } });
+          receipt.appendChild(copy); resultEl.appendChild(receipt);
+        }
+        const copyBtn = resultEl.querySelector(".copy-card-btn");';if(!s.includes(marker)||!s.includes('const WORKER_BASE_URL'))throw Error('ساختار فایل تغییر کرده است؛ اصلاح متوقف شد.');
 const insert=`        if (!isTrial) {
           const receipt = document.createElement("div");
           receipt.style.cssText = "margin-top:16px;line-height:2";
@@ -20,8 +34,9 @@ const insert=`        if (!isTrial) {
 `;
 s=s.replace(marker,insert+marker);
 s=s.replaceAll('<option value="whatsapp">واتساپ</option>\n                  </select>','<option value="whatsapp">واتساپ</option>\n                    <option value="other">پیام‌رسان دیگر</option>\n                  </select>');
-s=s.replace('whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)"','whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)",\n      other: "آیدی یا شماره تماس در پیام‌رسان دلخواه"');
-s=s.replace('آیدی یا شماره مجازی جهت ارسال کد فعال‌سازی','راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید').replace('آیدی یا شماره مجازی جهت ارسال اپ اختصاصی','راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید');
+s=s.replace('whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)",
+      other: "آیدی یا شماره تماس در پیام‌رسان دلخواه"','whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)",\n      other: "آیدی یا شماره تماس در پیام‌رسان دلخواه"');
+s=s.replace('راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید','راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید').replace('راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید','راه ارتباطی برای دریافت اپلیکیشن و ارسال رسید');
 const blob=new Blob([s],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='order.html';document.body.appendChild(a);a.click();a.remove();statusEl.textContent='فایل order.html آماده شد. آن را در مخزن جایگزین کنید.';
 }catch(e){statusEl.textContent='خطا: '+e.message+'؛ اتصال اینترنت را بررسی کنید.';}finally{btn.disabled=false;}};
 </script></body></html>
