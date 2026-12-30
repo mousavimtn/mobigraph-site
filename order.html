@@ -265,6 +265,13 @@
     .tracking-line { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
     .pay-card { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line-strong); color: var(--ink); display: grid; gap: 10px; }
     .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+    .result-panel { scroll-margin-top: 90px; }
+    .order-id-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pay-steps { margin: 0; padding-right: 20px; font-size: 13.5px; }
+    .ready-text { height: 270px; font-size: 13px; line-height: 1.8; }
+    .support-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .support-links a { flex: 1 1 90px; text-align: center; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; background: #fff9f6; color: var(--crimson); border: 1px solid rgba(232, 184, 90, 0.8); }
+    .btn:disabled { opacity: .65; cursor: wait; transform: none; }
     .btn-crimson {
       border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700;
       background: var(--crimson); color: #fff; flex: none;
@@ -322,6 +329,15 @@
   .custom-chevron { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #f7e9cf; color: #65132a; font-size: 24px; line-height: 1; transition: transform .2s; }
   .custom-accordion[open] .custom-chevron { transform: rotate(180deg); }
   .custom-accordion > .sub { margin-top: 16px; }
+  .contact-strip .social-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: min(100%, 460px); }
+  .contact-strip .social-row .btn { padding: 10px 4px; font-size: 13px; white-space: nowrap; }
+  .social-row .btn.s-bale, .support-links a.s-bale { background: #00897b; color: #fff; border-color: #00897b; }
+  .social-row .btn.s-telegram, .support-links a.s-telegram { background: #1c7ed6; color: #fff; border-color: #1c7ed6; }
+  .social-row .btn.s-eitaa, .support-links a.s-eitaa { background: #d9660b; color: #fff; border-color: #d9660b; }
+  .social-row .btn { grid-column: span 2; }
+  .social-row .btn:nth-child(n+4) { grid-column: span 3; }
+  .social-row .btn.s-whatsapp, .support-links a.s-whatsapp { background: #2b8a3e; color: #fff; border-color: #2b8a3e; }
+  .social-row .btn.s-instagram, .support-links a.s-instagram { background: #c2185b; color: #fff; border-color: #c2185b; }
 </style>
 </head>
 <body>
@@ -677,10 +693,12 @@
 
         <div class="contact-strip">
           <h2>ارتباط با ما</h2>
-          <div class="actions">
-            <a class="btn light" href="https://t.me/mobigraph_ir" rel="noopener" target="_blank">تلگرام</a>
-            <a class="btn light" href="https://eitaa.com/mobigraph_ir" rel="noopener" target="_blank">ایتا</a>
-            <a class="btn" href="https://instagram.com/mobigraph_ir" rel="noopener" target="_blank" aria-label="اینستاگرام موبی‌گراف">اینستاگرام</a>
+          <div class="social-row">
+            <a class="btn s-bale" href="https://ble.ir/mobigraph_ir" rel="noopener" target="_blank">بله</a>
+            <a class="btn s-telegram" href="https://t.me/mobigraph_ir" rel="noopener" target="_blank">تلگرام</a>
+            <a class="btn s-eitaa" href="https://eitaa.com/mobigraph_ir" rel="noopener" target="_blank">ایتا</a>
+            <a class="btn s-whatsapp" href="https://wa.me/mobigraph_ir" rel="noopener" target="_blank">واتساپ</a>
+            <a class="btn s-instagram" href="https://instagram.com/mobigraph_ir" rel="noopener" target="_blank" aria-label="اینستاگرام موبی‌گراف">اینستاگرام</a>
           </div>
         </div>
       </div>
@@ -723,7 +741,7 @@
       bale: "آیدی بله یا شماره مجازی (مثال: @username)",
       eitaa: "آیدی ایتا یا شماره مجازی (مثال: @username)",
       telegram: "آیدی تلگرام یا شماره مجازی (مثال: @username)",
-      whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)"
+      whatsapp: "آیدی واتساپ یا شماره (مثال: @username)"
     };
 
     function escapeHtml(s) {
@@ -850,48 +868,154 @@
     pubTerm.addEventListener("change", syncPublicSummary);
     syncPublicSummary();
 
+    const CHANNEL_NAMES = { bale: "بله", eitaa: "ایتا", telegram: "تلگرام", whatsapp: "واتساپ" };
+    // همان لینک‌های بخش «ارتباط با ما» در همین صفحه
+    const SUPPORT_LINKS_HTML = `<div class="support-links">
+      <a class="s-bale" href="https://ble.ir/mobigraph_ir" target="_blank" rel="noopener">بله</a>
+      <a class="s-telegram" href="https://t.me/mobigraph_ir" target="_blank" rel="noopener">تلگرام</a>
+      <a class="s-eitaa" href="https://eitaa.com/mobigraph_ir" target="_blank" rel="noopener">ایتا</a>
+      <a class="s-whatsapp" href="https://wa.me/mobigraph_ir" target="_blank" rel="noopener">واتساپ</a>
+      <a class="s-instagram" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener">اینستاگرام</a>
+    </div>`;
+    const REQUEST_TIMEOUT_MS = 30000;
+    const sentRequests = new Map();
+    const busyPanels = new Set();
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        area.remove();
+        return ok;
+      }
+    }
+
+    function renderSuccess(payload, orderId, resultEl) {
+      const isTrial = payload.type === "trial";
+      const isCustom = payload.term === "custom";
+      const productName = (isCustom ? "اپ اختصاصی " : "") + PRODUCT_NAMES[payload.product];
+      const termName = isCustom ? "مادام‌العمر" : TERM_NAMES[payload.term];
+      const amountText = Number(payload.amount_toman || 0).toLocaleString("fa-IR") + " تومان";
+      const channel = CHANNEL_NAMES[payload.delivery_channel] || payload.delivery_channel;
+      // در سفارش اختصاصی، توضیحات بعد از «|» به نام برند چسبیده است
+      const brand = isCustom ? document.getElementById("custom-brand").value.trim() : payload.business_name;
+
+      const readyText = [
+        "سلام، رسید پرداخت سفارش موبی‌گراف را ارسال می‌کنم.",
+        `شناسه سفارش: ${orderId || "دریافت نشد"}`,
+        `محصول: ${productName}`,
+        `مدت مجوز: ${termName}`,
+        `مبلغ: ${amountText}`,
+        `نام: ${payload.buyer_name}`,
+        `شماره تماس: ${payload.buyer_phone}`,
+        `نام سالن/برند: ${brand}`,
+        `راه ارسال: ${channel} - ${payload.delivery_contact}`
+      ].join("\n");
+
+      const idHtml = orderId
+        ? `<div class="order-id-row">
+             <div class="tracking-line"><span>شناسه سفارش:</span><span class="mono">${escapeHtml(orderId)}</span></div>
+             <button type="button" class="btn-crimson" data-copy="id">کپی شناسه</button>
+           </div>`
+        : `<div class="tracking-line">شناسه سفارش از سرور دریافت نشد؛ لطفاً با پشتیبانی تماس بگیرید.</div>`;
+
+      if (isTrial) {
+        resultEl.innerHTML = `<div style="font-weight:800;">درخواست کد آزمایشی ۷ روزه ثبت شد</div>${idHtml}
+          <div>برای ${escapeHtml(productName)}، پس از بررسی، کد آزمایشی از طریق ${escapeHtml(channel)} برای شما ارسال می‌شود. نیازی به پرداخت نیست.</div>
+          <div style="margin-top:10px;">پیگیری از پشتیبانی:</div>${SUPPORT_LINKS_HTML}`;
+      } else {
+        resultEl.innerHTML = `<div style="font-weight:800;">سفارش شما ثبت شد؛ پرداخت هنوز تأیید نشده است</div>${idHtml}
+          <div class="pay-card">
+            <div class="pay-row"><span>محصول</span><strong>${escapeHtml(productName)} · ${escapeHtml(termName)}</strong></div>
+            <div class="pay-row"><span>مبلغ قابل واریز</span><strong>${amountText}</strong></div>
+            <div class="pay-row"><span>صاحب حساب</span><strong>${PAYMENT_HOLDER}</strong></div>
+            <div class="pay-row"><span>بانک</span><strong>${PAYMENT_BANK}</strong></div>
+            <div class="pay-row card-copy-row">
+              <span>شماره کارت</span>
+              <button type="button" class="btn-crimson" data-copy="card">کپی شماره کارت</button>
+            </div>
+            <div class="mono" style="font-size:15px;font-weight:700;">${PAYMENT_CARD}</div>
+          </div>
+          <div class="pay-card">
+            <strong>برای تکمیل خرید:</strong>
+            <ol class="pay-steps">
+              <li>مبلغ بالا را کارت‌به‌کارت کنید و از رسید عکس بگیرید.</li>
+              <li>متن زیر را کپی کنید.</li>
+              <li>متن و تصویر رسید را از یکی از راه‌های زیر برای پشتیبانی بفرستید.</li>
+            </ol>
+            <textarea class="ready-text" readonly aria-label="متن آماده برای پشتیبانی">${escapeHtml(readyText)}</textarea>
+            <button type="button" class="btn-crimson" data-copy="text">کپی متن سفارش</button>
+            <div><strong>ارسال رسید به پشتیبانی:</strong>${SUPPORT_LINKS_HTML}</div>
+            <div class="hint">کد فعال‌سازی پس از بررسی و تأیید پرداخت ارسال می‌شود.</div>
+          </div>`;
+      }
+
+      resultEl.className = "result-panel ok";
+      const values = { id: orderId, card: PAYMENT_CARD, text: readyText };
+      resultEl.onclick = async e => {
+        const btn = e.target.closest("[data-copy]");
+        if (!btn) return;
+        if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+        const ok = await copyText(values[btn.dataset.copy]);
+        btn.textContent = ok ? "کپی شد ✓" : "کپی نشد؛ دستی انتخاب کنید";
+        setTimeout(() => { btn.textContent = btn.dataset.label; }, 2500);
+      };
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     async function submitToWorker(payload, resultEl, submitBtn, originalText) {
+      if (busyPanels.has(resultEl)) return;
+      const key = JSON.stringify(payload);
+      // همین درخواست قبلاً ثبت شده: دوباره ارسال نکن
+      if (sentRequests.has(key)) {
+        renderSuccess(payload, sentRequests.get(key), resultEl);
+        return;
+      }
+      busyPanels.add(resultEl);
       resultEl.className = "result-panel";
       resultEl.innerHTML = "";
+      resultEl.onclick = null;
       submitBtn.disabled = true;
       submitBtn.textContent = "در حال ثبت درخواست...";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
       try {
         const res = await fetch(`${WORKER_BASE_URL}/checkout`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: key,
+          signal: controller.signal
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ثبت درخواست");
 
-        const orderId = data.order_id || data.id || "";
-        const isTrial = payload.type === "trial";
-        const payHtml = isTrial
-          ? `<div class="pay-card"><div class="pay-row"><span>وضعیت</span><strong>ثبت‌شده برای بررسی کد آزمایشی ۷ روزه</strong></div></div>`
-          : `<div class="pay-card">
-               <div class="pay-row"><span>مبلغ قابل واریز</span><strong>${Number(payload.amount_toman || 0).toLocaleString("fa-IR")} تومان</strong></div>
-               <div class="pay-row"><span>صاحب حساب</span><strong>${PAYMENT_HOLDER} (${PAYMENT_BANK})</strong></div>
-               <div class="pay-row card-copy-row">
-                 <span>شماره کارت</span>
-                 <button type="button" class="btn-crimson copy-card-btn">کپی شماره کارت</button>
-               </div>
-               <div class="mono" style="font-size:15px;font-weight:700;">${PAYMENT_CARD}</div>
-             </div>`;
-        resultEl.className = "result-panel ok";
-        resultEl.innerHTML = `<div style="font-weight:800;">درخواست شما با موفقیت ثبت شد</div><div class="tracking-line"><span>شناسه پیگیری:</span><span class="mono">${escapeHtml(orderId)}</span></div>${payHtml}`;
-        const copyBtn = resultEl.querySelector(".copy-card-btn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", async () => {
-            try { await navigator.clipboard.writeText(PAYMENT_CARD); copyBtn.textContent = "کپی شد ✓"; }
-            catch { copyBtn.textContent = PAYMENT_CARD; }
-          });
-        }
+        const orderId = String(data.order_id || data.id || "");
+        sentRequests.set(key, orderId);
+        renderSuccess(payload, orderId, resultEl);
       } catch (err) {
+        const noAnswer = err.name === "AbortError" || err.name === "TypeError";
+        const message = noAnswer
+          ? "پاسخی از سرور دریافت نشد. اینترنت خود را بررسی کنید. ممکن است درخواست ثبت شده باشد؛ پیش از واریز یا ارسال دوباره، از پشتیبانی بپرسید."
+          : err.message;
         resultEl.className = "result-panel err";
-        resultEl.innerHTML = `<div style="font-weight:800;">ثبت درخواست انجام نشد</div><div>${escapeHtml(err.message)}</div>`;
+        resultEl.innerHTML = `<div style="font-weight:800;">${noAnswer ? "ثبت درخواست تأیید نشد" : "ثبت درخواست انجام نشد"}</div><div>${escapeHtml(message)}</div><div>اطلاعات فرم شما حفظ شده است.</div>${SUPPORT_LINKS_HTML}`;
+        resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } finally {
+        clearTimeout(timer);
+        busyPanels.delete(resultEl);
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
+        syncPublicSummary();
       }
     }
 
