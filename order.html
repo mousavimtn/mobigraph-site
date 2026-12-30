@@ -242,12 +242,19 @@
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     label { font-size: 13.5px; font-weight: 700; color: var(--crimson); }
+    .hint { font-size: 12.5px; color: var(--mut); }
     input, select, textarea {
       width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
       padding: 11px 14px; background: var(--surface-soft); color: var(--ink);
     }
     textarea { min-height: 96px; resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--crimson); background: #fff; box-shadow: 0 0 0 3px rgba(75, 13, 30, 0.08); }
+
+    .delivery-box {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 10px;
+    }
 
     .result-panel {
       margin-top: 18px; border-radius: var(--radius-md); padding: 18px; display: none;
@@ -301,7 +308,7 @@
       .section { padding: 44px 0; }
       .flow-card { padding: 20px 16px; }
       .product-actions { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .delivery-box { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr; }
       .pay-card { padding: 12px; }
       .pay-row.card-copy-row { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -458,7 +465,7 @@
               <div id="pub-summary-title" style="font-weight:700;">موبی‌سالن · مادام‌العمر</div>
               <div id="pub-summary-note" style="font-size:13px;opacity:.9;">اطلاعات کارت واریز پس از ثبت سفارش نمایش داده می‌شود.</div>
             </div>
-            <div class="val" id="pub-summary-price">۲,۹۰۰,۰۰۰ تومان</div>
+            <div class="val" id="pub-summary-price">۲٬۹۰۰٬۰۰۰ تومان</div>
           </div>
           <form id="public-order-form">
             <div class="form-grid">
@@ -489,11 +496,32 @@
               </div>
               <div class="field">
                 <label for="pub-name">نام و نام خانوادگی</label>
-                <input id="pub-name" type="text" required/>
+                <input id="pub-name" type="text" placeholder="مثال: سارا رضایی" required/>
               </div>
               <div class="field">
-                <label for="pub-phone">شماره موبایل</label>
+                <label for="pub-phone">شماره تماس</label>
                 <input id="pub-phone" type="tel" dir="ltr" placeholder="09xxxxxxxxx" required/>
+              </div>
+              <div class="field">
+                <label for="pub-brand">نام سالن یا برند</label>
+                <input id="pub-brand" type="text" placeholder="مثال: سالن الیکا" required/>
+              </div>
+              <div class="field">
+                <label for="pub-instagram">آدرس پیج اینستاگرام</label>
+                <input id="pub-instagram" type="text" dir="ltr" placeholder="@elika_salon یا لینک پیج"/>
+                <span class="hint" id="pub-ig-hint">برای بررسی اصالت برند؛ در درخواست آزمایشی ۷ روزه اجباری است.</span>
+              </div>
+              <div class="field full">
+                <label for="pub-delivery-contact">آیدی یا شماره مجازی جهت ارسال کد فعال‌سازی</label>
+                <div class="delivery-box">
+                  <select id="pub-delivery-channel" aria-label="انتخاب پیام‌رسان">
+                    <option value="bale">بله</option>
+                    <option value="eitaa">ایتا</option>
+                    <option value="telegram">تلگرام</option>
+                    <option value="whatsapp">واتساپ</option>
+                  </select>
+                  <input id="pub-delivery-contact" type="text" dir="ltr" placeholder="@username یا شماره" required/>
+                </div>
               </div>
               <div class="field full">
                 <button type="submit" class="btn gold" id="pub-submit-btn">ثبت درخواست</button>
@@ -542,7 +570,7 @@
               <div id="custom-summary-title" style="font-weight:700;">اپ اختصاصی مدیریت سالن زیبایی · مادام‌العمر</div>
               <div style="font-size:13px;opacity:.9;">اطلاعات کارت واریز پس از ثبت سفارش نمایش داده می‌شود.</div>
             </div>
-            <div class="val" id="custom-summary-price">۵,۴۰۰,۰۰۰ تومان</div>
+            <div class="val" id="custom-summary-price">۵٬۴۰۰٬۰۰۰ تومان</div>
           </div>
           <form id="custom-order-form">
             <div class="form-grid">
@@ -554,16 +582,32 @@
                 </select>
               </div>
               <div class="field">
-                <label for="custom-brand">نام برند / سالن روی اپ</label>
-                <input id="custom-brand" type="text" required/>
+                <label for="custom-brand">نام سالن یا برند روی اپ</label>
+                <input id="custom-brand" type="text" placeholder="مثال: سالن الیکا" required/>
               </div>
               <div class="field">
-                <label for="custom-name">نام و نام خانوادگی سفارش‌دهنده</label>
-                <input id="custom-name" type="text" required/>
+                <label for="custom-name">نام و نام خانوادگی</label>
+                <input id="custom-name" type="text" placeholder="مثال: الهه کریمی" required/>
               </div>
               <div class="field">
-                <label for="custom-phone">شماره موبایل</label>
+                <label for="custom-phone">شماره تماس</label>
                 <input id="custom-phone" type="tel" dir="ltr" placeholder="09xxxxxxxxx" required/>
+              </div>
+              <div class="field full">
+                <label for="custom-instagram">آدرس پیج اینستاگرام</label>
+                <input id="custom-instagram" type="text" dir="ltr" placeholder="@elaha_makeup یا لینک پیج"/>
+              </div>
+              <div class="field full">
+                <label for="custom-delivery-contact">آیدی یا شماره مجازی جهت ارسال اپ اختصاصی</label>
+                <div class="delivery-box">
+                  <select id="custom-delivery-channel" aria-label="انتخاب پیام‌رسان">
+                    <option value="bale">بله</option>
+                    <option value="eitaa">ایتا</option>
+                    <option value="telegram">تلگرام</option>
+                    <option value="whatsapp">واتساپ</option>
+                  </select>
+                  <input id="custom-delivery-contact" type="text" dir="ltr" placeholder="@username یا شماره" required/>
+                </div>
               </div>
               <div class="field full">
                 <label for="custom-notes">توضیحات رنگ‌بندی، لوگو و تعرفه‌ها</label>
@@ -665,9 +709,34 @@
     const PRODUCT_NAMES = { salon: "موبی‌سالن", artist: "موبی‌آرتیست" };
     const TERM_NAMES = { life: "مادام‌العمر", year: "یک‌ساله", trial_7d: "آزمایشی ۷ روزه" };
 
+    const CHANNEL_PLACEHOLDERS = {
+      bale: "آیدی بله یا شماره مجازی (مثال: @username)",
+      eitaa: "آیدی ایتا یا شماره مجازی (مثال: @username)",
+      telegram: "آیدی تلگرام یا شماره مجازی (مثال: @username)",
+      whatsapp: "شماره واتساپ یا شماره مجازی (مثال: 09...)"
+    };
+
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
+
+    function normalizeInstagram(raw) {
+      return String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+        .replace(/^@+/, "")
+        .split(/[/?#]/)[0]
+        .trim();
+    }
+
+    function bindChannelPlaceholder(selectEl, inputEl) {
+      const sync = () => { inputEl.placeholder = CHANNEL_PLACEHOLDERS[selectEl.value] || "@username یا شماره"; };
+      selectEl.addEventListener("change", sync);
+      sync();
+    }
+    bindChannelPlaceholder(document.getElementById("pub-delivery-channel"), document.getElementById("pub-delivery-contact"));
+    bindChannelPlaceholder(document.getElementById("custom-delivery-channel"), document.getElementById("custom-delivery-contact"));
 
     // Plan switchers on public cards
     document.querySelectorAll(".plans").forEach(group => {
@@ -692,6 +761,9 @@
     const pubType = document.getElementById("pub-type");
     const pubProduct = document.getElementById("pub-product");
     const pubTerm = document.getElementById("pub-term");
+    const pubBrand = document.getElementById("pub-brand");
+    const pubInstagram = document.getElementById("pub-instagram");
+    const pubIgHint = document.getElementById("pub-ig-hint");
     const pubSummaryTitle = document.getElementById("pub-summary-title");
     const pubSummaryNote = document.getElementById("pub-summary-note");
     const pubSummaryPrice = document.getElementById("pub-summary-price");
@@ -705,11 +777,15 @@
       const term = isTrial ? "trial_7d" : pubTerm.value;
       const amount = (PUBLIC_PRICES[prod] && PUBLIC_PRICES[prod][term]) || 0;
       pubSummaryTitle.textContent = `${PRODUCT_NAMES[prod]} · ${TERM_NAMES[term]}`;
+      pubBrand.placeholder = prod === "artist" ? "مثال: میکاپ الهه" : "مثال: سالن الیکا";
+      pubInstagram.required = isTrial;
       if (isTrial) {
+        pubIgHint.textContent = "برای بررسی اصالت برند در درخواست آزمایشی ۷ روزه اجباری است.";
         pubSummaryPrice.textContent = "رایگان (۷ روزه)";
         pubSummaryNote.textContent = "بدون نیاز به واریز وجه؛ کد آزمایشی پس از بررسی ارسال می‌شود.";
         pubSubmitBtn.textContent = "ثبت درخواست کد آزمایشی ۷ روزه";
       } else {
+        pubIgHint.textContent = "اختیاری ولی پیشنهادی برای تطابق برند و پیگیری سریع‌تر.";
         pubSummaryPrice.textContent = amount.toLocaleString("fa-IR") + " تومان";
         pubSummaryNote.textContent = "اطلاعات کارت واریز پس از ثبت سفارش در همین صفحه نمایش داده می‌شود.";
         pubSubmitBtn.textContent = "ثبت سفارش و دریافت راهنمای واریز";
@@ -804,6 +880,12 @@
       const prod = pubProduct.value;
       const term = isTrial ? "trial_7d" : pubTerm.value;
       const amount = isTrial ? 0 : ((PUBLIC_PRICES[prod] && PUBLIC_PRICES[prod][term]) || 0);
+      const igHandle = normalizeInstagram(pubInstagram.value);
+      if (isTrial && !igHandle) {
+        pubResult.className = "result-panel err";
+        pubResult.innerHTML = `<div style="font-weight:800;">خطای اعتبارسنجی</div><div>لطفاً آدرس یا آی‌دی پیج اینستاگرام را وارد کنید.</div>`;
+        return;
+      }
       submitToWorker({
         type: isTrial ? "trial" : "order",
         product: prod,
@@ -811,13 +893,18 @@
         amount_toman: amount,
         device_id: document.getElementById("pub-device-id").value.trim(),
         buyer_name: document.getElementById("pub-name").value.trim(),
-        buyer_phone: document.getElementById("pub-phone").value.trim()
+        buyer_phone: document.getElementById("pub-phone").value.trim(),
+        business_name: pubBrand.value.trim(),
+        instagram_handle: igHandle,
+        delivery_channel: document.getElementById("pub-delivery-channel").value,
+        delivery_contact: document.getElementById("pub-delivery-contact").value.trim()
       }, pubResult, pubSubmitBtn, isTrial ? "ثبت درخواست کد آزمایشی ۷ روزه" : "ثبت سفارش و دریافت راهنمای واریز");
     });
 
     // Custom order panel (separate)
     const customPanel = document.getElementById("custom-order-panel");
     const customProduct = document.getElementById("custom-product");
+    const customBrand = document.getElementById("custom-brand");
     const customSummaryTitle = document.getElementById("custom-summary-title");
     const customSummaryPrice = document.getElementById("custom-summary-price");
     const customSubmitBtn = document.getElementById("custom-submit-btn");
@@ -828,6 +915,7 @@
       const amount = CUSTOM_PRICES[prod] || 0;
       customSummaryTitle.textContent = `اپ اختصاصی مدیریت ${prod === "salon" ? "سالن زیبایی" : "آرتیست زیبایی"} · مادام‌العمر`;
       customSummaryPrice.textContent = amount.toLocaleString("fa-IR") + " تومان";
+      customBrand.placeholder = prod === "artist" ? "مثال: میکاپ الهه" : "مثال: سالن الیکا";
     }
 
     document.querySelectorAll("[data-custom-product]").forEach(btn => {
@@ -844,7 +932,7 @@
     document.getElementById("custom-order-form").addEventListener("submit", e => {
       e.preventDefault();
       const prod = customProduct.value;
-      const brand = document.getElementById("custom-brand").value.trim();
+      const brand = customBrand.value.trim();
       const notes = document.getElementById("custom-notes").value.trim();
       submitToWorker({
         type: "order",
@@ -854,7 +942,10 @@
         device_id: "CUSTOM-PENDING",
         buyer_name: document.getElementById("custom-name").value.trim(),
         buyer_phone: document.getElementById("custom-phone").value.trim(),
-        business_name: `${brand}${notes ? " | " + notes : ""}`
+        business_name: `${brand}${notes ? " | " + notes : ""}`,
+        instagram_handle: normalizeInstagram(document.getElementById("custom-instagram").value),
+        delivery_channel: document.getElementById("custom-delivery-channel").value,
+        delivery_contact: document.getElementById("custom-delivery-contact").value.trim()
       }, customResult, customSubmitBtn, "ثبت سفارش اختصاصی");
     });
 
