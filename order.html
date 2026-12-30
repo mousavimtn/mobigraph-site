@@ -50,7 +50,14 @@
     button, a { touch-action: manipulation; }
     button { cursor: pointer; }
     .hidden { display: none !important; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: embed; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      max-width: 100%;
+    }
 
     .wrap { width: min(1140px, calc(100% - 40px)); margin: auto; }
 
@@ -242,12 +249,19 @@
     textarea { min-height: 96px; resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--crimson); background: #fff; box-shadow: 0 0 0 3px rgba(75, 13, 30, 0.08); }
 
-    .result-panel { margin-top: 18px; border-radius: var(--radius-md); padding: 18px; display: none; }
+    .result-panel {
+      margin-top: 18px; border-radius: var(--radius-md); padding: 18px; display: none;
+      overflow-wrap: anywhere; word-break: break-word;
+    }
     .result-panel.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
     .result-panel.err { display: block; background: var(--err-bg); border: 1px solid var(--err-line); color: var(--err-ink); }
-    .pay-card { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line-strong); color: var(--ink); display: grid; gap: 8px; }
+    .tracking-line { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+    .pay-card { margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line-strong); color: var(--ink); display: grid; gap: 10px; }
     .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
-    .btn-crimson { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; background: var(--crimson); color: #fff; }
+    .btn-crimson {
+      border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700;
+      background: var(--crimson); color: #fff; flex: none;
+    }
 
     /* Features & FAQ */
     .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -285,9 +299,13 @@
       .links a { padding: 6px 8px; }
       .hero { padding: 44px 0 38px; }
       .section { padding: 44px 0; }
+      .flow-card { padding: 20px 16px; }
       .product-actions { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .features { grid-template-columns: 1fr; }
+      .pay-card { padding: 12px; }
+      .pay-row.card-copy-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .pay-row.card-copy-row .btn-crimson { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -755,11 +773,14 @@
           : `<div class="pay-card">
                <div class="pay-row"><span>مبلغ قابل واریز</span><strong>${Number(payload.amount_toman || 0).toLocaleString("fa-IR")} تومان</strong></div>
                <div class="pay-row"><span>صاحب حساب</span><strong>${PAYMENT_HOLDER} (${PAYMENT_BANK})</strong></div>
-               <div class="pay-row"><span>شماره کارت</span><button type="button" class="btn-crimson copy-card-btn">کپی شماره کارت</button></div>
+               <div class="pay-row card-copy-row">
+                 <span>شماره کارت</span>
+                 <button type="button" class="btn-crimson copy-card-btn">کپی شماره کارت</button>
+               </div>
                <div class="mono" style="font-size:15px;font-weight:700;">${PAYMENT_CARD}</div>
              </div>`;
         resultEl.className = "result-panel ok";
-        resultEl.innerHTML = `<div style="font-weight:800;">درخواست شما با موفقیت ثبت شد</div><div>شناسه پیگیری: <span class="mono">${escapeHtml(orderId)}</span></div>${payHtml}`;
+        resultEl.innerHTML = `<div style="font-weight:800;">درخواست شما با موفقیت ثبت شد</div><div class="tracking-line"><span>شناسه پیگیری:</span><span class="mono">${escapeHtml(orderId)}</span></div>${payHtml}`;
         const copyBtn = resultEl.querySelector(".copy-card-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", async () => {
