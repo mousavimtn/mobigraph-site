@@ -3,329 +3,300 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="theme-color" content="#3a0917"/>
-  <title>ثبت سفارش و کد آزمایشی | موبی‌گراف</title>
+  <meta name="theme-color" content="#4b0d1e"/>
+  <title>تعرفه و ثبت سفارش | موبی‌گراف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f1ee;
+      --bg: #faf6f3;
       --surface: #ffffff;
-      --surface-soft: #fdf8f5;
-      --ink: #221017;
-      --mut: #6b535b;
+      --surface-soft: #fdf9f6;
+      --ink: #241319;
+      --mut: #6b535c;
       --crimson: #4b0d1e;
-      --crimson-deep: #26050e;
-      --crimson-mid: #6b152c;
+      --crimson-deep: #290610;
+      --crimson-bright: #7d1934;
       --gold: #e8b85a;
-      --gold-soft: #f5d896;
-      --line: #e7d8d1;
-      --line-strong: #d5bfb6;
-      --ok-bg: #eaf7ef;
+      --gold-soft: #f9efd9;
+      --line: #eadfd9;
+      --line-strong: #dccac2;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 22px rgba(75, 13, 30, 0.05);
+      --shadow-gold: 0 10px 26px rgba(232, 184, 90, 0.28);
+      --ok-bg: #eef8f0;
       --ok-line: #b7e4c7;
       --ok-ink: #14532d;
       --err-bg: #fef2f2;
       --err-line: #fecaca;
       --err-ink: #991b1b;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(232, 184, 90, 0.14), transparent 36%),
-        radial-gradient(circle at 12% 18%, rgba(75, 13, 30, 0.08), transparent 42%),
-        var(--bg);
+      font-family: 'Vazirmatn', Vazir, Tahoma, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      font: 14.5px/1.85 'Vazirmatn', Tahoma, Arial, sans-serif;
+      line-height: 1.85;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { width: min(920px, calc(100% - 24px)); margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
 
-    header {
+    /* Top Bar */
+    .bar {
+      background: rgba(41, 6, 16, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
-      color: #fff;
-      border-bottom: 1px solid rgba(232, 184, 90, 0.35);
-      box-shadow: 0 10px 28px rgba(38, 5, 14, 0.18);
+      z-index: 60;
+      border-bottom: 1px solid rgba(232, 184, 90, 0.25);
     }
-    .head-row {
+    .bar-inner {
+      width: min(1140px, calc(100% - 40px));
+      margin: auto;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      gap: 20px;
     }
     .brand {
-      display: flex;
+      font: 800 23px 'Vazirmatn', Arial, sans-serif;
+      direction: ltr;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
       color: #fff;
-      text-decoration: none;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: var(--crimson-deep);
-      font-weight: 900;
-      font-size: 16px;
+      letter-spacing: -0.02em;
+      flex: none;
     }
     .brand span { color: var(--gold); }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-link {
+    .brand img { width: 145px; max-height: 42px; object-fit: contain; }
+    .links { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+    .links a {
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: rgba(255, 246, 248, 0.88);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .links a:hover, .links a[aria-current="page"] { color: var(--gold); background: rgba(232, 184, 90, 0.14); }
+    .links a.ig-nav-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; padding: 0; border-radius: 10px;
+      color: var(--gold); border: 1px solid rgba(232, 184, 90, 0.35);
+      background: rgba(232, 184, 90, 0.08); margin-right: 4px; flex: none;
+    }
+    .links a.ig-nav-icon:hover { background: var(--gold); color: var(--crimson-deep); }
+    .links a.ig-nav-icon svg { width: 19px; height: 19px; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(820px 420px at 18% 20%, rgba(168, 36, 72, 0.55), transparent 65%),
+        radial-gradient(640px 360px at 86% 78%, rgba(232, 184, 90, 0.24), transparent 60%),
+        linear-gradient(135deg, #24050e 0%, #4b0d1e 55%, #69142b 100%);
       color: #fff;
-      text-decoration: none;
-      padding: 7px 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid rgba(232, 184, 90, 0.42);
-      background: rgba(255, 255, 255, 0.06);
+      text-align: center;
+      padding: 44px 0 40px;
     }
-    .nav-link.primary {
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: var(--crimson-deep);
-      border-color: transparent;
+    .wrap { width: min(900px, calc(100% - 32px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--gold);
+      background: rgba(232, 184, 90, 0.14); border: 1px solid rgba(232, 184, 90, 0.36);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
     }
+    .gold-text {
+      background: linear-gradient(180deg, #fff1c2, var(--gold) 55%, #d69f3b);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.45; }
+    .lead { color: rgba(255, 242, 245, 0.88); margin-top: 8px; font-size: 15px; }
 
-    main { padding: 24px 0 60px; display: grid; gap: 18px; }
+    main { padding: 26px 0 56px; display: grid; gap: 18px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(75, 13, 30, 0.06);
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);
     }
-    .hero-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; color: var(--crimson); }
-    .mut { margin: 0; color: var(--mut); font-size: 13.5px; }
+    .section-head { margin-bottom: 14px; }
+    .section-head h2 { font-size: 19px; font-weight: 800; color: var(--crimson); }
+    .section-head p { color: var(--mut); font-size: 14px; margin-top: 4px; }
 
-    .prices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    /* Step 1: Prices */
+    .prices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .price-box {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      background: var(--surface-soft);
-      transition: border-color .2s, box-shadow .2s, transform .2s;
+      border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 18px; background: var(--surface-soft); transition: all 0.2s ease; cursor: pointer;
     }
-    .price-box.active {
-      border-color: var(--crimson);
-      background: #fff;
-      box-shadow: 0 0 0 2px rgba(75, 13, 30, 0.1), 0 10px 24px rgba(75, 13, 30, 0.07);
+    .price-box.selected {
+      border-color: var(--gold); background: #fff;
+      box-shadow: 0 0 0 2px rgba(232, 184, 90, 0.3);
     }
-    .price-box h2 {
-      margin: 0 0 10px;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--crimson);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .price-box h3 {
+      font-size: 16px; font-weight: 800; color: var(--crimson); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(232, 184, 90, 0.22);
-      color: var(--crimson-deep);
+      font-size: 11.5px; padding: 2px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--crimson-deep); border: 1px solid rgba(232, 184, 90, 0.55);
     }
     .price-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 13px;
+      display: flex; justify-content: space-between; padding: 7px 0;
+      border-bottom: 1px dashed var(--line); font-size: 14px;
     }
     .price-row:last-child { border-bottom: none; }
 
-    .summary-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 16px 20px;
-      border-radius: 18px;
-      margin-bottom: 18px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson-mid));
-      border: 1px solid rgba(232, 184, 90, 0.35);
+    .btn-gold {
+      width: 100%; border: none; border-radius: var(--radius-sm);
+      padding: 14px 18px; font: inherit; font-size: 15px; font-weight: 800;
+      background: linear-gradient(135deg, #f2cb79, #dfa846); color: #260912;
+      cursor: pointer; box-shadow: var(--shadow-gold); transition: transform 0.18s ease;
     }
-    .summary-bar .lbl { font-size: 13px; opacity: .94; }
-    .summary-bar .val { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .btn-gold:hover { transform: translateY(-1px); }
 
+    /* Step 2: Prerequisites & APK Downloads */
+    .gate-card {
+      border-color: rgba(232, 184, 90, 0.7);
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+    }
+    .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .dl-box {
+      border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+      padding: 14px; background: #fff; display: grid; gap: 8px;
+    }
+    .dl-box strong { color: var(--crimson); font-size: 15px; }
+    .dl-box span { color: var(--mut); font-size: 13px; }
+    .btn-dl {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 700;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); color: var(--gold);
+    }
+    .gate-steps { list-style: none; display: grid; gap: 7px; margin: 10px 0 14px; font-size: 14.5px; }
+    .gate-steps li { position: relative; padding-right: 20px; }
+    .gate-steps li::before {
+      content: ""; position: absolute; right: 3px; top: 11px; width: 8px; height: 8px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--crimson), var(--gold));
+    }
+    .gate-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 14px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 700;
+      border: 1px solid var(--line-strong); background: #fff; color: var(--crimson);
+    }
+    .gate-check {
+      display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px;
+      border-radius: var(--radius-md); background: var(--gold-soft);
+      border: 1px solid rgba(232, 184, 90, 0.75); cursor: pointer;
+      font-weight: 700; color: var(--crimson-deep); font-size: 14.5px;
+    }
+    .gate-check input { width: 19px; height: 19px; margin-top: 3px; accent-color: var(--crimson); flex: none; }
+
+    /* Step 3: Order Form */
+    .summary-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 16px 20px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson)); color: #fff;
+      margin-bottom: 18px; border: 1px solid rgba(232, 184, 90, 0.35);
+    }
+    .summary-bar .val { font-size: 19px; font-weight: 800; color: var(--gold); }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 13px; font-weight: 700; color: var(--crimson); }
+    label { font-size: 13.5px; font-weight: 700; color: var(--crimson); }
     input, select {
-      width: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 13px;
-      padding: 11px 14px;
-      font: inherit;
-      color: var(--ink);
-      background: var(--surface-soft);
+      width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      padding: 11px 14px; font: inherit; background: var(--surface-soft); color: var(--ink);
     }
     input:focus, select:focus {
-      outline: none;
-      border-color: var(--crimson);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(75, 13, 30, 0.09);
-    }
-    .check {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13px;
-      cursor: pointer;
-      padding: 10px 12px;
-      border-radius: 13px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-    }
-    .check input { width: auto; margin-top: 4px; }
-
-    .btn {
-      border: none;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font: inherit;
-      font-weight: 800;
-      font-size: 14.5px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-gold {
-      width: 100%;
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: var(--crimson-deep);
-      box-shadow: 0 8px 20px rgba(75, 13, 30, 0.14);
-    }
-    .btn-crimson {
-      background: var(--crimson);
-      color: #fff;
-      padding: 9px 14px;
-      font-size: 13px;
-      border-radius: 11px;
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--crimson);
-      border: 1px solid var(--line-strong);
-      padding: 9px 14px;
-      font-size: 13px;
-      border-radius: 11px;
+      outline: none; border-color: var(--crimson); background: #fff;
+      box-shadow: 0 0 0 3px rgba(75, 13, 30, 0.08);
     }
 
-    .result-panel {
-      margin-top: 18px;
-      border-radius: 18px;
-      padding: 18px;
-      display: none;
-    }
-    .result-panel.ok {
-      display: block;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-line);
-      color: var(--ok-ink);
-    }
-    .result-panel.err {
-      display: block;
-      background: var(--err-bg);
-      border: 1px solid var(--err-line);
-      color: var(--err-ink);
-    }
-    .result-title { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+    .result-panel { margin-top: 18px; border-radius: var(--radius-md); padding: 18px; display: none; }
+    .result-panel.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
+    .result-panel.err { display: block; background: var(--err-bg); border: 1px solid var(--err-line); color: var(--err-ink); }
     .pay-card {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: #fff;
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-      display: grid;
-      gap: 8px;
+      margin-top: 12px; padding: 14px 16px; border-radius: var(--radius-sm);
+      background: #fff; border: 1px solid var(--line-strong); color: var(--ink); display: grid; gap: 8px;
     }
-    .pay-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13.5px;
+    .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+    .btn-crimson {
+      border: none; border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 13px;
+      font-weight: 700; background: var(--crimson); color: #fff; cursor: pointer;
     }
-    .result-actions {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      direction: ltr;
-      unicode-bidi: embed;
-    }
-    footer {
-      text-align: center;
-      padding: 8px 0 36px;
-      color: var(--mut);
-      font-size: 13px;
-    }
-    footer a { color: var(--crimson); font-weight: 700; text-decoration: none; }
+    .result-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: embed; }
+    .hidden { display: none !important; }
 
-    @media (max-width: 720px) {
-      .prices-grid, .form-grid { grid-template-columns: 1fr; }
+    footer {
+      background: var(--crimson-deep); color: rgba(255, 245, 247, 0.8);
+      padding: 26px 0; font-size: 13.5px; border-top: 1px solid rgba(232, 184, 90, 0.2);
+    }
+    .foot {
+      width: min(1140px, calc(100% - 40px)); margin: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .foot a { color: var(--gold); font-weight: 600; }
+
+    @media (max-width: 680px) {
+      .bar-inner { width: min(1140px, calc(100% - 28px)); min-height: 58px; gap: 8px; }
+      .brand img { width: 96px; max-height: 30px; }
+      .links { gap: 3px; font-size: 11.5px; overflow-x: auto; scrollbar-width: none; }
+      .links::-webkit-scrollbar { display: none; }
+      .links a { padding: 6px 8px; }
+      .prices-grid, .download-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap head-row">
-      <a class="brand" href="/">
-        <span class="brand-mark">M</span>
-        <span>موبی‌گراف <span>MobiGraph</span></span>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a aria-label="موبی‌گراف" class="brand" href="index.html">
+        <img src="assets/mobigraph-logo.svg" alt="MobiGraph" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <b hidden="">Mobi<span>Graph</span></b>
       </a>
-      <div class="nav-actions">
-        <a class="nav-link primary" href="/">بازگشت به صفحه اصلی</a>
-        <a class="nav-link" href="/guide.html">راهنمای نصب</a>
-      </div>
+      <nav class="links">
+        <a href="index.html">خانه</a>
+        <a href="order.html" aria-current="page">خرید و تعرفه</a>
+        <a href="guide.html">راهنمای نصب</a>
+        <a class="ig-nav-icon" href="https://instagram.com/mobigraph_ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام موبی‌گراف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </nav>
     </div>
   </header>
 
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">تعرفه و ثبت مجوز · MobiGraph</div>
+      <h1><span class="gold-text">لیست قیمت</span> و سفارش اپلیکیشن</h1>
+      <p class="lead">ابتدا تعرفه‌ها را بررسی کنید؛ پس از زدن دکمهٔ سفارش، راهنمای دانلود و فرم تکمیل می‌شود.</p>
+    </div>
+  </section>
+
   <main class="wrap">
-    <section class="card">
-      <div class="hero-head">
-        <div>
-          <h1>تعرفه و ثبت درخواست مجوز</h1>
-          <p class="mut">محصول و مدت مجوز را انتخاب کنید؛ اطلاعات واریز پس از ثبت درخواست نمایش داده می‌شود.</p>
-        </div>
+    <!-- مرحله ۱: نمایش قیمت‌ها و دکمه سفارش -->
+    <section class="card" id="pricing-section">
+      <div class="section-head">
+        <h2>۱. تعرفهٔ محصولات</h2>
+        <p>قیمت‌ها را مقایسه کنید و روی دکمهٔ سفارش کلیک کنید.</p>
       </div>
 
       <div class="prices-grid">
-        <div class="price-box active" data-card-product="salon">
-          <h2>موبی‌سالن <span class="tag">MobiSalon</span></h2>
+        <div class="price-box selected" data-card-product="salon">
+          <h3>موبی‌سالن <span class="tag">مدیر سالن</span></h3>
           <div class="price-row"><span>یک‌ساله</span><strong>۱,۱۰۰,۰۰۰ تومان</strong></div>
           <div class="price-row"><span>مادام‌العمر</span><strong>۲,۹۰۰,۰۰۰ تومان</strong></div>
           <div class="price-row"><span>اختصاصی</span><strong>۵,۴۰۰,۰۰۰ تومان</strong></div>
@@ -333,20 +304,64 @@
         </div>
 
         <div class="price-box" data-card-product="artist">
-          <h2>موبی‌آرتیست <span class="tag">MobiArtist</span></h2>
+          <h3>موبی‌آرتیست <span class="tag">آرتیست</span></h3>
           <div class="price-row"><span>یک‌ساله</span><strong>۶۵۰,۰۰۰ تومان</strong></div>
           <div class="price-row"><span>مادام‌العمر</span><strong>۱,۷۰۰,۰۰۰ تومان</strong></div>
           <div class="price-row"><span>اختصاصی</span><strong>۳,۲۰۰,۰۰۰ تومان</strong></div>
           <div class="price-row"><span>آزمایشی ۷ روزه</span><strong>رایگان</strong></div>
         </div>
       </div>
+
+      <button type="button" class="btn-gold" id="start-order-btn">سفارش و ادامه</button>
     </section>
 
-    <section class="card">
+    <!-- مرحله ۲: توضیحات پیش‌نیاز، دانلود اپ‌ها و تیک تأیید -->
+    <section class="card gate-card hidden" id="prereq-section">
+      <div class="section-head">
+        <h2>۲. دانلود، نصب و کپی کد قبل از ثبت سفارش</h2>
+        <p>ابتدا اپلیکیشن متناسب با نیاز خود را دانلود و نصب کنید؛ سپس کد دستگاه/فعال‌سازی را کپی نمایید.</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-box">
+          <strong>دانلود موبی‌سالن (APK)</strong>
+          <span>مناسب مدیران سالن زیبایی · MobiSalon.apk</span>
+          <a class="btn-dl" href="downloads/MobiSalon.apk" download="MobiSalon.apk">دانلود نسخهٔ سالن</a>
+        </div>
+        <div class="dl-box">
+          <strong>دانلود موبی‌آرتیست (APK)</strong>
+          <span>مناسب آرتیست‌های مستقل · MobiArtist.apk</span>
+          <a class="btn-dl" href="downloads/MobiArtist.apk" download="MobiArtist.apk">دانلود نسخهٔ آرتیست</a>
+        </div>
+      </div>
+
+      <ul class="gate-steps">
+        <li>فایل APK مناسب را دانلود و طبق <strong>راهنمای نصب</strong> روی گوشی خود نصب کنید.</li>
+        <li>وارد بخش فعال‌سازی برنامه شوید و <strong>کد دستگاه / کد فعال‌سازی</strong> را کپی کنید.</li>
+        <li>پس از انجام این مراحل، تیک زیر را بزنید تا فرم سفارش باز شود.</li>
+      </ul>
+
+      <div class="gate-actions">
+        <a class="btn-outline" href="guide.html">مشاهده راهنمای نصب و ویدیو</a>
+      </div>
+
+      <label class="gate-check" for="prereq-confirm">
+        <input id="prereq-confirm" type="checkbox"/>
+        <span>اپ را متناسب با نیاز خود دانلود و نصب کرده‌ام و کد دستگاه/فعال‌سازی را کپی کرده‌ام.</span>
+      </label>
+    </section>
+
+    <!-- مرحله ۳: فرم سفارش (فقط پس از زدن تیک باز می‌شود) -->
+    <section class="card hidden" id="order-section">
+      <div class="section-head">
+        <h2>۳. تکمیل فرم سفارش یا کد آزمایشی</h2>
+        <p>اطلاعات کارت واریز پس از ثبت سفارش در همین صفحه نمایش داده می‌شود.</p>
+      </div>
+
       <div class="summary-bar">
         <div>
-          <div class="lbl" id="summary-title">موبی‌سالن · مادام‌العمر</div>
-          <div class="lbl" id="summary-note">پس از ثبت سفارش، اطلاعات کارت واریز به‌صورت اختصاصی نمایش داده می‌شود.</div>
+          <div id="summary-title" style="font-weight:700;">موبی‌سالن · مادام‌العمر</div>
+          <div id="summary-note" style="font-size:13px;opacity:.9;">اطلاعات کارت واریز پس از ثبت سفارش نمایش داده می‌شود.</div>
         </div>
         <div class="val" id="summary-price">۲,۹۰۰,۰۰۰ تومان</div>
       </div>
@@ -380,7 +395,7 @@
 
           <div class="field">
             <label for="device-id">کد دستگاه (اجباری)</label>
-            <input id="device-id" name="device_id" type="text" dir="ltr" placeholder="کد دستگاه نمایش‌داده‌شده در اپ" required/>
+            <input id="device-id" name="device_id" type="text" dir="ltr" placeholder="کد دستگاه کپی‌شده از برنامه" required/>
           </div>
 
           <div class="field">
@@ -399,14 +414,7 @@
           </div>
 
           <div class="field full">
-            <label class="check">
-              <input id="confirm-guide" type="checkbox" required/>
-              <span>اپ را نصب و اجرا کرده‌ام، راهنمای نصب را دیده‌ام و کد دستگاه را درست وارد کرده‌ام.</span>
-            </label>
-          </div>
-
-          <div class="field full">
-            <button type="submit" class="btn btn-gold" id="submit-btn">ثبت درخواست</button>
+            <button type="submit" class="btn-gold" id="submit-btn">ثبت درخواست</button>
           </div>
         </div>
       </form>
@@ -416,12 +424,18 @@
   </main>
 
   <footer>
-    <a href="/">بازگشت به صفحه اصلی موبی‌گراف</a>
+    <div class="foot">
+      <span>© MobiGraph — طراح اپلیکیشن‌های اختصاصی کسب‌وکار زیبایی</span>
+      <a href="index.html">بازگشت به صفحه اصلی</a>
+    </div>
   </footer>
 
   <script>
   (function () {
     const WORKER_BASE_URL = "https://mobigraph-payment.matinapp.workers.dev";
+    const APK_SALON_URL = "downloads/MobiSalon.apk";
+    const APK_ARTIST_URL = "downloads/MobiArtist.apk";
+
     const PAYMENT_CARD = "6063731012976693";
     const PAYMENT_BANK = "بانک مهر";
     const PAYMENT_HOLDER = "مژده کوچک";
@@ -433,6 +447,10 @@
     const PRODUCT_NAMES = { salon: "موبی‌سالن", artist: "موبی‌آرتیست" };
     const TERM_NAMES = { life: "مادام‌العمر", year: "یک‌ساله", custom: "اختصاصی", trial_7d: "آزمایشی ۷ روزه" };
 
+    const startOrderBtn = document.getElementById("start-order-btn");
+    const prereqSection = document.getElementById("prereq-section");
+    const gateCheckbox = document.getElementById("prereq-confirm");
+    const orderSection = document.getElementById("order-section");
     const typeEl = document.getElementById("req-type");
     const prodEl = document.getElementById("product");
     const termEl = document.getElementById("term");
@@ -457,7 +475,7 @@
       const amount = (PRICES[prodKey] && PRICES[prodKey][termKey]) || 0;
 
       document.querySelectorAll("[data-card-product]").forEach(el => {
-        el.classList.toggle("active", el.dataset.cardProduct === prodKey);
+        el.classList.toggle("selected", el.dataset.cardProduct === prodKey);
       });
 
       summaryTitle.textContent = `${PRODUCT_NAMES[prodKey]} · ${TERM_NAMES[termKey]}`;
@@ -472,6 +490,27 @@
       }
     }
 
+    document.querySelectorAll("[data-card-product]").forEach(card => {
+      card.addEventListener("click", () => {
+        prodEl.value = card.dataset.cardProduct;
+        syncUI();
+      });
+    });
+
+    startOrderBtn.addEventListener("click", () => {
+      prereqSection.classList.remove("hidden");
+      prereqSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    gateCheckbox.addEventListener("change", () => {
+      if (gateCheckbox.checked) {
+        orderSection.classList.remove("hidden");
+        orderSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        orderSection.classList.add("hidden");
+      }
+    });
+
     typeEl.addEventListener("change", syncUI);
     prodEl.addEventListener("change", syncUI);
     termEl.addEventListener("change", syncUI);
@@ -479,6 +518,8 @@
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (!gateCheckbox.checked) return;
+
       resultPanel.className = "result-panel";
       resultPanel.innerHTML = "";
 
@@ -490,7 +531,7 @@
 
       if (!deviceId) {
         resultPanel.className = "result-panel err";
-        resultPanel.innerHTML = `<div class="result-title">کد دستگاه وارد نشده است</div><div>لطفاً کد دستگاه نمایش‌داده‌شده در برنامه را وارد کنید.</div>`;
+        resultPanel.innerHTML = `<strong>کد دستگاه وارد نشده است.</strong><div>لطفاً کد دستگاه را وارد کنید.</div>`;
         return;
       }
 
@@ -514,9 +555,7 @@
         });
 
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "خطا در ثبت درخواست");
-        }
+        if (!res.ok || !data.ok) throw new Error(data.error || "خطا در ثبت درخواست");
 
         const orderId = data.order_id || data.id || "";
         const paymentSection = isTrial
@@ -536,47 +575,27 @@
 
         resultPanel.className = "result-panel ok";
         resultPanel.innerHTML = `
-          <div class="result-title">درخواست شما با موفقیت ثبت شد</div>
+          <div style="font-weight:800;font-size:16px;">درخواست شما با موفقیت ثبت شد</div>
           <div>شناسه پیگیری: <span class="mono">${escapeHtml(orderId)}</span></div>
           ${paymentSection}
           <div class="result-actions">
-            <a class="btn btn-crimson" href="/">بازگشت به صفحه اصلی</a>
-            <button type="button" class="btn btn-outline" id="new-order-btn">ثبت درخواست جدید</button>
+            <a class="btn-crimson" href="index.html">بازگشت به صفحه اصلی</a>
           </div>
         `;
 
         const copyBtn = document.getElementById("copy-card-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(PAYMENT_CARD);
-              copyBtn.textContent = "کپی شد ✓";
-            } catch {
-              copyBtn.textContent = PAYMENT_CARD;
-            }
+            try { await navigator.clipboard.writeText(PAYMENT_CARD); copyBtn.textContent = "کپی شد ✓"; }
+            catch { copyBtn.textContent = PAYMENT_CARD; }
           });
         }
-
-        const newOrderBtn = document.getElementById("new-order-btn");
-        if (newOrderBtn) {
-          newOrderBtn.addEventListener("click", () => {
-            form.reset();
-            syncUI();
-            resultPanel.className = "result-panel";
-            resultPanel.innerHTML = "";
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-        }
-
         resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (err) {
         resultPanel.className = "result-panel err";
         resultPanel.innerHTML = `
-          <div class="result-title">ثبت درخواست انجام نشد</div>
+          <div style="font-weight:800;">ثبت درخواست انجام نشد</div>
           <div>${escapeHtml(err.message)}</div>
-          <div class="result-actions">
-            <a class="btn btn-outline" href="/">بازگشت به صفحه اصلی</a>
-          </div>
         `;
       } finally {
         submitBtn.disabled = false;
