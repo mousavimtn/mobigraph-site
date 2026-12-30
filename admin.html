@@ -22,8 +22,10 @@
     .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { font-size: 18px; font-weight: 800; }
     .brand span { color: var(--gold); }
-    main { padding: 20px 0 56px; display: grid; gap: 16px; }
+    main { padding: 24px 0 56px; display: grid; gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 8px 24px rgba(75,13,30,.05); }
+    .login-wrap { max-width: 440px; margin: 32px auto; display: grid; gap: 12px; }
+    .login-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--crimson); text-align: center; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     input, select { border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; font: inherit; background: #fffaf7; color: var(--ink); }
     input.grow { flex: 1 1 220px; }
@@ -44,13 +46,15 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: embed; }
     .sms-preview { background: #faf6f3; border: 1px dashed var(--line-strong); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; white-space: pre-line; color: var(--ink); }
     .status-msg { font-size: 13px; color: var(--mut); }
+    .err-msg { font-size: 13px; color: #991b1b; text-align: center; min-height: 20px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap head-row">
       <div class="brand">پنل مدیریت <span>MobiGraph</span></div>
-      <div class="row">
+      <div class="row hidden" id="header-actions">
         <button type="button" class="btn-soft" id="refresh-btn">بروزرسانی</button>
         <button type="button" class="btn-soft" id="logout-btn">خروج</button>
       </div>
@@ -58,14 +62,14 @@
   </header>
 
   <main class="wrap">
-    <section class="card" id="auth-card">
-      <div class="row">
-        <input id="token-input" class="grow" type="password" placeholder="توکن مدیر (ADMIN_TOKEN)"/>
-        <button type="button" class="btn-gold" id="login-btn">ورود</button>
-      </div>
+    <section class="card login-wrap" id="auth-card">
+      <h1 class="login-title">ورود مدیر</h1>
+      <input id="token-input" type="password" placeholder="توکن مدیر (ADMIN_TOKEN)" autocomplete="current-password"/>
+      <button type="button" class="btn-gold" id="login-btn">ورود</button>
+      <div class="err-msg" id="auth-err"></div>
     </section>
 
-    <section class="card">
+    <section class="card hidden" id="panel-card">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
         <div class="row">
           <select id="filter-type">
@@ -85,17 +89,21 @@
   (function(){
     const WORKER_BASE_URL = "https://mobigraph-payment.matinapp.workers.dev";
     const PRODUCT_LABELS = {
-      salon: "موبی‌سالن",
-      artist: "موبی‌آرتیست"
+      salon: "موبی سالن",
+      artist: "موبی آرتیست"
     };
     const TERM_LABELS = {
-      life: "مادام‌العمر",
-      year: "یک‌ساله",
+      life: "مادام العمر",
+      year: "۱ ساله",
       custom: "اختصاصی",
       trial_7d: "آزمایشی ۷ روزه"
     };
 
+    const authCard = document.getElementById("auth-card");
+    const panelCard = document.getElementById("panel-card");
+    const headerActions = document.getElementById("header-actions");
     const tokenInput = document.getElementById("token-input");
+    const authErr = document.getElementById("auth-err");
     const ordersList = document.getElementById("orders-list");
     const statusMsg = document.getElementById("status-msg");
     const filterType = document.getElementById("filter-type");
@@ -112,31 +120,32 @@
       else localStorage.removeItem("mg_admin_token");
     }
 
+    function showLogin(errText = "") {
+      panelCard.classList.add("hidden");
+      headerActions.classList.add("hidden");
+      authCard.classList.remove("hidden");
+      authErr.textContent = errText;
+    }
+
+    function showPanel() {
+      authCard.classList.add("hidden");
+      panelCard.classList.remove("hidden");
+      headerActions.classList.remove("hidden");
+      authErr.textContent = "";
+    }
+
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     function buildSmsText(order) {
-      const prod = PRODUCT_LABELS[order.product] || order.product || "موبی‌گراف";
+      const prod = PRODUCT_LABELS[order.product] || order.product || "موبی گراف";
       const term = TERM_LABELS[order.term] || order.term || "";
       const isTrial = order.type === "trial" || order.term === "trial_7d";
-      const code = String(order.license_code || "").trim();
-      const name = String(order.buyer_name || order.customer_name || "").trim();
-      const greeting = name ? `سلام ${name} عزیز، وقت بخیر` : "سلام، وقت بخیر";
+      const code = String(order.license_code || "").trim() || "[کد]";
+      const label = isTrial ? `آزمایشی ۷ روزه ${prod}` : `${prod} ${term}`.trim();
 
-      const intro = isTrial
-        ? `کد فعال‌سازی آزمایشی ۷ روزه «${prod}» برای شما آماده است:`
-        : `با سپاس از خرید شما، کد فعال‌سازی «${prod}${term ? " (" + term + ")" : ""}» آماده است:`;
-
-      return [
-        greeting,
-        intro,
-        "",
-        code || "[کد فعال‌سازی را وارد کنید]",
-        "",
-        "لطفاً این کد را در بخش فعال‌سازی برنامه وارد کنید.",
-        "پشتیبانی موبی‌گراف"
-      ].join("\n");
+      return `سلام کد ${label} :\n${code}`;
     }
 
     function buildSmsHref(phone, text) {
@@ -156,16 +165,20 @@
         }
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (!res.ok || !data.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
       return data;
     }
 
     async function loadOrders() {
       if (!getToken()) {
-        statusMsg.textContent = "توکن را وارد کنید.";
-        ordersList.innerHTML = "";
+        showLogin("");
         return;
       }
+      showPanel();
       statusMsg.textContent = "در حال دریافت...";
       try {
         const data = await api("/api/orders");
@@ -173,6 +186,11 @@
         renderOrders();
         statusMsg.textContent = `${allOrders.length} مورد`;
       } catch (e) {
+        if (e.status === 401 || e.status === 403) {
+          setToken("");
+          showLogin("توکن نامعتبر است.");
+          return;
+        }
         statusMsg.textContent = "خطا: " + e.message;
       }
     }
@@ -280,25 +298,33 @@
     }
 
     document.getElementById("login-btn").addEventListener("click", () => {
-      setToken(tokenInput.value);
+      const t = tokenInput.value.trim();
+      if (!t) {
+        authErr.textContent = "توکن را وارد کنید.";
+        return;
+      }
+      setToken(t);
       loadOrders();
+    });
+    tokenInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("login-btn").click();
     });
     document.getElementById("refresh-btn").addEventListener("click", loadOrders);
     document.getElementById("logout-btn").addEventListener("click", () => {
       setToken("");
       tokenInput.value = "";
       ordersList.innerHTML = "";
-      statusMsg.textContent = "خارج شدید.";
+      showLogin("");
     });
     filterType.addEventListener("change", renderOrders);
     searchInput.addEventListener("input", renderOrders);
 
     if (getToken()) {
-      tokenInput.value = getToken();
       loadOrders();
+    } else {
+      showLogin("");
     }
   })();
   </script>
 </body>
 </html>
-
