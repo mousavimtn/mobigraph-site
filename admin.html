@@ -171,6 +171,30 @@
       return base && prefill ? `${base}?text=${encodeURIComponent(text)}` : base;
     }
 
+    // قالب ثابت برای جای‌گذاری در ابزار مجوز
+    function buildOrderExport(o, code) {
+      const isTrial = o.type === "trial" || o.term === "trial_7d";
+      return JSON.stringify({
+        mg_order: 1,
+        order_id: o.id || "",
+        product: o.product || "",
+        term: o.term || "",
+        type: isTrial ? "trial" : "order",
+        amount_toman: isTrial ? 0 : Number(o.amount_toman || 0),
+        payment_status: isTrial ? "free" : (o.status === "paid" ? "paid" : "pending"),
+        buyer_name: o.buyer_name || o.customer_name || "",
+        buyer_phone: o.buyer_phone || o.phone || "",
+        business_name: o.business_name || o.salon_name || "",
+        instagram: o.instagram_handle || "",
+        delivery_channel: o.delivery_channel || "",
+        delivery_contact: o.delivery_contact || "",
+        device_id: o.device_id === "CUSTOM-PENDING" ? "" : (o.device_id || ""),
+        license_code: String(code || "").trim(),
+        created_at: o.created_at || "",
+        source: "site"
+      });
+    }
+
     function buildSmsText(order, draft) {
       const prod = PRODUCT_LABELS[order.product] || order.product || "موبی گراف";
       const term = TERM_LABELS[order.term] || order.term || "";
@@ -302,6 +326,7 @@
             <div class="row">
               <a class="btn btn-sms" href="${escapeHtml(smsHref)}">ارسال پیامک</a>
               <button type="button" class="btn-soft copy-sms-btn">کپی متن</button>
+              <button type="button" class="btn-gold copy-order-btn">کپی کل سفارش</button>
               ${contact ? `<button type="button" class="btn-soft copy-contact-btn">کپی آیدی</button>` : ""}
               ${chat ? `<a class="btn btn-gold send-btn" href="${escapeHtml(chat)}" target="_blank" rel="noopener">ارسال کد در ${escapeHtml(channel)}</a>` : ""}
             </div>
@@ -376,6 +401,7 @@
           });
         };
         bindCopy(".copy-sms-btn", () => buildSmsText(order, input.value));
+        bindCopy(".copy-order-btn", () => buildOrderExport(order, input.value));
         bindCopy(".copy-contact-btn", () => order.delivery_contact);
       });
     }
