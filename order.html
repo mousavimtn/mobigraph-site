@@ -315,6 +315,14 @@
       .pay-row.card-copy-row .btn-crimson { width: 100%; text-align: center; }
     }
   </style>
+<style>
+  .custom-accordion > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border: 1px solid rgba(184, 133, 54, .4); border-radius: 18px; background: var(--surface, #fff); color: var(--crimson, #490b1c); font-size: clamp(19px, 3vw, 27px); font-weight: 800; }
+  .custom-accordion > summary::-webkit-details-marker { display: none; }
+  .custom-accordion > summary:focus-visible { outline: 2px solid #c58c35; outline-offset: 3px; }
+  .custom-chevron { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #f7e9cf; color: #65132a; font-size: 24px; line-height: 1; transition: transform .2s; }
+  .custom-accordion[open] .custom-chevron { transform: rotate(180deg); }
+  .custom-accordion > .sub { margin-top: 16px; }
+</style>
 </head>
 <body>
   <header class="bar">
@@ -491,8 +499,8 @@
                 </select>
               </div>
               <div class="field">
-                <label for="pub-device-id">کد دستگاه (اجباری)</label>
-                <input id="pub-device-id" type="text" dir="ltr" placeholder="کد دستگاه کپی‌شده از برنامه" required/>
+                <label for="pub-device-id" id="pub-device-label">کد دستگاه (اختیاری)</label>
+                <input id="pub-device-id" type="text" dir="ltr" placeholder="کد دستگاه کپی‌شده از برنامه"/>
               </div>
               <div class="field">
                 <label for="pub-name">نام و نام خانوادگی</label>
@@ -536,12 +544,13 @@
     <!-- بخش ۲: اپ‌های اختصاصی (جدا با فرم مستقل) -->
     <section class="section band" id="custom">
       <div class="wrap">
-        <h2>نسخه اختصاصی با هویت شما</h2>
+        <details id="custom-accordion" class="custom-accordion">
+          <summary><span>نسخه‌های اختصاصی با هویت شما</span><span class="custom-chevron" aria-hidden="true">⌄</span></summary>
         <p class="sub">تمام امکانات نسخه عمومی، با نام، آیکون، بنر و لوگوی شما روی فاکتور. فقط مجوز مادام‌العمر.</p>
 
         <div class="grid">
           <article class="card custom-card">
-            <span class="tag">اختصاصی · جدا</span>
+            <span class="tag">اختصاصی</span>
             <h3>مدیریت سالن زیبایی</h3>
             <div class="price">۵٬۴۰۰٬۰۰۰ <small>تومان</small></div>
             <p>تحویل نسخه مستقل با هویت بصری و مشخصات سالن شما.</p>
@@ -549,7 +558,7 @@
           </article>
 
           <article class="card custom-card">
-            <span class="tag">اختصاصی · جدا</span>
+            <span class="tag">اختصاصی</span>
             <h3>مدیریت آرتیست زیبایی</h3>
             <div class="price">۳٬۲۰۰٬۰۰۰ <small>تومان</small></div>
             <p>تحویل نسخه مستقل با نام، لوگو و تعرفه‌های اختصاصی شما.</p>
@@ -620,6 +629,7 @@
           </form>
           <div id="custom-result" class="result-panel" aria-live="polite"></div>
         </div>
+        </details>
       </div>
     </section>
 
@@ -769,10 +779,16 @@
     const pubSummaryPrice = document.getElementById("pub-summary-price");
     const pubSubmitBtn = document.getElementById("pub-submit-btn");
     const pubResult = document.getElementById("pub-result");
+    const pubDevice = document.getElementById("pub-device-id");
+    const pubDeviceLabel = document.getElementById("pub-device-label");
 
     function syncPublicSummary() {
       const isTrial = pubType.value === "trial";
       pubTerm.disabled = isTrial;
+      const deviceRequired = isTrial;
+      pubDevice.required = deviceRequired;
+      if (!deviceRequired) pubDevice.setCustomValidity("");
+      pubDeviceLabel.textContent = deviceRequired ? "کد دستگاه (اجباری)" : "کد دستگاه (اختیاری)";
       const prod = pubProduct.value;
       const term = isTrial ? "trial_7d" : pubTerm.value;
       const amount = (PUBLIC_PRICES[prod] && PUBLIC_PRICES[prod][term]) || 0;
@@ -809,8 +825,14 @@
 
         prereqCheck.checked = false;
         pubOrderPanel.classList.add("hidden");
-        prereqPanel.classList.remove("hidden");
-        prereqPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (req === "buy" && plan === "life") {
+          prereqPanel.classList.add("hidden");
+          pubOrderPanel.classList.remove("hidden");
+          pubOrderPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          prereqPanel.classList.remove("hidden");
+          prereqPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
     });
 
@@ -875,8 +897,13 @@
 
     document.getElementById("public-order-form").addEventListener("submit", e => {
       e.preventDefault();
-      if (!prereqCheck.checked) return;
       const isTrial = pubType.value === "trial";
+      if (isTrial && !pubDevice.value.trim()) {
+        pubDevice.setCustomValidity("لطفاً کد دستگاه را وارد کنید.");
+        pubDevice.reportValidity();
+        pubDevice.addEventListener("input", () => pubDevice.setCustomValidity(""), { once: true });
+        return;
+      }
       const prod = pubProduct.value;
       const term = isTrial ? "trial_7d" : pubTerm.value;
       const amount = isTrial ? 0 : ((PUBLIC_PRICES[prod] && PUBLIC_PRICES[prod][term]) || 0);
@@ -900,6 +927,12 @@
         delivery_contact: document.getElementById("pub-delivery-contact").value.trim()
       }, pubResult, pubSubmitBtn, isTrial ? "ثبت درخواست کد آزمایشی ۷ روزه" : "ثبت سفارش و دریافت راهنمای واریز");
     });
+
+    // Open the collapsed custom section when navigating from the hero.
+    document.querySelectorAll('a[href="#custom"]').forEach(link => {
+      link.addEventListener('click', () => { document.getElementById('custom-accordion').open = true; });
+    });
+    if (location.hash === '#custom') document.getElementById('custom-accordion').open = true;
 
     // Custom order panel (separate)
     const customPanel = document.getElementById("custom-order-panel");
